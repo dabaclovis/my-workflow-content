@@ -1,7 +1,7 @@
 # Brotherfall AI Tools
 **Static directory — aitools.brotherfall.com**
 
-A dependency-free Node static site generator designed for Netlify. It contains original source-based text for 12 AI tools, six category pages, a searchable directory, individual tool profiles, an about/contact experience, and separately navigable information and policy pages. The default is a private/local **preview** with a non-submitting contact form and no-index metadata. No live service, domain or accounts have been configured.
+A dependency-free Node static site generator designed for Netlify. It contains original source-based text for 12 AI tools, six category pages, a searchable directory, individual tool profiles, an about/contact experience, and separately navigable information and policy pages. The default is a private/local **preview** with a non-submitting contact form and no-index metadata. The source is configured for the dedicated Netlify domain. Preview mode is not a guarantee of private access.
 
 ## Review the site
 - Open the companion **Brotherfall-AI-Tools-Preview.html** in a modern browser. It is standalone and contains all pages and client-side search, with no service requests if opened as a local file.
@@ -27,7 +27,7 @@ A dependency-free Node static site generator designed for Netlify. It contains o
 | /copyright/ | Copyright, trademark and correction reporting |
 | /sitemap/ | Human-readable site map |
 | /sitemap.xml | Machine-readable sitemap |
-| /robots.txt | Search crawler rules (preview blocks crawling) |
+| /robots.txt | Search crawler rules (preview retains noindex; sitemap advertised at launch) |
 | /search-index.json | Client-side search index |
 | /404.html | Custom error page |
 
@@ -52,7 +52,7 @@ In Netlify:
 4. After reviewing legal/copyright/privacy requirements and approving the tool catalog, set the launch gates in site.config.json and rebuild. See docs/LAUNCH-CHECKLIST.md.
 5. Enable Netlify Forms detection, verify the monitored contact form, configure notifications and deletion controls, and test submissions. Do not set contactEnabled=true for actual public operation until the form has been verified on a protected preview. The production configuration expects these to be working.
 6. Add custom domain `aitools.brotherfall.com` only to this Netlify site. Follow the exact DNS records Netlify supplies for your domain (do not guess the target or replace the parent site's DNS records). Wait for DNS/HTTPS verification.
-7. Set up Search Console and submit the sitemap after production no-index is lifted. Monitor freshness and broken links.
+7. Set up Search Console and submit the sitemap after production no-index is lifted and all public endpoints return HTTP 200. Monitor freshness and broken links.
 
 A dedicated Netlify site can build from the production branch without affecting deployments of other branches. The review branch may have a separate protected branch preview if desired. It should not be configured as the production URL. Preview/no-index is not access control: keep a preview private or protect it in Netlify if confidentiality is required.
 

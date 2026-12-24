@@ -26,7 +26,7 @@ Edit site.config.json only after the above review:
 - affiliateEnabled = false unless authorized and disclosures implemented.
 - editorialVersion = current effective policy date.
 
-The catalog must be the actual approved output from the editorial workflow, not research-draft data. Production builds fail on stale/unapproved records. Preview builds remain no-index and form-disabled. Verify contact functionality in a protected test deployment with reviewed seed configuration before exposing the domain. Site security headers and crawler controls are generated at build time. A no-index meta tag does not prevent public access or guarantee a privacy boundary.
+The catalog must be the actual approved output from the editorial workflow, not research-draft data. Production builds fail on stale/unapproved records. Preview builds remain no-index and form-disabled. Verify contact functionality in a protected test deployment with reviewed seed configuration before exposing the domain. Site security headers and crawler controls are generated at build time. Preview robots.txt permits crawling so crawlers can read the noindex rules; it does not advertise the planned sitemap. A no-index meta tag does not prevent public access or guarantee a privacy boundary. Keep Netlify access protection if confidentiality is required. After launch, confirm the production project is public and only non-production deploys are protected; check HTTP 200 at /, /robots.txt, /sitemap.xml and /assets/share-card.png, then submit the sitemap in Search Console.
 
 ## Authoritative references (reviewed December 23, 2026)
 - FTC, Endorsement Guides Q&A (affiliate disclosures): https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking

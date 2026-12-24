@@ -34,7 +34,35 @@ check("internal links resolve, no unsafe protocols",()=>{
    assert(fs.existsSync(path.join(root,"dist",rel)),f+" broken link "+u);
  }}
 });
-check("all policy pages, sitemap and robots",()=>{for(const page of ["about","contact","privacy","terms","editorial-policy","affiliate-disclosure","copyright","sitemap"])assert(fs.existsSync(path.join(root,"dist",page,"index.html")));assert(read("dist/sitemap.xml").includes("https://aitools.brotherfall.com/tools/"+currentCatalog.records[0].slug+"/"));assert(read("dist/robots.txt").includes(config.status==="preview"?"Disallow: /":"Allow: /"))});
+check("all policy pages, sitemap and robots",()=>{for(const page of ["about","contact","privacy","terms","editorial-policy","affiliate-disclosure","copyright","sitemap"])assert(fs.existsSync(path.join(root,"dist",page,"index.html")));assert(read("dist/sitemap.xml").includes("https://aitools.brotherfall.com/tools/"+currentCatalog.records[0].slug+"/"));assert(read("dist/robots.txt").includes("Allow: /"));assert(!read("dist/robots.txt").includes("Disallow: /"));assert.equal(read("dist/robots.txt").includes("Sitemap: "+config.domain+"/sitemap.xml"),config.status==="live")});
+check("unique page titles, descriptions, canonicals and social sharing metadata",()=>{
+ const titles=new Set(),canonicals=new Set();
+ for(const f of files){
+  const html=read("dist/"+f);
+  const title=html.match(/<title>(.*?)<\/title>/)?.[1];
+  const description=html.match(/<meta name="description" content="([^"]*)"/)?.[1];
+  const canonical=html.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
+  assert(title&&!titles.has(title),"duplicate or missing page title: "+f);titles.add(title);
+  assert(description&&canonical?.startsWith(config.domain+"/")&&!canonicals.has(canonical),"missing metadata or duplicate canonical: "+f);canonicals.add(canonical);
+  assert(html.includes('property="og:image" content="'+config.domain+'/assets/share-card.png"'));
+  assert(html.includes('name="twitter:card" content="summary_large_image"'));
+  assert(html.includes('property="og:image:alt"'));
+  if(!["404.html",path.join("contact","thanks","index.html")].includes(f)){
+   const structured=html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1];
+   assert(structured,"missing JSON-LD: "+f);const schema=JSON.parse(structured);
+   assert.equal(schema["@context"],"https://schema.org");assert(schema["@graph"].some(x=>x.url===canonical));
+  }
+ }
+ const image=fs.readFileSync(path.join(root,"dist/assets/share-card.png"));assert.equal(image.readUInt32BE(16),1200);assert.equal(image.readUInt32BE(20),630);
+});
+check("sitemap includes unique public routes and excludes confirmation and 404",()=>{
+ const xml=read("dist/sitemap.xml");const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
+ assert.equal(urls.length,files.length-2);assert.equal(new Set(urls).size,urls.length);
+ assert(!urls.some(x=>x.endsWith("/contact/thanks/")||x.endsWith("/404.html")));
+ for(const url of urls){const rel=new URL(url).pathname;assert(fs.existsSync(path.join(root,"dist",rel==="/"?"index.html":rel.slice(1)+"index.html")))}
+ assert(read("dist/_headers").includes("Content-Type: application/xml; charset=utf-8"));
+ assert(read("dist/_headers").includes("Content-Type: text/plain; charset=utf-8"));
+});
 check("contact disabled in preview; Netlify form enabled only in approved live build",()=>{const html=read("dist/contact/index.html");if(config.status==="preview"){assert(html.includes("fieldset disabled"));assert(!html.includes('data-netlify="true"'))}else{assert(html.includes('data-netlify="true"'));assert(html.includes('netlify-honeypot="bot-field"'))}});
 check("preview noindex and security headers",()=>{if(config.status==="preview"){assert(read("dist/index.html").includes('content="noindex, nofollow"'));assert(read("dist/_headers").includes("X-Robots-Tag: noindex"))}assert(read("dist/_headers").includes("Content-Security-Policy"))});
 check("n8n workflow graph, demo, approved source and stage-only branch",()=>{
