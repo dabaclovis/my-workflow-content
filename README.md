@@ -63,6 +63,10 @@ Actual input: `src/data/approved-tools.json` on `ai-tools-review`. The initial 1
 
 The source and catalog are separate. Do not run a workflow that scrapes vendor websites, blindly copies text, adds unlicensed images, or auto-approves source candidates. Contact suggestions go to a private review queue, not into a public catalog. Source discovery/adapters for new authorized provider feeds can be added once source permissions are confirmed.
 
+## Candidate discovery
+
+The separate `n8n/02-ai-tools-discovery.json` workflow finds potential public AI software projects via the documented GitHub repository Search API, screens and deduplicates them, then optionally inserts pending records into a private n8n Data Table. It is inactive by default and never modifies GitHub. See `docs/DISCOVERY.md`.
+
 ## Project files
 `src/data/approved-tools.json`: approved source manifest.
 `src/data/catalogs/ai-tools.json`: generated public catalog.

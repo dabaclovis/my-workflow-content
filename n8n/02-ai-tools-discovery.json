@@ -1,0 +1,545 @@
+{
+  "name": "Brotherfall AI Tools | Automatic discovery → Private review",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c37f3a3d-5654-466c-b637-efb275a1289c",
+      "name": "Manual test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "40 5 * * *"
+            }
+          ]
+        }
+      },
+      "id": "5bad2ea3-b384-431a-a672-3d8e4e93033f",
+      "name": "Daily discovery",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Start in demo/preview; live uses one documented public GitHub search per execution.\nconst c={\n  \"mode\":\"demo\",\n  \"queueMode\":\"preview\",\n  \"sourceUseConfirmed\":false,\n  \"repoOwner\":\"dabaclovis\",\n  \"repoName\":\"my-workflow-content\",\n  \"reviewBranch\":\"ai-tools-review\",\n  \"minimumStars\":50,\n  \"daysSincePush\":90,\n  \"searchPageSize\":50,\n  \"maxCandidates\":8\n};\nconst ok=(v,m)=>{if(!v)throw Error(m)};\nok(['demo','live'].includes(c.mode),'mode must be demo or live');\nok(['preview','queue'].includes(c.queueMode),'queueMode must be preview or queue');\nok(c.repoOwner==='dabaclovis'&&c.repoName==='my-workflow-content'&&c.reviewBranch==='ai-tools-review','Approved manifest repository is pinned');\nok(Number.isInteger(c.minimumStars)&&c.minimumStars>=10&&c.minimumStars<=10000,'Invalid minimumStars');\nok(Number.isInteger(c.daysSincePush)&&c.daysSincePush>=7&&c.daysSincePush<=180,'Invalid activity window');\nok(Number.isInteger(c.searchPageSize)&&c.searchPageSize>=1&&c.searchPageSize<=50,'One search page only (max 50)');\nok(Number.isInteger(c.maxCandidates)&&c.maxCandidates>0&&c.maxCandidates<=10&&c.maxCandidates<=c.searchPageSize,'Invalid batch size (max 10)');\nif(c.mode==='live')ok(c.sourceUseConfirmed===true,'Review GitHub API and acceptable-use terms for this limited research use before enabling live discovery');\nif(c.queueMode==='queue')ok(c.mode==='live','Demo candidates cannot enter the private queue');\nc.pushedSince=new Date(Date.now()-c.daysSincePush*86400000).toISOString().slice(0,10);\nc.manifestUrl='https://api.github.com/repos/'+c.repoOwner+'/'+c.repoName+'/contents/src/data/approved-tools.json?ref='+c.reviewBranch;\nconst q='topic:artificial-intelligence is:public archived:false stars:>='+c.minimumStars+' pushed:>='+c.pushedSince;\nc.searchUrl='https://api.github.com/search/repositories?q='+encodeURIComponent(q)+'&sort=updated&order=desc&per_page='+c.searchPageSize;\nreturn [{json:c}];"
+      },
+      "id": "a380ccb2-f287-43d2-b55f-1e5c27fecad9",
+      "name": "Configure discovery",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        90
+      ],
+      "notes": "Demo / preview by default. Live discovery is read-only until private queue is enabled.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2e97366f-c017-4d55-ad13-04ef658597ca",
+              "leftValue": "={{ $json.mode === \"live\" }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0ee2280a-b2bc-431a-a808-30ecb4424a3e",
+      "name": "Use live source?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        460,
+        90
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.manifestUrl }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github.raw+json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "6115b23b-f856-42ca-ae9b-52c06aac0e28",
+      "name": "Fetch approved manifest",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        -60
+      ],
+      "notes": "Select your existing repository-specific GitHub Bearer credential.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $(\"Configure discovery\").first().json.searchUrl }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "3a00f4f7-014e-434b-aea3-f9ab4c9e7c2a",
+      "name": "Search public GitHub repositories",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        940,
+        -60
+      ],
+      "notes": "One public, unauthenticated search. No README, assets or project pages fetched.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Fictional fixture only; never queued.\nconst date=new Date().toISOString(),p=(id,name,patch={})=>({id,name,full_name:'fixture-org/'+name,html_url:'https://github.com/fixture-org/'+name,owner:{type:'Organization'},private:false,archived:false,disabled:false,fork:false,topics:['artificial-intelligence','ai-agents'],license:{spdx_id:'MIT'},pushed_at:date,stargazers_count:100,homepage:'',description:'Do not copy this vendor text',...patch});\nconst already=p(3,'known-tool');\nconst manifest={schemaVersion:1,complete:true,records:[{id:'known-tool',title:'Known Tool',sourceUrl:already.html_url,details:{officialUrl:'https://example.com/known-tool'},approved:true,rightsConfirmed:true,review:{status:'approved'}}]};\nconst a=p(1,'demo-automation'),b=p(2,'demo-editor',{topics:['artificial-intelligence','code-generation']});\nconst search={incomplete_results:false,items:[a,b,{...a},already,p(4,'archived-tool',{archived:true}),p(5,'unknown-license',{license:{spdx_id:'NOASSERTION'}}),p(6,'awesome-ai') ]};\nreturn [{json:{manifest,search}}];"
+      },
+      "id": "24da9cd2-8b52-4bfc-a47e-b3cd519d714a",
+      "name": "Demo fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        250
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Private candidate intake only. Never turns discoveries into approved manifest records.\n// No network calls, URL constructor, external modules, AI model, copied vendor descriptions or assets.\nconst c=$('Configure discovery').first().json;\nconst incoming=$input.first().json;\nfunction check(v,m){if(!v)throw Error(m)}\nfunction bodyOf(response,label){\n  check(response?.statusCode===200,label+' request did not succeed');\n  let b=response.body;\n  if(typeof b==='string'){try{b=JSON.parse(b)}catch{throw Error(label+' response is not JSON')}}\n  check(b&&typeof b==='object'&&!Array.isArray(b),label+' response is malformed');\n  return b;\n}\nconst manifest=c.mode==='demo'?incoming.manifest:bodyOf($('Fetch approved manifest').first().json,'Approved manifest');\nconst search=c.mode==='demo'?incoming.search:bodyOf(incoming,'GitHub search');\ncheck(manifest?.schemaVersion===1&&manifest.complete===true&&Array.isArray(manifest.records)&&manifest.records.length>0&&manifest.records.length<=500,'Approved manifest must be a complete schemaVersion 1 snapshot');\ncheck(manifest.records.every(r=>r&&typeof r.title==='string'&&typeof r.id==='string'&&typeof r.sourceUrl==='string'&&typeof r.details?.officialUrl==='string'&&r.approved===true&&r.rightsConfirmed===true&&r.review?.status==='approved'),'Approved manifest contains incomplete or unapproved records');\ncheck(search?.incomplete_results===false&&Array.isArray(search.items)&&search.items.length<=c.searchPageSize,'Search returned incomplete or malformed results; retry later');\nconst now=Date.now(),today=new Date(now).toISOString().slice(0,10);\nconst cutoff=Date.parse(c.pushedSince+'T00:00:00Z');\nconst licenses=new Set(['MIT','Apache-2.0','BSD-2-Clause','BSD-3-Clause','ISC','MPL-2.0','GPL-2.0','GPL-2.0-only','GPL-2.0-or-later','GPL-3.0','GPL-3.0-only','GPL-3.0-or-later','AGPL-3.0','AGPL-3.0-only','AGPL-3.0-or-later','LGPL-2.1','LGPL-2.1-only','LGPL-3.0','LGPL-3.0-only','Unlicense','EUPL-1.2']);\nconst topicsMap={\n 'ai-agents':'Automation','agents':'Automation','workflow-automation':'Automation','automation':'Automation','agentic-ai':'Automation',\n 'coding-assistant':'Coding','code-generation':'Coding','developer-tools':'Coding','llm-code':'Coding','ide':'Coding',\n 'image-generation':'Design & images','image-editing':'Design & images','diffusion':'Design & images','computer-vision':'Design & images','text-to-image':'Design & images',\n 'video-generation':'Video & media','text-to-video':'Video & media','speech-to-text':'Video & media','text-to-speech':'Video & media','audio':'Video & media','video':'Video & media',\n 'writing':'Writing & productivity','productivity':'Writing & productivity','document-processing':'Writing & productivity','note-taking':'Writing & productivity',\n 'rag':'Assistants & research','retrieval-augmented-generation':'Assistants & research','chatbot':'Assistants & research','llm':'Assistants & research','large-language-models':'Assistants & research','search':'Assistants & research','research-assistant':'Assistants & research','ai-assistant':'Assistants & research'\n};\nconst exclusions=new Set(['awesome','awesome-list','dataset','datasets','tutorial','tutorials','course','courses','research-paper','papers','reading-list','benchmark','benchmarks','model-weights']);\nconst key=s=>String(s??'').toLowerCase().replace(/[^a-z0-9]/g,'');\n// Minimal conservative HTTPS link parsing; do not resolve or follow candidate links.\n// Reject credentials, non-DNS hosts, ports, whitespace, percent-encoded paths, query/fragment.\nfunction publicLink(v){\n  if(typeof v!=='string'||v.length>500)return '';\n  const m=/^https:\\/\\/([a-z0-9.-]+)(\\/[a-z0-9._~!$&()*+,;=:@/\\-]*)?$/i.exec(v.trim());\n  if(!m)return '';\n  const h=m[1].toLowerCase(),parts=h.split('.');\n  if(h.length>253||parts.length<2||!parts.every(x=>/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(x))||!/^[a-z][a-z0-9-]*$/.test(parts.at(-1))||/\\.(localhost|local|internal|lan|home|test|invalid|onion|example)$/.test(h))return '';\n  const p=m[2]??'/';\n  if(p.split('/').some(x=>x==='.'||x==='..'))return '';\n  return 'https://'+h+p;\n}\nfunction urlKey(v){\n const s=publicLink(v);if(!s)return '';\n const normalized=s.replace(/\\/+$/,'').replace(/^https:\\/\\/www\\./,'https://');\n return /^https:\\/\\/github\\.com\\//i.test(normalized)?normalized.toLowerCase():normalized;\n}\nconst listedNames=new Set(manifest.records.flatMap(r=>[key(r.id),key(r.title)])),listedUrls=new Set(manifest.records.flatMap(r=>[urlKey(r.sourceUrl),urlKey(r.details.officialUrl)]).filter(Boolean));\nconst seenIds=new Set(),seenURLs=new Set(),seenNames=new Set(),candidates=[],skipped={};\nconst skip=reason=>{skipped[reason]=(skipped[reason]??0)+1};\nfor(const r of search.items){\n if(!r||typeof r!=='object'||!Number.isSafeInteger(r.id)||r.id<1){skip('malformed');continue}\n if(seenIds.has(r.id)){skip('duplicateDiscovery');continue}seenIds.add(r.id);\n if(r.private!==false||r.archived!==false||r.disabled!==false||r.fork!==false||r.owner?.type!=='Organization'){skip('nonPublicInactiveForkOrPersonal');continue}\n if(typeof r.full_name!=='string'||! /^[a-z0-9][a-z0-9-]{0,99}\\/[a-z0-9_.-]{1,100}$/i.test(r.full_name)||r.name!==r.full_name.split('/')[1]){skip('malformed');continue}\n const repoUrl='https://github.com/'+r.full_name;\n if(urlKey(r.html_url)!==urlKey(repoUrl)||!publicLink(repoUrl)){skip('sourceMismatch');continue}\n const topics=Array.isArray(r.topics)?[...new Set(r.topics.filter(t=>typeof t==='string').map(t=>t.toLowerCase()))]:[];\n if(topics.some(t=>exclusions.has(t))||/(^|[-_.])(awesome|dataset|tutorial|course|paper|benchmark)([-_.]|$)/i.test(r.name)){skip('notToolCandidate');continue}\n const hints=Object.keys(topicsMap).filter(t=>topics.includes(t));\n if(!hints.length){skip('noToolTopicSignal');continue}\n const spdx=r.license?.spdx_id;\n if(!licenses.has(spdx)){skip('missingOrUnrecognizedLicenseSignal');continue}\n const pushed=Date.parse(r.pushed_at);\n if(!Number.isFinite(pushed)||pushed<cutoff||pushed>now+300000||(typeof r.stargazers_count!=='number')||r.stargazers_count<c.minimumStars){skip('activityOrPopularityFilter');continue}\n const homepage=publicLink(r.homepage),title=r.name.replace(/[-_]+/g,' ').trim(),nameKey=key(title);\n const candidateLinks=[urlKey(repoUrl),urlKey(homepage)].filter(Boolean);\n if(!nameKey||listedNames.has(nameKey)||candidateLinks.some(u=>listedUrls.has(u))){skip('existingCatalog');continue}\n if(seenNames.has(nameKey)||candidateLinks.some(u=>seenURLs.has(u))){skip('duplicateDiscovery');continue}\n if(candidates.length>=c.maxCandidates){skip('batchLimit');continue}\n const category=topicsMap[hints[0]];\n // Topic-based orientation, not a claim of capabilities, quality, or permission to reuse content.\n const draftDescription='This repository is indexed under the '+hints.slice(0,3).join(', ')+' GitHub topic'+(hints.length>1?'s':'')+'. Review the official documentation to determine whether it provides a usable tool for '+category.toLowerCase()+'.';\n const candidate={candidateKey:(c.mode==='demo'?'demo-github-':'github-')+r.id,title,sourceUrl:repoUrl,categoryHint:category,draftDescription,homepageHint:homepage,topicHints:hints.slice(0,8),licenseSignal:spdx,lastPushDate:new Date(pushed).toISOString().slice(0,10),discoveredAt:today,reviewStatus:'pending',approved:false,rightsConfirmed:false,notes:'Verify project identity and what it does; confirm source rights and write an original factual listing. The code license signal does not clear names, logos, images, commercial use or other content.'};\n candidates.push(candidate);seenNames.add(nameKey);candidateLinks.forEach(u=>seenURLs.add(u));\n}\nconst report={mode:c.mode,queueMode:c.queueMode,source:'GitHub repository search',input:search.items.length,approvedCatalogCount:manifest.records.length,candidates:candidates.length,skipped,canQueue:c.mode==='live'&&c.queueMode==='queue'&&c.sourceUseConfirmed===true&&candidates.length>0,canPublish:false,runAt:new Date(now).toISOString()};\nreturn [{json:{report,candidates}}];\n"
+      },
+      "id": "cd017385-8b8c-4b16-995f-39d724760805",
+      "name": "Build private candidates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        90
+      ],
+      "notes": "Reject malformed/inactive/non-tool candidates; deduplicate against approved manifest. No content approval.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "de5b3606-3391-4648-a0ce-6b44a47825d8",
+              "leftValue": "={{ $json.report.canQueue }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a394198f-6dd8-4d00-a186-2ea96b2dc699",
+      "name": "Queue enabled?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        90
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const c=$('Configure discovery').first().json;\nconst r=$input.first().json;\nif(c.mode!=='live'||c.queueMode!=='queue'||c.sourceUseConfirmed!==true||r.report.canQueue!==true||r.report.canPublish!==false)throw Error('Queue write not enabled');\nreturn r.candidates.map(item=>{\n if(item.reviewStatus!=='pending'||item.approved!==false||item.rightsConfirmed!==false||!/^github-[1-9]\\d*$/.test(item.candidateKey))throw Error('Only pending live discoveries may enter the queue');\n return {json:{candidateKey:item.candidateKey,title:item.title,sourceUrl:item.sourceUrl,categoryHint:item.categoryHint,draftDescription:item.draftDescription,discoveredAt:item.discoveredAt,reviewStatus:'pending',candidateJson:JSON.stringify(item)}};\n});"
+      },
+      "id": "b26fc4b9-e857-4823-865b-fed3c617dd84",
+      "name": "Prepare queue rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1660,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "rowNotExists",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "ai-tools-discovery-queue"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "candidateKey",
+              "condition": "eq",
+              "keyValue": "={{ $json.candidateKey }}"
+            }
+          ]
+        }
+      },
+      "id": "76ead004-0e8c-4644-9cac-4400c091e9c5",
+      "name": "Skip existing queue rows",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1900,
+        -60
+      ],
+      "notes": "Create/select private ai-tools-discovery-queue table. Existing decisions are never overwritten.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "ai-tools-discovery-queue"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "candidateKey": "={{ $json.candidateKey }}",
+            "title": "={{ $json.title }}",
+            "sourceUrl": "={{ $json.sourceUrl }}",
+            "categoryHint": "={{ $json.categoryHint }}",
+            "draftDescription": "={{ $json.draftDescription }}",
+            "discoveredAt": "={{ $json.discoveredAt }}",
+            "reviewStatus": "={{ $json.reviewStatus }}",
+            "candidateJson": "={{ $json.candidateJson }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "candidateKey",
+              "displayName": "candidateKey",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sourceUrl",
+              "displayName": "sourceUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "categoryHint",
+              "displayName": "categoryHint",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "draftDescription",
+              "displayName": "draftDescription",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "discoveredAt",
+              "displayName": "discoveredAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reviewStatus",
+              "displayName": "reviewStatus",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "candidateJson",
+              "displayName": "candidateJson",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2b97b35b-b4f1-46e0-9190-4d6e799a4b0b",
+      "name": "Insert pending candidates",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2140,
+        -60
+      ],
+      "notes": "Private n8n table only. No GitHub writes or production deployment.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all();"
+      },
+      "id": "0e8538b6-a461-4d1b-8de9-49fe9fdafad9",
+      "name": "Review preview report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1660,
+        250
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual test": {
+      "main": [
+        [
+          {
+            "node": "Configure discovery",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily discovery": {
+      "main": [
+        [
+          {
+            "node": "Configure discovery",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure discovery": {
+      "main": [
+        [
+          {
+            "node": "Use live source?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Use live source?": {
+      "main": [
+        [
+          {
+            "node": "Fetch approved manifest",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Demo fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch approved manifest": {
+      "main": [
+        [
+          {
+            "node": "Search public GitHub repositories",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search public GitHub repositories": {
+      "main": [
+        [
+          {
+            "node": "Build private candidates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Demo fixture": {
+      "main": [
+        [
+          {
+            "node": "Build private candidates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build private candidates": {
+      "main": [
+        [
+          {
+            "node": "Queue enabled?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Queue enabled?": {
+      "main": [
+        [
+          {
+            "node": "Prepare queue rows",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Review preview report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare queue rows": {
+      "main": [
+        [
+          {
+            "node": "Skip existing queue rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip existing queue rows": {
+      "main": [
+        [
+          {
+            "node": "Insert pending candidates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York",
+    "executionTimeout": 120,
+    "saveDataSuccessExecution": "none",
+    "saveExecutionProgress": false,
+    "saveManualExecutions": true
+  },
+  "versionId": "f4c10a79-e6cd-4639-becc-29d7d6c42d53",
+  "tags": []
+}

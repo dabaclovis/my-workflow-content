@@ -112,3 +112,5 @@ check("n8n workflow graph, demo, approved source and stage-only branch",()=>{
  const prepared=execute("Prepare conditional commit",[{statusCode:404}],{"Configure workflow":lc,"Validate & build catalog":rr});assert(prepared.changed);assert.equal(prepared.body.branch,"ai-tools-review");
 });
 console.log("Passed",passed,"checks.");
+
+await import("./verify-discovery.mjs");
