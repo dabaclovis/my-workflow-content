@@ -1,0 +1,27 @@
+{
+  "id": "replace-with-stable-tool-slug",
+  "title": "REPLACE with verified product title",
+  "description": "REPLACE with a specific original factual description, based on your review of the official project.",
+  "sourceName": "REPLACE with verified provider or organization name",
+  "sourceUrl": "REPLACE with the exact candidate sourceUrl",
+  "category": "Automation",
+  "tags": ["REPLACE with relevant verified tags"],
+  "approved": false,
+  "rightsConfirmed": false,
+  "details": {
+    "officialUrl": "REPLACE with verified official project or website URL",
+    "pricingModel": "check provider",
+    "useCases": ["REPLACE with a verified practical use case"],
+    "verifiedAt": "",
+    "editorNote": "REPLACE with a specific independent caution or limitation."
+  },
+  "review": {
+    "status": "pending",
+    "reviewedAt": "",
+    "originalCopy": false,
+    "vendorSourceVerified": false,
+    "assetRights": "none",
+    "affiliateApproved": false,
+    "sourceHosts": []
+  }
+}

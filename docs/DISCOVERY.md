@@ -64,6 +64,8 @@ References checked December 24, 2026:
 
 ## Editorial handoff
 
+Workflow 03 now supports the individually approved handoff; see `docs/EDITORIAL-HANDOFF.md`. Add the private String column approvedListingJson and only mark a row reviewed after completing the editorial checks below. The queue still does not approve itself.
+
 - Review private pending rows. Confirm product identity, official source and current facts with the project's own documentation. Avoid copying the research note directly into the public entry; create a useful original description, practical verified use cases and an independent caution.
 - Verify any asset/brand rights, URL hosts, pricing terminology and relevant terms. Do not automatically mark source checks, original copy or rights confirmed. Discard unsuitable projects. Do not contact developers automatically. Keep rejection decisions in the table to avoid repeated discovery; remove obsolete pending rows periodically.
 - For a genuinely approved listing, prepare a new record following `docs/WORKFLOW.md` and the current `src/data/approved-tools.json` format. Append the reviewed record to the **complete** approved manifest on ai-tools-review without removing existing records. Set verified/approved dates and flags only when actually reviewed; the candidate queue's fields are not a publishable manifest.

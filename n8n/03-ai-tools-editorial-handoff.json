@@ -1,0 +1,691 @@
+{
+  "name": "Brotherfall AI Tools | Editorial approval → Review manifest",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "d25d173f-bbbf-40d8-ac40-543507723531",
+      "name": "Manual test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 6 * * *"
+            }
+          ]
+        }
+      },
+      "id": "9d1a976c-460b-460b-b3f1-acdbef0f8aac",
+      "name": "Daily editorial handoff",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// This is not a blanket approval of discovered candidates.\nconst c={\n \"mode\":\"demo\",\n \"writeMode\":\"preview\",\n \"ownerReviewConfirmed\":false,\n \"repoOwner\":\"dabaclovis\",\n \"repoName\":\"my-workflow-content\",\n \"reviewBranch\":\"ai-tools-review\",\n \"publishBranch\":\"ai-tools\",\n \"maxBatch\":10\n};\nconst ok=(v,m)=>{if(!v)throw Error(m)};\nok(['demo','live'].includes(c.mode),'mode must be demo or live');\nok(['preview','stage'].includes(c.writeMode),'writeMode must be preview or stage');\nok(c.repoOwner==='dabaclovis'&&c.repoName==='my-workflow-content'&&c.reviewBranch==='ai-tools-review'&&c.publishBranch==='ai-tools','Repository and branches are pinned');\nok(Number.isInteger(c.maxBatch)&&c.maxBatch>=1&&c.maxBatch<=10,'Batch must be 1 to 10 reviewed rows');\nif(c.writeMode==='stage')ok(c.mode==='live'&&c.ownerReviewConfirmed===true,'Live staging requires confirmation of human review process; demo never writes');\nc.apiUrl='https://api.github.com/repos/'+c.repoOwner+'/'+c.repoName+'/contents/src/data/approved-tools.json';\nc.manifestUrl=c.apiUrl+'?ref='+c.reviewBranch;\nreturn [{json:c}];"
+      },
+      "id": "da4f72b7-bd93-4064-8c57-fd67b52dab6e",
+      "name": "Configure handoff",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        250,
+        80
+      ],
+      "notes": "Default demo/preview; no external writes. Stage mode only after individual review.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "43354a20-8202-4d60-bd97-fe1154b9610b",
+              "leftValue": "={{ $json.mode === \"live\" }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "42c77083-ed76-497e-8445-3a48e1af315f",
+      "name": "Use live review queue?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        490,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "ai-tools-discovery-queue"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "reviewStatus",
+              "condition": "eq",
+              "keyValue": "reviewed"
+            }
+          ]
+        },
+        "returnAll": false,
+        "limit": "={{ $(\"Configure handoff\").first().json.maxBatch }}"
+      },
+      "id": "a196c323-ba51-4070-91da-669f45d91525",
+      "name": "Get reviewed rows",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        730,
+        -70
+      ],
+      "alwaysOutputData": true,
+      "notes": "Select your private data table. Only reviewed rows are retrieved.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const c=$('Configure handoff').first().json;\nconst rows=$input.all().map(x=>x.json).filter(x=>Object.keys(x??{}).length>0);\nif(rows.length>c.maxBatch)throw Error('Review batch exceeded limit');\nif(rows.some(r=>r.reviewStatus!=='reviewed'))throw Error('Data table read returned a non-reviewed row');\nreturn [{json:{rows,count:rows.length}}];"
+      },
+      "id": "836f095b-0a28-4213-ad5f-06478912355a",
+      "name": "Collect reviewed rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        970,
+        -70
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "de20278e-d03d-4a61-9c7a-236489c0c20f",
+              "leftValue": "={{ $json.count > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5a2b2dd4-7430-4dd2-a17e-999da7205e30",
+      "name": "Reviewed rows available?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1210,
+        -70
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{status:\"no-reviewed-rows\",canPublish:false}}];"
+      },
+      "id": "d781c26a-923b-4ec3-8627-58070b2351b0",
+      "name": "No reviewed rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1450,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $(\"Configure handoff\").first().json.manifestUrl }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "a79bb510-1333-488f-8964-d44cfcbee825",
+      "name": "Get approved manifest with SHA",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1450,
+        -20
+      ],
+      "notes": "Use existing repository-limited GitHub Bearer Auth. No direct production writes.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Fictional test data; no live writes.\nconst today=new Date().toISOString().slice(0,10);\nconst record=(id,title)=>({id,title,description:'Fictional reviewed example used only to test the append-only editorial handoff.',sourceName:'Fixture Organization',sourceUrl:'https://github.com/fixture-org/'+id,category:'Automation',tags:['example'],approved:true,rightsConfirmed:true,details:{officialUrl:'https://example.com/'+id,pricingModel:'check provider',verifiedAt:today,useCases:['Demonstrate editorial handoff validation'],editorNote:'Fictional example for tests only; no real capabilities are claimed.'},review:{status:'approved',reviewedAt:today,originalCopy:true,vendorSourceVerified:true,assetRights:'none',affiliateApproved:false,sourceHosts:['github.com','example.com']}});\nconst old=record('demo-existing','Demo Existing'),fresh=record('demo-new','Demo New');\nconst row=(id,r)=>({id,candidateKey:'demo-github-'+id,title:r.title,sourceUrl:r.sourceUrl,reviewStatus:'reviewed',candidateJson:JSON.stringify({candidateKey:'demo-github-'+id,sourceUrl:r.sourceUrl,reviewStatus:'pending',approved:false,rightsConfirmed:false,draftDescription:'Unreviewed research placeholder.'}),approvedListingJson:JSON.stringify(r)});\nreturn [{json:{rows:[row(1,fresh),row(2,old)],manifest:{schemaVersion:1,complete:true,records:[old]}}}];"
+      },
+      "id": "3e987254-a724-4383-bc1a-34810794d3d6",
+      "name": "Demo fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        730,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Shared build and n8n editorial validation. No network or AI calls.\nconst CATEGORIES = [\"Assistants & research\",\"Design & images\",\"Coding\",\"Writing & productivity\",\"Video & media\",\"Automation\"];\nconst CODES = {\"Assistants & research\":\"research\",\"Design & images\":\"design\",\"Coding\":\"coding\",\"Writing & productivity\":\"writing\",\"Video & media\":\"media\",\"Automation\":\"automation\"};\nfunction fail(condition, message){if(!condition)throw new Error(message)}\nfunction plain(v,key,max=200,min=1){\n  fail(typeof v===\"string\",key+\" must be text\");\n  const out=v.trim().replace(/\\s+/g,\" \");\n  fail(out.length>=min&&out.length<=max&&!/[<>\\u0000-\\u001f]/.test(out),key+\" is invalid\");\n  return out;\n}\n// n8n Code runners do not always expose WHATWG URL. Accept a deliberately\n// narrow HTTPS URI format with an ASCII DNS hostname; no imports are needed.\n// We reject IP literals, credentials, ports, backslashes, whitespace and\n// ambiguous dot paths rather than attempting to repair unsafe input.\nfunction parseHttps(v,key){\n  const raw=plain(v,key,2048);\n  fail(!/[\\s\\\\]/.test(raw),key+\" must be an absolute HTTPS URL\");\n  const m=/^https:\\/\\/([a-z0-9.-]+)([/?#][a-z0-9._~!$&()*+,;=:@/?#%\\-]*)?$/i.exec(raw);\n  fail(m,key+\" must be an absolute HTTPS URL\");\n  const hostname=m[1].toLowerCase(),labels=hostname.split(\".\");\n  fail(hostname.length<=253&&labels.length>=2&&labels.every(l=>/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(l))&&/^[a-z][a-z0-9-]*$/.test(labels.at(-1))&&!/\\.(localhost|local|internal|lan|home|test|invalid|onion|example)$/.test(hostname),key+\" must use a public DNS hostname without credentials or a port\");\n  let tail=m[2]??\"/\";\n  if(!tail.startsWith(\"/\"))tail=\"/\"+tail;\n  fail(!/%(?![a-f0-9]{2})/i.test(tail)&&(tail.match(/#/g)||[]).length<=1,key+\" contains invalid URL encoding\");\n  const route=tail.split(/[?#]/,1)[0];\n  fail(!route.split(\"/\").some(x=>/^\\.{1,2}$/.test(x.replace(/%2e/ig,\".\"))),key+\" contains an ambiguous dot path\");\n  return {href:\"https://\"+hostname+tail,hostname};\n}\nfunction https(v,key){return parseHttps(v,key).href}\nfunction host(v){return parseHttps(v,\"URL\").hostname}\nfunction day(v,key,now){\n  fail(typeof v===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(v),key+\" must be YYYY-MM-DD\");\n  const d=new Date(v+\"T00:00:00Z\");fail(!isNaN(d)&&d.toISOString().slice(0,10)===v,key+\" is not a date\");\n  fail(v<=now.toISOString().slice(0,10),key+\" cannot be in the future\");return v;\n}\nfunction texts(v,key,max=10){\n  fail(Array.isArray(v)&&v.length>=1&&v.length<=max,key+\" requires 1..\"+max+\" items\");\n  return [...new Set(v.map(s=>plain(s,key,150)))];\n}\nfunction normalizeManifest(manifest,opts={}){\n  const now=opts.now??new Date();const draft=opts.draft===true;\n  fail(manifest?.schemaVersion===1&&manifest.complete===true&&Array.isArray(manifest.records),\"Require complete schemaVersion 1 manifest\");\n  fail(manifest.records.length>0&&manifest.records.length<=(opts.maxRecords??500),\"Source record count invalid\");\n  const records=[],blocked=[],duplicates=[],seen=new Map(),urls=new Set();\n  for (let i=0;i<manifest.records.length;i++){\n    const r=manifest.records[i];\n    try{\n      const id=plain(r?.id,\"id\",100);fail(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id),\"stable lowercase hyphenated ID required\");\n      const title=plain(r.title,\"title\",100),description=plain(r.description,\"description\",300,25),sourceName=plain(r.sourceName,\"sourceName\",80);\n      const sourceUrl=https(r.sourceUrl,\"sourceUrl\"),officialUrl=https(r.details?.officialUrl,\"officialUrl\");\n      fail(CATEGORIES.includes(r.category),\"unknown category\");\n      const d=r.details;const verifiedAt=day(d.verifiedAt,\"verifiedAt\",now);\n      const age=(Date.parse(now.toISOString().slice(0,10))-Date.parse(verifiedAt))/86400000;\n      if(!draft)fail(age<=45,\"vendor fact-check expired (45 days)\");\n      const model=plain(d.pricingModel,\"pricingModel\",40);\n      // Public directory avoids numeric prices and unsupported free/paid guarantees.\n      fail(model===\"check provider\",\"pricingModel must be check provider; no unverified numeric prices\");\n      const rd=r.review??{};\n      if(!draft){\n        fail(r.approved===true&&r.rightsConfirmed===true&&rd.status===\"approved\",\"explicit editorial and rights approval required\");\n        fail(rd.originalCopy===true&&rd.vendorSourceVerified===true,\"original copy and vendor source must be checked by reviewer\");\n        fail(rd.assetRights===\"none\",\"third-party logos/screenshots are not allowed\");\n        const reviewedAt=day(rd.reviewedAt,\"reviewedAt\",now);fail(reviewedAt>=verifiedAt,\"review must follow source check\");\n        fail(Array.isArray(rd.sourceHosts)&&rd.sourceHosts.includes(host(sourceUrl))&&rd.sourceHosts.includes(host(officialUrl)),\"approved source and vendor hostname required\");\n      }\n      const details={officialUrl,pricingModel:model,useCases:texts(d.useCases,\"useCases\",8),verifiedAt,editorNote:plain(d.editorNote,\"editorNote\",270,15)};\n      let disclosure;\n      if(d.affiliateUrl){\n        fail(!draft&&rd.affiliateApproved===true&&opts.affiliateAllowed===true,\"affiliate links require approval and site enablement\");\n        details.affiliateUrl=https(d.affiliateUrl,\"affiliateUrl\");\n        fail(Array.isArray(rd.affiliateHosts)&&rd.affiliateHosts.includes(host(details.affiliateUrl)),\"approved affiliate hostname required\");\n        disclosure=\"We may earn a commission if you purchase through this link.\";\n      }\n      const rec={id,slug:id,title,description,category:r.category,tags:texts(r.tags,\"tags\",10),sourceName,sourceUrl,details,\n        reviewStatus:draft?\"research-draft\":\"approved\",reviewedAt:draft?null:rd.reviewedAt,\n        seoTitle:title+\" — AI Tools Directory\",metaDescription:description.slice(0,155),...(disclosure?{disclosure}:{})};\n      if(seen.has(id)){\n        fail(JSON.stringify(seen.get(id))===JSON.stringify(rec),\"conflicting duplicate ID\");\n        duplicates.push({index:i,id});continue;\n      }\n      fail(!urls.has(officialUrl),\"duplicate official URL\");\n      seen.set(id,rec);urls.add(officialUrl);records.push(rec);\n    }catch(e){blocked.push({index:i,id:typeof r?.id===\"string\"?r.id.slice(0,100):null,reason:e.message})}\n  }\n  records.sort((a,b)=>a.title.localeCompare(b.title,\"en\"));\n  return {catalog:{schemaVersion:1,site:\"ai-tools\",status:draft?\"preview\":\"approved\",records},report:{input:manifest.records.length,accepted:records.length,blocked,duplicates}};\n}\n\n// A complete human-reviewed listing is required; discovery metadata is not approval.\nconst c=$('Configure handoff').first().json,incoming=$input.first().json;\nif(c.reviewBranch!=='ai-tools-review'||c.publishBranch!=='ai-tools'||c.repoOwner!=='dabaclovis'||c.repoName!=='my-workflow-content')throw Error('Repository and branches are pinned');\nlet rows,manifest,sha;\nif(c.mode==='demo'){rows=incoming.rows;manifest=incoming.manifest}\nelse{\n rows=$('Collect reviewed rows').first().json.rows;\n if(incoming.statusCode!==200||incoming.body?.type!=='file'||incoming.body.encoding!=='base64'||typeof incoming.body.content!=='string'||!(/^[a-f0-9]{40}$/i.test(incoming.body.sha??'')))throw Error('Expected existing GitHub manifest file and SHA; refusing blind write');\n sha=incoming.body.sha;\n try{manifest=JSON.parse(Buffer.from(incoming.body.content,'base64').toString('utf8'))}catch{throw Error('Current approved manifest is not readable JSON')}\n}\nfail(Array.isArray(rows)&&rows.length<=c.maxBatch,'Invalid candidate batch');\nconst now=new Date(),opts={now,affiliateAllowed:false,maxRecords:500};\nconst current=normalizeManifest(manifest,opts);\nif(current.report.blocked.length||current.report.duplicates.length||current.report.accepted!==manifest.records.length)throw Error('Current approved manifest has invalid, stale or duplicate entries; review it before appending');\nconst originals=manifest.records.slice(),next=originals.slice(),known=new Map(current.catalog.records.map(r=>[r.id,r]));\nconst toStage=[],blocked=[],appended=[],alreadyStaged=[],seenRows=new Set();\nconst repoKey=s=>https(s,'GitHub project URL').replace(/\\/$/,'').toLowerCase();\nconst normTitle=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');\nconst repoPattern=/^https:\\/\\/github\\.com\\/[a-z0-9][a-z0-9-]{0,99}\\/[a-z0-9_.-]{1,100}$/i;\nfunction jsonObject(s,label){\n fail(typeof s==='string'&&s.length>0&&s.length<=16000,label+' must be a JSON object string (max 16 KB)');\n let o;try{o=JSON.parse(s)}catch{throw Error(label+' is not valid JSON')}\n fail(o&&typeof o==='object'&&!Array.isArray(o),label+' must be an object');return o;\n}\nfunction sanitizedRecord(raw,canonical){\n // Only the verified source-manifest schema is written; never copy private notes,\n // candidateJson, user identifiers, tokens, or arbitrary extra fields.\n const d=canonical.details;\n return {id:canonical.id,title:canonical.title,description:canonical.description,sourceName:canonical.sourceName,sourceUrl:canonical.sourceUrl,category:canonical.category,tags:canonical.tags,approved:true,rightsConfirmed:true,\n details:{officialUrl:d.officialUrl,pricingModel:d.pricingModel,useCases:d.useCases,verifiedAt:d.verifiedAt,editorNote:d.editorNote},\n review:{status:'approved',reviewedAt:canonical.reviewedAt,originalCopy:true,vendorSourceVerified:true,assetRights:'none',affiliateApproved:false,sourceHosts:[...new Set([host(canonical.sourceUrl),host(d.officialUrl)])]}};\n}\nfor(const row of rows){\n try{\n  fail(row&&Number.isSafeInteger(row.id)&&row.id>0,'Expected a saved n8n row ID');\n  fail(row.reviewStatus==='reviewed','Row is not individually reviewed');\n  fail(typeof row.candidateKey==='string'&&(c.mode==='demo'?/^demo-github-[1-9]\\d*$/:/^github-[1-9]\\d*$/).test(row.candidateKey),'Invalid candidate key or demo row in live mode');\n  fail(!seenRows.has(row.candidateKey),'Duplicate candidate key in review batch');seenRows.add(row.candidateKey);\n  const candidate=jsonObject(row.candidateJson,'candidateJson');\n  fail(candidate.candidateKey===row.candidateKey&&candidate.reviewStatus==='pending'&&candidate.approved===false&&candidate.rightsConfirmed===false,'Discovery provenance and original pending status must be preserved');\n  fail(typeof candidate.sourceUrl==='string'&&repoPattern.test(candidate.sourceUrl)&&repoKey(row.sourceUrl)===repoKey(candidate.sourceUrl),'Candidate project URL does not match the queue row');\n  if(c.mode==='live')fail(!/^https:\\/\\/github\\.com\\/fixture-org\\//i.test(candidate.sourceUrl),'Fictional fixtures may not enter live handoff');\n  const raw=jsonObject(row.approvedListingJson,'approvedListingJson');\n  fail(raw.approved===true&&raw.rightsConfirmed===true&&raw.review?.status==='approved'&&raw.review?.originalCopy===true&&raw.review?.vendorSourceVerified===true&&raw.review?.assetRights==='none'&&raw.review?.affiliateApproved===false,'Individual approval, source verification, original copy and rights attestations required');\n  fail(!raw.details?.affiliateUrl,'Affiliate links remain disabled');\n  fail(repoKey(raw.sourceUrl)===repoKey(candidate.sourceUrl),'Reviewed source must match the discovered GitHub project');\n  fail(typeof raw.description==='string'&&raw.description!==candidate.draftDescription&&!/^This repository is indexed under\\b/i.test(raw.description),'Replace the discovery placeholder with original, verified listing copy');\n  const validated=normalizeManifest({schemaVersion:1,complete:true,records:[raw]},opts);\n  fail(validated.report.accepted===1&&validated.report.blocked.length===0,validated.report.blocked[0]?.reason??'Listing failed editorial validation');\n  const record=validated.catalog.records[0],existing=known.get(record.id);\n  if(existing){\n   fail(JSON.stringify(existing)===JSON.stringify(record),'Existing listing ID has different content; updates require a separate manual review');\n   // Duplicate submitted rows for the same listing must not all be marked staged.\n   fail(!toStage.some(x=>x.listingId===record.id),'Listing already appears in this batch');\n   alreadyStaged.push({candidateKey:row.candidateKey,id:record.id});\n  }else{\n   fail(![...known.values()].some(r=>normTitle(r.title)===normTitle(record.title)||repoKey(r.sourceUrl)===repoKey(record.sourceUrl)||r.details.officialUrl===record.details.officialUrl),'Existing catalog title, source or official URL conflicts');\n   next.push(sanitizedRecord(raw,record));known.set(record.id,record);\n   appended.push({candidateKey:row.candidateKey,id:record.id,title:record.title});\n  }\n  toStage.push({id:row.id,candidateKey:row.candidateKey,approvedListingJson:row.approvedListingJson,listingId:record.id});\n }catch(e){blocked.push({candidateKey:typeof row?.candidateKey==='string'?row.candidateKey:null,reason:e.message})}\n}\nconst merged={...manifest,records:next},final=normalizeManifest(merged,opts);\nif(final.report.blocked.length||final.report.duplicates.length||final.report.accepted!==next.length)throw Error('Combined approved manifest failed the publisher validation; refusing entire batch');\nconst changed=appended.length>0;\nconst canStage=c.mode==='live'&&c.writeMode==='stage'&&c.ownerReviewConfirmed===true&&rows.length>0&&blocked.length===0;\nconst report={mode:c.mode,writeMode:c.writeMode,reviewedRows:rows.length,existingCount:originals.length,proposedCount:next.length,appended,alreadyStaged,blocked,changed,canStage,canPublish:false,runAt:now.toISOString(),targetBranch:c.reviewBranch};\nlet body=null;if(canStage&&changed){const raw=JSON.stringify(merged,null,2)+'\\n';fail(Buffer.byteLength(raw,'utf8')<=900000,'Manifest exceeds safe GitHub Contents size');body={message:'Stage individually approved AI tool listings',content:Buffer.from(raw,'utf8').toString('base64'),sha,branch:c.reviewBranch}}\nreturn [{json:{report,apiUrl:c.apiUrl,body,stagedRows:canStage?toStage:[]}}];\n"
+      },
+      "id": "ff50d5c8-71f0-41af-bf0d-6700e518dabd",
+      "name": "Validate and prepare manifest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1690,
+        90
+      ],
+      "notes": "Fail closed on unapproved, stale, duplicate, conflicting or unsafe records. Append only.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0b54e134-c899-491e-9a84-c3a6d2bc3e4f",
+              "leftValue": "={{ $json.report.canStage }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "05767b77-a193-4ab6-b49f-d78213b5430d",
+      "name": "Stage eligible?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1930,
+        90
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{status:\"preview-or-hold\",report:$input.first().json.report}}];"
+      },
+      "id": "7be02b9f-2d93-4f98-bf05-5fef5582e3c0",
+      "name": "Preview or hold",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2170,
+        330
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5fe3936b-4f30-4093-bb9d-6968b4b69cb6",
+              "leftValue": "={{ $json.report.changed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4f58df9a-8699-406e-9da2-fb2aa8463ef5",
+      "name": "Manifest changed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2170,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ $json.apiUrl }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}"
+      },
+      "id": "841e18c3-9ab2-4605-80be-d248d2b70462",
+      "name": "Commit approved manifest",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2410,
+        -180
+      ],
+      "notes": "Use existing repository-limited GitHub Bearer Auth. No direct production writes.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const plan=$('Validate and prepare manifest').first().json,r=$input.first().json;\nif(plan.report.canStage!==true||plan.body?.branch!=='ai-tools-review'||![200,201].includes(r.statusCode)||typeof r.body?.commit?.sha!=='string')throw Error('GitHub manifest commit not confirmed; queue statuses remain unchanged');\nreturn [{json:{status:'committed',commitSha:r.body.commit.sha,targetBranch:plan.body.branch}}];"
+      },
+      "id": "1b15905e-d738-4044-975c-8317dc971acf",
+      "name": "Confirm manifest commit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2650,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const p=$input.first().json;\nif(p.report.canStage!==true||p.report.changed!==false)throw Error('Unexpected unchanged state');\nreturn [{json:{status:'unchanged',targetBranch:p.report.targetBranch}}];"
+      },
+      "id": "2a7c77ee-9c47-49a4-90cd-3d7ca0da7477",
+      "name": "Already staged",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2410,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const result=$input.first().json,p=$('Validate and prepare manifest').first().json;\nif(!['committed','unchanged'].includes(result.status)||p.report.canStage!==true||p.report.targetBranch!=='ai-tools-review'||p.report.blocked.length)throw Error('No confirmed staging; refusing queue updates');\nreturn p.stagedRows.map(r=>({json:{...r,reviewStatus:'staged'}}));"
+      },
+      "id": "a3550327-60b0-40aa-bdd7-973d1a173418",
+      "name": "Prepare staged queue updates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2890,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "ai-tools-discovery-queue"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "candidateKey",
+              "condition": "eq",
+              "keyValue": "={{ $json.candidateKey }}"
+            },
+            {
+              "keyName": "reviewStatus",
+              "condition": "eq",
+              "keyValue": "reviewed"
+            },
+            {
+              "keyName": "approvedListingJson",
+              "condition": "eq",
+              "keyValue": "={{ $json.approvedListingJson }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "reviewStatus": "staged"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "reviewStatus",
+              "displayName": "reviewStatus",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ff3426c6-8b5b-4f73-82a4-8a2599112024",
+      "name": "Mark reviewed rows staged",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3130,
+        -40
+      ],
+      "notes": "Update only the same reviewed approval, after a confirmed commit or exact already-staged match.",
+      "notesInFlow": true
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual test": {
+      "main": [
+        [
+          {
+            "node": "Configure handoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily editorial handoff": {
+      "main": [
+        [
+          {
+            "node": "Configure handoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure handoff": {
+      "main": [
+        [
+          {
+            "node": "Use live review queue?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Use live review queue?": {
+      "main": [
+        [
+          {
+            "node": "Get reviewed rows",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Demo fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get reviewed rows": {
+      "main": [
+        [
+          {
+            "node": "Collect reviewed rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect reviewed rows": {
+      "main": [
+        [
+          {
+            "node": "Reviewed rows available?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reviewed rows available?": {
+      "main": [
+        [
+          {
+            "node": "Get approved manifest with SHA",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No reviewed rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get approved manifest with SHA": {
+      "main": [
+        [
+          {
+            "node": "Validate and prepare manifest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Demo fixture": {
+      "main": [
+        [
+          {
+            "node": "Validate and prepare manifest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate and prepare manifest": {
+      "main": [
+        [
+          {
+            "node": "Stage eligible?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage eligible?": {
+      "main": [
+        [
+          {
+            "node": "Manifest changed?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preview or hold",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manifest changed?": {
+      "main": [
+        [
+          {
+            "node": "Commit approved manifest",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Already staged",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commit approved manifest": {
+      "main": [
+        [
+          {
+            "node": "Confirm manifest commit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirm manifest commit": {
+      "main": [
+        [
+          {
+            "node": "Prepare staged queue updates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Already staged": {
+      "main": [
+        [
+          {
+            "node": "Prepare staged queue updates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare staged queue updates": {
+      "main": [
+        [
+          {
+            "node": "Mark reviewed rows staged",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York",
+    "executionTimeout": 120,
+    "saveDataSuccessExecution": "none",
+    "saveExecutionProgress": false,
+    "saveManualExecutions": true
+  },
+  "versionId": "c5444f00-f210-4b6a-9a8f-d7ae76ead7f7",
+  "tags": []
+}

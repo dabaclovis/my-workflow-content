@@ -114,3 +114,5 @@ check("n8n workflow graph, demo, approved source and stage-only branch",()=>{
 console.log("Passed",passed,"checks.");
 
 await import("./verify-discovery.mjs");
+
+await import("./verify-handoff.mjs");

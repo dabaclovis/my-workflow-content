@@ -30,3 +30,13 @@ PASS discovery: fail closed on incomplete search, GitHub errors or unapproved so
 PASS discovery: reject mismatched URLs and non-public repositories; ignore unsafe homepage
 PASS discovery: cap batch and never queue when zero results
 Passed 7 discovery checks.
+PASS handoff: inactive graph, pinned review branch, no direct production or catalog writes
+PASS handoff: configuration gates demo and rejects production writes
+PASS handoff: demo validates one append and one identical existing record, never writes
+PASS handoff: live preview uses full manifest and prevents writes
+PASS handoff: live stage appends sanitized fields, preserves existing records, uses current file SHA
+PASS handoff: all-or-none on pending row, false review flag, copied placeholder, mismatched source, affiliate, stale
+PASS handoff: idempotent exact duplicate, conflicts held without modifying source
+PASS handoff: failed read or write does not mark rows; successful commit or identical state allows guarded update
+PASS handoff: empty reviewed queue produces no stage
+Passed 9 editorial handoff checks.

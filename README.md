@@ -67,6 +67,10 @@ The source and catalog are separate. Do not run a workflow that scrapes vendor w
 
 The separate `n8n/02-ai-tools-discovery.json` workflow finds potential public AI software projects via the documented GitHub repository Search API, screens and deduplicates them, then optionally inserts pending records into a private n8n Data Table. It is inactive by default and never modifies GitHub. See `docs/DISCOVERY.md`.
 
+## Editorial approval handoff
+
+The separate `n8n/03-ai-tools-editorial-handoff.json` workflow validates individually reviewed rows from the private discovery queue and conditionally appends approved records to the review-branch source manifest. No direct production publishing; see `docs/EDITORIAL-HANDOFF.md`.
+
 ## Project files
 `src/data/approved-tools.json`: approved source manifest.
 `src/data/catalogs/ai-tools.json`: generated public catalog.
