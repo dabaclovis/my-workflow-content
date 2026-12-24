@@ -8,11 +8,26 @@ function plain(v,key,max=200,min=1){
   fail(out.length>=min&&out.length<=max&&!/[<>\u0000-\u001f]/.test(out),key+" is invalid");
   return out;
 }
-function https(v,key){
-  let u;try{u=new URL(plain(v,key,2048))}catch{throw new Error(key+" must be an absolute URL")}
-  fail(u.protocol==="https:"&&!u.username&&!u.password&&u.hostname!=="localhost"&&!u.hostname.includes(":")&&!/^(127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(u.hostname),key+" must be a public HTTPS URL without credentials");
-  return u.href;
+// n8n Code runners do not always expose WHATWG URL. Accept a deliberately
+// narrow HTTPS URI format with an ASCII DNS hostname; no imports are needed.
+// We reject IP literals, credentials, ports, backslashes, whitespace and
+// ambiguous dot paths rather than attempting to repair unsafe input.
+function parseHttps(v,key){
+  const raw=plain(v,key,2048);
+  fail(!/[\s\\]/.test(raw),key+" must be an absolute HTTPS URL");
+  const m=/^https:\/\/([a-z0-9.-]+)([/?#][a-z0-9._~!$&()*+,;=:@/?#%\-]*)?$/i.exec(raw);
+  fail(m,key+" must be an absolute HTTPS URL");
+  const hostname=m[1].toLowerCase(),labels=hostname.split(".");
+  fail(hostname.length<=253&&labels.length>=2&&labels.every(l=>/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(l))&&/^[a-z][a-z0-9-]*$/.test(labels.at(-1))&&!/\.(localhost|local|internal|lan|home|test|invalid|onion|example)$/.test(hostname),key+" must use a public DNS hostname without credentials or a port");
+  let tail=m[2]??"/";
+  if(!tail.startsWith("/"))tail="/"+tail;
+  fail(!/%(?![a-f0-9]{2})/i.test(tail)&&(tail.match(/#/g)||[]).length<=1,key+" contains invalid URL encoding");
+  const route=tail.split(/[?#]/,1)[0];
+  fail(!route.split("/").some(x=>/^\.{1,2}$/.test(x.replace(/%2e/ig,"."))),key+" contains an ambiguous dot path");
+  return {href:"https://"+hostname+tail,hostname};
 }
+function https(v,key){return parseHttps(v,key).href}
+function host(v){return parseHttps(v,"URL").hostname}
 function day(v,key,now){
   fail(typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v),key+" must be YYYY-MM-DD");
   const d=new Date(v+"T00:00:00Z");fail(!isNaN(d)&&d.toISOString().slice(0,10)===v,key+" is not a date");
@@ -46,14 +61,14 @@ function normalizeManifest(manifest,opts={}){
         fail(rd.originalCopy===true&&rd.vendorSourceVerified===true,"original copy and vendor source must be checked by reviewer");
         fail(rd.assetRights==="none","third-party logos/screenshots are not allowed");
         const reviewedAt=day(rd.reviewedAt,"reviewedAt",now);fail(reviewedAt>=verifiedAt,"review must follow source check");
-        fail(Array.isArray(rd.sourceHosts)&&rd.sourceHosts.includes(new URL(sourceUrl).hostname)&&rd.sourceHosts.includes(new URL(officialUrl).hostname),"approved source and vendor hostname required");
+        fail(Array.isArray(rd.sourceHosts)&&rd.sourceHosts.includes(host(sourceUrl))&&rd.sourceHosts.includes(host(officialUrl)),"approved source and vendor hostname required");
       }
       const details={officialUrl,pricingModel:model,useCases:texts(d.useCases,"useCases",8),verifiedAt,editorNote:plain(d.editorNote,"editorNote",270,15)};
       let disclosure;
       if(d.affiliateUrl){
         fail(!draft&&rd.affiliateApproved===true&&opts.affiliateAllowed===true,"affiliate links require approval and site enablement");
         details.affiliateUrl=https(d.affiliateUrl,"affiliateUrl");
-        fail(Array.isArray(rd.affiliateHosts)&&rd.affiliateHosts.includes(new URL(details.affiliateUrl).hostname),"approved affiliate hostname required");
+        fail(Array.isArray(rd.affiliateHosts)&&rd.affiliateHosts.includes(host(details.affiliateUrl)),"approved affiliate hostname required");
         disclosure="We may earn a commission if you purchase through this link.";
       }
       const rec={id,slug:id,title,description,category:r.category,tags:texts(r.tags,"tags",10),sourceName,sourceUrl,details,

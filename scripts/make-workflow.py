@@ -73,6 +73,7 @@ if(c.writeMode==='preview')reasons.push('Preview mode: no repository writes');
 const canWrite=reasons.length===0;
 return [{json:{catalog:result.catalog,report:{...result.report,site:c.site,sourceMode:c.sourceMode,writeMode:c.writeMode,runAt:new Date().toISOString(),canWrite,reasons}}}];'''
 nodes['Validate & build catalog']['parameters']['jsCode']=policy+tail
+(base/'n8n/validate-and-build-catalog.js').write_text(policy+tail+'\n')
 nodes['Validate & build catalog']['notes']='Original copy, source check, 45-day freshness, no third-party assets, explicit host approval, affiliate approval gate.'
 nodes['Validate & build catalog']['notesInFlow']=True
 nodes['Prepare conditional commit']['parameters']['jsCode']=nodes['Prepare conditional commit']['parameters']['jsCode'].replace("if(!candidate.report.canWrite)","if(c.targetBranch!=='ai-tools-review')throw new Error('Only dedicated review branch may be updated');\nif(!candidate.report.canWrite)")

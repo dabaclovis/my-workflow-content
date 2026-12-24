@@ -19,6 +19,7 @@ check("owner approval is mandatory",()=>{const pending=normalizeManifest(manifes
 const valid=normalizeManifest(reviewed);
 check("approved source builds 12 records",()=>{assert.equal(valid.report.blocked.length,0);assert.equal(valid.catalog.records.length,12);assert.equal(valid.catalog.status,"approved")});
 check("reject unsafe link",()=>{const a=structuredClone(reviewed);a.records[0].sourceUrl="javascript:alert(1)";assert.equal(normalizeManifest(a).report.blocked.length,1)});
+check("reject ambiguous or non-public HTTPS links",()=>{for(const value of ["https://127.0.0.1/","https://2130706433/","https://0x7f000001/","https://localhost/","https://test.local/","https://user@example.com/","https://example.com:444/","https://example.com/%2e%2e/a","https://example.com/%ZZ","https://example.com\\evil","https://example.com/a b"]){const a=structuredClone(reviewed);a.records[0].sourceUrl=value;assert.equal(normalizeManifest(a).report.blocked.length,1,value)}});
 check("reject copied assets",()=>{const a=structuredClone(reviewed);a.records[0].review.assetRights="licensed-logo";assert.equal(normalizeManifest(a).report.blocked.length,1)});
 check("reject stale verification",()=>{const a=structuredClone(reviewed);a.records[0].details.verifiedAt="2000-01-01";assert.equal(normalizeManifest(a).report.blocked.length,1)});
 check("reject unknown source host",()=>{const a=structuredClone(reviewed);a.records[0].review.sourceHosts=[];assert.equal(normalizeManifest(a).report.blocked.length,1)});
@@ -98,13 +99,15 @@ check("approved manifest matches public catalog in production",()=>{
  assert.deepEqual(result.catalog,currentCatalog);
 });
 check("n8n workflow graph, demo, approved source and stage-only branch",()=>{
- const w=JSON.parse(read("n8n/01-ai-tools-editorial-publisher.json"));assert.equal(w.active,false);const names=new Set(w.nodes.map(n=>n.name));for(const [from,c] of Object.entries(w.connections)){assert(names.has(from));for(const output of c.main)for(const n of output)assert(names.has(n.node))}
- const execute=(name,input=[],lookup={},override)=>{const n=w.nodes.find(n=>n.name===name);const out=json=>({json});return new Function("$input","$","Buffer",override??n.parameters.jsCode)({first:()=>out(input[0]),all:()=>input.map(out)},n=>({first:()=>out(lookup[n])}),Buffer)[0].json};
+ const w=JSON.parse(read("n8n/01-ai-tools-editorial-publisher.json"));assert.equal(w.active,false);assert.equal(read("n8n/validate-and-build-catalog.js").trimEnd(),w.nodes.find(n=>n.name==="Validate & build catalog").parameters.jsCode.trimEnd());const names=new Set(w.nodes.map(n=>n.name));for(const [from,c] of Object.entries(w.connections)){assert(names.has(from));for(const output of c.main)for(const n of output)assert(names.has(n.node))}
+ const execute=(name,input=[],lookup={},override)=>{const n=w.nodes.find(n=>n.name===name);const out=json=>({json});return new Function("$input","$","Buffer","URL",override??n.parameters.jsCode)({first:()=>out(input[0]),all:()=>input.map(out)},n=>({first:()=>out(lookup[n])}),Buffer,undefined)[0].json};
  const c=execute("Configure workflow"),demo=execute("Demo fixture"),r=execute("Validate & build catalog",[demo],{"Configure workflow":c});assert.equal(r.catalog.records.length,1);assert.equal(r.report.duplicates.length,1);assert(!r.report.canWrite);
  const cfgCode=w.nodes.find(n=>n.name==="Configure workflow").parameters.jsCode;
  assert.throws(()=>execute("Configure workflow",[],{},cfgCode.replace('"writeMode":"preview"','"writeMode":"publish"')),/Only preview or stage/);
  const lc={...c,sourceMode:"live",writeMode:"stage",sourceRightsConfirmed:true};
  const rr=execute("Validate & build catalog",[{statusCode:200,body:reviewed}],{"Configure workflow":lc});assert(rr.report.canWrite);
+ const source=JSON.parse(read("src/data/approved-tools.json"));const actual=execute("Validate & build catalog",[{statusCode:200,body:source}],{"Configure workflow":lc});assert.equal(actual.report.blocked.length,0);assert.deepEqual(actual.catalog,currentCatalog);
+ const same=execute("Prepare conditional commit",[{statusCode:200,body:{type:"file",sha:"test-sha",encoding:"base64",content:Buffer.from(JSON.stringify(currentCatalog)).toString("base64")}}],{"Configure workflow":lc,"Validate & build catalog":actual});assert.equal(same.changed,false);
  const held=execute("Validate & build catalog",[{statusCode:200,body:manifest}],{"Configure workflow":lc});assert(!held.report.canWrite);
  const prepared=execute("Prepare conditional commit",[{statusCode:404}],{"Configure workflow":lc,"Validate & build catalog":rr});assert(prepared.changed);assert.equal(prepared.body.branch,"ai-tools-review");
 });
