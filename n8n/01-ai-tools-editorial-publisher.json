@@ -1,0 +1,532 @@
+{
+  "name": "Brotherfall AI Tools | Approved Catalog → Review Branch",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "47dbe3ec-c120-4f01-ab33-4531e138a361",
+      "name": "Manual test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "10 6 * * *"
+            }
+          ]
+        }
+      },
+      "id": "aeb00248-51ef-4749-898e-7f1154e83392",
+      "name": "Scheduled refresh",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Configure this workflow only after owner approval.\n// Demo preview does not perform HTTP requests or repository writes.\nconst c = {\n  \"site\":\"ai-tools\",\n  \"sourceMode\":\"demo\",\n  \"writeMode\":\"preview\",\n  \"repoOwner\":\"dabaclovis\",\n  \"repoName\":\"my-workflow-content\",\n  \"reviewBranch\":\"ai-tools-review\",\n  \"publishBranch\":\"ai-tools\",\n  \"sourceRightsConfirmed\":false,\n  \"affiliateAllowed\":false,\n  \"maxRecords\":500,\n  \"minimumRecords\":1,\n  \"maxDropPercent\":50,\n  \"allowLargeDrop\":false\n};\nconst ok=(v,m)=>{if(!v)throw Error(m)};\nok(['demo','live'].includes(c.sourceMode),'sourceMode must be demo or live');\nok(['preview','stage'].includes(c.writeMode),'Only preview or stage are allowed. Production requires a reviewed merge.');\nok(c.repoOwner==='dabaclovis'&&c.repoName==='my-workflow-content','Destination is pinned to the requested repository');\nok(c.reviewBranch==='ai-tools-review'&&c.publishBranch==='ai-tools','Destination is pinned to dedicated AI tools branches');\nok(Number.isInteger(c.maxRecords)&&c.maxRecords>0&&c.maxRecords<=500,'maxRecords must be 1..500');\nok(Number.isInteger(c.minimumRecords)&&c.minimumRecords>=1&&c.minimumRecords<=c.maxRecords,'minimumRecords invalid');\nok(typeof c.maxDropPercent==='number'&&c.maxDropPercent>=0&&c.maxDropPercent<=100,'maxDropPercent invalid');\nif(c.sourceMode==='live')ok(c.sourceRightsConfirmed===true,'Confirm source rights and editorial approval before live mode');\nif(c.writeMode==='stage')ok(c.sourceMode==='live','Demo data must never be written');\nconst prefix='https://api.github.com/repos/'+c.repoOwner+'/'+c.repoName+'/contents/';\nc.sourceUrl=prefix+'src/data/approved-tools.json?ref='+encodeURIComponent(c.reviewBranch);\nc.apiUrl=prefix+'src/data/catalogs/ai-tools.json';\nc.targetBranch=c.reviewBranch;\nreturn [{json:c}];"
+      },
+      "id": "fd661097-abef-4c2b-9cdf-76e02a6c1483",
+      "name": "Configure workflow",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        80
+      ],
+      "notes": "Repository pinned to dabaclovis/my-workflow-content. Writes only ai-tools-review; production branch ai-tools is never written directly.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3ed3c29b-47db-4058-b9fc-a19503b0e45c",
+              "leftValue": "={{ $json.sourceMode === \"live\" }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "68bceeec-4179-409b-b65f-ffc4c4eabfaa",
+      "name": "Use live source?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Fictional test listing: never eligible to write, even if flags change.\nconst day=new Date().toISOString().slice(0,10);\nconst r={id:'demo-example',title:'Example Tool',description:'Fictional AI tool used only for local workflow demonstration.',sourceName:'Example Provider',sourceUrl:'https://example.com/docs',category:'Automation',tags:['demo'],approved:false,rightsConfirmed:false,details:{officialUrl:'https://example.com/tool',pricingModel:'check provider',useCases:['Demonstrate catalog formatting'],verifiedAt:day,editorNote:'Demo entry only, not a real product or recommendation.'},review:{status:'pending'}};\nreturn [{json:{schemaVersion:1,complete:true,records:[r,JSON.parse(JSON.stringify(r))]}}];"
+      },
+      "id": "04204d98-00eb-4ab3-a95b-734c9b71cb23",
+      "name": "Demo fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        680,
+        250
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.sourceUrl }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github.raw+json"
+            }
+          ]
+        }
+      },
+      "id": "0e547e08-9f5d-4428-95bd-a863549a2610",
+      "name": "Fetch approved JSON",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        -90
+      ],
+      "notes": "Set Generic Credential Type > Bearer Auth to your repository-limited GitHub credential. Fetches only the approved manifest from ai-tools-review.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Shared build and n8n editorial validation. No network or AI calls.\nconst CATEGORIES = [\"Assistants & research\",\"Design & images\",\"Coding\",\"Writing & productivity\",\"Video & media\",\"Automation\"];\nconst CODES = {\"Assistants & research\":\"research\",\"Design & images\":\"design\",\"Coding\":\"coding\",\"Writing & productivity\":\"writing\",\"Video & media\":\"media\",\"Automation\":\"automation\"};\nfunction fail(condition, message){if(!condition)throw new Error(message)}\nfunction plain(v,key,max=200,min=1){\n  fail(typeof v===\"string\",key+\" must be text\");\n  const out=v.trim().replace(/\\s+/g,\" \");\n  fail(out.length>=min&&out.length<=max&&!/[<>\\u0000-\\u001f]/.test(out),key+\" is invalid\");\n  return out;\n}\nfunction https(v,key){\n  let u;try{u=new URL(plain(v,key,2048))}catch{throw new Error(key+\" must be an absolute URL\")}\n  fail(u.protocol===\"https:\"&&!u.username&&!u.password&&u.hostname!==\"localhost\"&&!u.hostname.includes(\":\")&&!/^(127\\.|10\\.|192\\.168\\.|169\\.254\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.)/.test(u.hostname),key+\" must be a public HTTPS URL without credentials\");\n  return u.href;\n}\nfunction day(v,key,now){\n  fail(typeof v===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(v),key+\" must be YYYY-MM-DD\");\n  const d=new Date(v+\"T00:00:00Z\");fail(!isNaN(d)&&d.toISOString().slice(0,10)===v,key+\" is not a date\");\n  fail(v<=now.toISOString().slice(0,10),key+\" cannot be in the future\");return v;\n}\nfunction texts(v,key,max=10){\n  fail(Array.isArray(v)&&v.length>=1&&v.length<=max,key+\" requires 1..\"+max+\" items\");\n  return [...new Set(v.map(s=>plain(s,key,150)))];\n}\nfunction normalizeManifest(manifest,opts={}){\n  const now=opts.now??new Date();const draft=opts.draft===true;\n  fail(manifest?.schemaVersion===1&&manifest.complete===true&&Array.isArray(manifest.records),\"Require complete schemaVersion 1 manifest\");\n  fail(manifest.records.length>0&&manifest.records.length<=(opts.maxRecords??500),\"Source record count invalid\");\n  const records=[],blocked=[],duplicates=[],seen=new Map(),urls=new Set();\n  for (let i=0;i<manifest.records.length;i++){\n    const r=manifest.records[i];\n    try{\n      const id=plain(r?.id,\"id\",100);fail(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id),\"stable lowercase hyphenated ID required\");\n      const title=plain(r.title,\"title\",100),description=plain(r.description,\"description\",300,25),sourceName=plain(r.sourceName,\"sourceName\",80);\n      const sourceUrl=https(r.sourceUrl,\"sourceUrl\"),officialUrl=https(r.details?.officialUrl,\"officialUrl\");\n      fail(CATEGORIES.includes(r.category),\"unknown category\");\n      const d=r.details;const verifiedAt=day(d.verifiedAt,\"verifiedAt\",now);\n      const age=(Date.parse(now.toISOString().slice(0,10))-Date.parse(verifiedAt))/86400000;\n      if(!draft)fail(age<=45,\"vendor fact-check expired (45 days)\");\n      const model=plain(d.pricingModel,\"pricingModel\",40);\n      // Public directory avoids numeric prices and unsupported free/paid guarantees.\n      fail(model===\"check provider\",\"pricingModel must be check provider; no unverified numeric prices\");\n      const rd=r.review??{};\n      if(!draft){\n        fail(r.approved===true&&r.rightsConfirmed===true&&rd.status===\"approved\",\"explicit editorial and rights approval required\");\n        fail(rd.originalCopy===true&&rd.vendorSourceVerified===true,\"original copy and vendor source must be checked by reviewer\");\n        fail(rd.assetRights===\"none\",\"third-party logos/screenshots are not allowed\");\n        const reviewedAt=day(rd.reviewedAt,\"reviewedAt\",now);fail(reviewedAt>=verifiedAt,\"review must follow source check\");\n        fail(Array.isArray(rd.sourceHosts)&&rd.sourceHosts.includes(new URL(sourceUrl).hostname)&&rd.sourceHosts.includes(new URL(officialUrl).hostname),\"approved source and vendor hostname required\");\n      }\n      const details={officialUrl,pricingModel:model,useCases:texts(d.useCases,\"useCases\",8),verifiedAt,editorNote:plain(d.editorNote,\"editorNote\",270,15)};\n      let disclosure;\n      if(d.affiliateUrl){\n        fail(!draft&&rd.affiliateApproved===true&&opts.affiliateAllowed===true,\"affiliate links require approval and site enablement\");\n        details.affiliateUrl=https(d.affiliateUrl,\"affiliateUrl\");\n        fail(Array.isArray(rd.affiliateHosts)&&rd.affiliateHosts.includes(new URL(details.affiliateUrl).hostname),\"approved affiliate hostname required\");\n        disclosure=\"We may earn a commission if you purchase through this link.\";\n      }\n      const rec={id,slug:id,title,description,category:r.category,tags:texts(r.tags,\"tags\",10),sourceName,sourceUrl,details,\n        reviewStatus:draft?\"research-draft\":\"approved\",reviewedAt:draft?null:rd.reviewedAt,\n        seoTitle:title+\" — AI Tools Directory\",metaDescription:description.slice(0,155),...(disclosure?{disclosure}:{})};\n      if(seen.has(id)){\n        fail(JSON.stringify(seen.get(id))===JSON.stringify(rec),\"conflicting duplicate ID\");\n        duplicates.push({index:i,id});continue;\n      }\n      fail(!urls.has(officialUrl),\"duplicate official URL\");\n      seen.set(id,rec);urls.add(officialUrl);records.push(rec);\n    }catch(e){blocked.push({index:i,id:typeof r?.id===\"string\"?r.id.slice(0,100):null,reason:e.message})}\n  }\n  records.sort((a,b)=>a.title.localeCompare(b.title,\"en\"));\n  return {catalog:{schemaVersion:1,site:\"ai-tools\",status:draft?\"preview\":\"approved\",records},report:{input:manifest.records.length,accepted:records.length,blocked,duplicates}};\n}\n// Sanitizes public catalog; used by static generator as a second gate.\nfunction validatePublicCatalog(catalog,config,now=new Date()){\n  fail(catalog?.schemaVersion===1&&catalog.site===\"ai-tools\"&&[\"approved\",\"preview\"].includes(catalog.status)&&Array.isArray(catalog.records),\"Invalid catalog\");\n  fail(catalog.records.length>0&&catalog.records.length<=500,\"Catalog must contain 1–500 records\");\n  const seen=new Set(),vendorUrls=new Set(),live=config.status===\"live\";\n  if(live){\n    fail(config.catalogReviewed&&config.policyReviewed&&config.privacyReviewed&&config.contactEnabled,\"Launch approvals and monitored contact are required\");\n    fail(typeof config.operatorLegalName===\"string\"&&config.operatorLegalName.trim().length>=2&&Number.isInteger(config.retentionDaysAfterResolution)&&config.retentionDaysAfterResolution>0&&config.retentionProcessConfirmed===true,\"Confirm legal operator and implemented retention process\");\n    fail(catalog.status===\"approved\",\"Research draft catalog cannot be published\");\n  }\n  for(const r of catalog.records){\n    fail(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.id)&&r.slug===r.id&&!seen.has(r.id),\"Invalid duplicate or unsafe slug\");\n    seen.add(r.id);plain(r.title,\"title\",100);plain(r.description,\"description\",300,25);plain(r.sourceName,\"sourceName\",80);\n    fail(CATEGORIES.includes(r.category),\"invalid category\");texts(r.tags,\"tags\");https(r.sourceUrl,\"sourceUrl\");const official=https(r.details?.officialUrl,\"officialUrl\");fail(!vendorUrls.has(official),\"duplicate official URL\");vendorUrls.add(official);\n    const verified=day(r.details.verifiedAt,\"verifiedAt\",now);\n    fail(r.details.pricingModel===\"check provider\",\"No unverified pricing\");texts(r.details.useCases,\"useCases\",8);plain(r.details.editorNote,\"editorNote\",270,15);\n    fail(r.reviewStatus===\"approved\"||r.reviewStatus===\"research-draft\",\"review state invalid\");\n    if(live){fail(r.reviewStatus===\"approved\",\"Only approved listings may publish\");const rd=day(r.reviewedAt,\"reviewedAt\",now);fail(rd>=verified,\"Review before fact check\");fail((Date.parse(now.toISOString().slice(0,10))-Date.parse(verified))/86400000<=45,\"Source verification stale: \"+r.id)}\n    if(r.details.affiliateUrl){fail(config.affiliateEnabled===true&&r.reviewStatus===\"approved\",\"Affiliate links disabled\");https(r.details.affiliateUrl,\"affiliateUrl\");plain(r.disclosure,\"disclosure\",200)}\n  }\n  return catalog;\n}\n\n\nconst c=$('Configure workflow').first().json;\nconst incoming=$input.first().json;\nlet manifest;\nif(c.sourceMode==='demo')manifest=incoming;\nelse {\n  if(!incoming||incoming.statusCode!==200)throw new Error('Approved manifest fetch failed');\n  manifest=incoming.body;\n  if(typeof manifest==='string'){try{manifest=JSON.parse(manifest)}catch{throw new Error('Approved manifest response is not JSON')}}\n}\nconst result=normalizeManifest(manifest,{draft:c.sourceMode==='demo',affiliateAllowed:c.affiliateAllowed,maxRecords:c.maxRecords});\nconst reasons=[];\nif(result.report.blocked.length)reasons.push('Unapproved, stale or inconsistent listings require editorial review');\nif(result.catalog.records.length<c.minimumRecords)reasons.push('Catalog below minimum approved record count');\nif(c.sourceMode==='demo')reasons.push('Demo data must never be published');\nif(c.writeMode==='preview')reasons.push('Preview mode: no repository writes');\nconst canWrite=reasons.length===0;\nreturn [{json:{catalog:result.catalog,report:{...result.report,site:c.site,sourceMode:c.sourceMode,writeMode:c.writeMode,runAt:new Date().toISOString(),canWrite,reasons}}}];"
+      },
+      "id": "dc3a7810-ea3d-43ce-af5a-9a5dc0aa2bfd",
+      "name": "Validate & build catalog",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1140,
+        80
+      ],
+      "notes": "Original copy, source check, 45-day freshness, no third-party assets, explicit host approval, affiliate approval gate.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f4660ea3-846c-490e-a40f-182aeabb6338",
+              "leftValue": "={{ $json.report.canWrite }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "23748118-c22f-44d2-a4d2-7eb962376e81",
+      "name": "Write enabled and valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1370,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return $input.all();"
+      },
+      "id": "f873bc3e-b680-427d-97ee-2b47ec7aa28b",
+      "name": "Preview or hold",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        250
+      ],
+      "notes": "Inspect report.blocked; owner must approve records in source manifest. No pending records are published.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Configure workflow').first().json.apiUrl + '?ref=' + encodeURIComponent($('Configure workflow').first().json.targetBranch) }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            }
+          ]
+        }
+      },
+      "id": "5f65a7fb-a301-4523-a7e5-71e322b0585c",
+      "name": "Get existing catalog",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1600,
+        -100
+      ],
+      "notes": "Set Generic Credential Type > Bearer Auth and select a GitHub repository-limited Contents credential.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Build a safe conditional GitHub Contents API update. A 409 must be reviewed/re-run.\nconst c=$('Configure workflow').first().json;\nconst candidate=$('Validate & build catalog').first().json;\nconst r=$input.first().json;\nif(c.targetBranch!=='ai-tools-review')throw new Error('Only dedicated review branch may be updated');\nif(!candidate.report.canWrite)throw new Error('Candidate is not cleared for writing');\nif(![200,404].includes(r.statusCode))throw new Error('GitHub read failed: '+r.statusCode);\nlet sha,previous;\nif(r.statusCode===200){\n  if(!r.body||r.body.type!=='file'||typeof r.body.sha!=='string'||r.body.encoding!=='base64'||typeof r.body.content!=='string')throw new Error('Existing destination is not a readable Base64 file');\n  sha=r.body.sha;\n  try{previous=JSON.parse(Buffer.from(r.body.content,'base64').toString('utf8'))}catch{throw new Error('Existing catalog JSON is malformed; refusing overwrite')}\n  if(previous.schemaVersion!==1||previous.site!==c.site||!Array.isArray(previous.records))throw new Error('Existing destination has a different catalog schema or site');\n  const n=previous.records.length,newN=candidate.catalog.records.length;\n  if(n>0&&100*(n-newN)/n>c.maxDropPercent&&!c.allowLargeDrop)throw new Error('Record count dropped beyond maxDropPercent; review source before overriding');\n}\nconst raw=JSON.stringify(candidate.catalog,null,2)+'\\n';\nif(Buffer.byteLength(raw,'utf8')>900000)throw new Error('Would exceed safe GitHub Contents API JSON payload limit');\nconst content=Buffer.from(raw,'utf8').toString('base64');\nconst changed=!previous||JSON.stringify(previous)!==JSON.stringify(candidate.catalog);\nconst body={message:'Refresh '+c.site+' catalog',branch:c.targetBranch,content,...(sha?{sha}:{})};\nreturn [{json:{changed,body,apiUrl:c.apiUrl,report:candidate.report,previousCount:previous?.records.length??0,currentCount:candidate.catalog.records.length}}];\n"
+      },
+      "id": "df407291-b7cb-4502-84ca-31dac425da7b",
+      "name": "Prepare conditional commit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4588d3ab-3b82-47d7-afa9-92af95d0e013",
+              "leftValue": "={{ $json.changed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d1fd3800-576e-48fc-afe5-e8c76658e8eb",
+      "name": "Catalog changed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2040,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ $json.apiUrl }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}"
+      },
+      "id": "c6373960-5608-442a-a02d-ba2ddd40c5df",
+      "name": "Commit catalog",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2260,
+        -220
+      ],
+      "notes": "Set Generic Credential Type > Bearer Auth and select a GitHub repository-limited Contents credential.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const r=$input.first().json;return [{json:{status:\"unchanged\",report:r.report,recordCount:r.currentCount}}];"
+      },
+      "id": "e129ce00-16b8-4bb4-9838-1c1833e04f75",
+      "name": "Already up to date",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2260,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const r=$input.first().json;const p=$('Prepare conditional commit').first().json;\nif(![200,201].includes(r.statusCode)||!r.body?.commit?.sha)throw new Error('GitHub update failed: '+r.statusCode+' (conflict? rerun after reviewing the repository)');\nreturn [{json:{status:'committed',commitSha:r.body.commit.sha,commitUrl:r.body.commit.html_url??null,branch:p.body.branch,recordCount:p.currentCount,report:p.report}}];"
+      },
+      "id": "5ef6b458-577d-4627-a40e-7c97abdd4f87",
+      "name": "Confirm commit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2480,
+        -220
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual test": {
+      "main": [
+        [
+          {
+            "node": "Configure workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scheduled refresh": {
+      "main": [
+        [
+          {
+            "node": "Configure workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure workflow": {
+      "main": [
+        [
+          {
+            "node": "Use live source?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Use live source?": {
+      "main": [
+        [
+          {
+            "node": "Fetch approved JSON",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Demo fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch approved JSON": {
+      "main": [
+        [
+          {
+            "node": "Validate & build catalog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Demo fixture": {
+      "main": [
+        [
+          {
+            "node": "Validate & build catalog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & build catalog": {
+      "main": [
+        [
+          {
+            "node": "Write enabled and valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write enabled and valid?": {
+      "main": [
+        [
+          {
+            "node": "Get existing catalog",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preview or hold",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get existing catalog": {
+      "main": [
+        [
+          {
+            "node": "Prepare conditional commit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare conditional commit": {
+      "main": [
+        [
+          {
+            "node": "Catalog changed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Catalog changed?": {
+      "main": [
+        [
+          {
+            "node": "Commit catalog",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Already up to date",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commit catalog": {
+      "main": [
+        [
+          {
+            "node": "Confirm commit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York"
+  },
+  "versionId": "551629f1-fe29-4047-b54a-a3777eca3359",
+  "tags": []
+}

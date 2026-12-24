@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "site": "ai-tools",
+  "status": "preview",
+  "records": [
+    {
+      "id": "adobe-firefly",
+      "slug": "adobe-firefly",
+      "title": "Adobe Firefly",
+      "description": "A creative generative AI platform for developing visual and other media concepts with text-based instructions and creative controls.",
+      "category": "Design & images",
+      "tags": [
+        "image generation",
+        "creative design",
+        "media"
+      ],
+      "sourceName": "Adobe",
+      "sourceUrl": "https://www.adobe.com/products/firefly.html",
+      "details": {
+        "officialUrl": "https://www.adobe.com/products/firefly.html",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Explore visual directions",
+          "Develop imagery for a design concept",
+          "Create assets to refine in a creative workflow"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Check model-specific terms and your intended use; no AI output is guaranteed to be free from rights concerns."
+      },
+      "reviewStatus": "research-draft",
+      "reviewedAt": null,
+      "seoTitle": "Adobe Firefly — AI Tools Directory",
+      "metaDescription": "A creative generative AI platform for developing visual and other media concepts with text-based instructions and creative controls."
+    },
+    {
+      "id": "canva-magic-studio",
+      "slug": "canva-magic-studio",
+      "title": "Canva Magic Studio",
+      "description": "Canva's collection of AI-assisted design features helps users develop visual drafts from prompts within its design workspace.",
+      "category": "Design & images",
+      "tags": [
+        "design",
+        "social content",
+        "presentations"
+      ],
+      "sourceName": "Canva",
+      "sourceUrl": "https://www.canva.com/magic-design/",
+      "details": {
+        "officialUrl": "https://www.canva.com/magic-design/",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Develop a social graphic draft",
+          "Start a presentation layout",
+          "Explore visual ideas for a campaign"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Check element licenses and Canva's AI terms before publishing or selling a design."
+      },
+      "reviewStatus": "research-draft",
+      "reviewedAt": null,
+      "seoTitle": "Canva Magic Studio — AI Tools Directory",
+      "metaDescription": "Canva's collection of AI-assisted design features helps users develop visual drafts from prompts within its design workspace."
+    },
+    {
+      "id": "chatgpt",
+      "slug": "chatgpt",
+      "title": "ChatGPT",
+      "description": "A conversational workspace for exploring ideas, drafting content and working through information, including analysis of uploaded data.",
+      "category": "Assistants & research",
+      "tags": [
+        "writing",
+        "research",
+        "data analysis"
+      ],
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt",
+      "details": {
+        "officialUrl": "https://chatgpt.com/",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Work through a question or idea",
+          "Draft and refine a document",
+          "Explore a spreadsheet or data file"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Review responses and calculations against your own sources before relying on them."
+      },
+      "reviewStatus": "research-draft",
+      "reviewedAt": null,
+      "seoTitle": "ChatGPT — AI Tools Directory",
+      "metaDescription": "A conversational workspace for exploring ideas, drafting content and working through information, including analysis of uploaded data."
+    },
+    {
+      "id": "claude",
+      "slug": "claude",
+      "title": "Claude",
+      "description": "An AI assistant that helps turn notes, files and questions into drafts, analyses and structured work that you can review.",
+      "category": "Assistants & research",
+      "tags": [
+        "writing",
+        "analysis",
+        "documents"
+      ],
+      "sourceName": "Anthropic",
+      "sourceUrl": "https://claude.com/product/overview",
+      "details": {
+        "officialUrl": "https://claude.com/",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Prepare a first draft",
+          "Pull themes from source documents",
+          "Turn meeting notes into action items"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Check important statements against the original files; availability varies by plan."
+      },
+      "reviewStatus": "research-draft",
+      "reviewedAt": null,
+      "seoTitle": "Claude — AI Tools Directory",
+      "metaDescription": "An AI assistant that helps turn notes, files and questions into drafts, analyses and structured work that you can review."
+    },
+    {
+      "id": "cursor",
+      "slug": "cursor",
+      "title": "Cursor",
+      "description": "An AI-focused coding environment with agent features that can assist developers as they build and revise software projects.",
+      "category": "Coding",
+      "tags": [
+        "code editor",
+        "agents",
+        "development"
+      ],
+      "sourceName": "Cursor",
+      "sourceUrl": "https://cursor.com/",
+      "details": {
+        "officialUrl": "https://cursor.com/",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Navigate a codebase",
+          "Plan edits to a project",
+          "Review proposed changes before running them"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Protect credentials and private code; review every change and run relevant tests."
+      },
+      "reviewStatus": "research-draft",
+      "reviewedAt": null,
+      "seoTitle": "Cursor — AI Tools Directory",
+      "metaDescription": "An AI-focused coding environment with agent features that can assist developers as they build and revise software projects."
+    },
+    {
+      "id": "gemini",
+      "slug": "gemini",
+      "title": "Gemini",
+      "description": "Google's AI assistant supports brainstorming and productivity tasks, including writing and organizing work in supported Workspace apps.",
+      "category": "Assistants & research",
+      "tags": [
+        "productivity",
+        "Google Workspace",
+        "writing"
+      ],
+      "sourceName": "Google",
+      "sourceUrl": "https://workspace.google.com/resources/ai/writing-effective-prompts/",
+      "details": {
+        "officialUrl": "https://gemini.google.com/",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Brainstorm with a conversational assistant",
+          "Draft a work message",
+          "Organize ideas for a project"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Review the applicable Workspace or consumer account terms and data settings."
+      },
+      "reviewStatus": "research-draft",
+      "reviewedAt": null,
+      "seoTitle": "Gemini — AI Tools Directory",
+      "metaDescription": "Google's AI assistant supports brainstorming and productivity tasks, including writing and organizing work in supported Workspace apps."
+    },
+    {
+      "id": "github-copilot",
+      "slug": "github-copilot",
+      "title": "GitHub Copilot",
+      "description": "A software-development assistant that suggests code, answers coding questions and supports review and implementation tasks.",
+      "category": "Coding",
+      "tags": [
+        "code assistance",
+        "developer tools",
+        "GitHub"
+      ],
+      "sourceName": "GitHub",
+      "sourceUrl": "https://docs.github.com/en/copilot/get-started/about-github-copilot",
+      "details": {
+        "officialUrl": "https://github.com/features/copilot",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Explore unfamiliar code",
+          "Draft or refactor a function",
+          "Review and test a proposed implementation"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Test generated code, check dependencies and review appropriate licensing before shipping."
+      },
+      "reviewStatus": "research-draft",
+      "reviewedAt": null,
+      "seoTitle": "GitHub Copilot — AI Tools Directory",
+      "metaDescription": "A software-development assistant that suggests code, answers coding questions and supports review and implementation tasks."
+    },
+    {
+      "id": "grammarly",
+      "slug": "grammarly",
+      "title": "Grammarly",
+      "description": "A writing assistant that offers AI-supported drafting, outlining and revision for everyday written communication.",
+      "category": "Writing & productivity",
+      "tags": [
+        "editing",
+        "writing",
+        "email"
+      ],
+      "sourceName": "Grammarly",
+      "sourceUrl": "https://www.grammarly.com/ai-writing-assistant",
+      "details": {
+        "officialUrl": "https://www.grammarly.com/",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Outline an article",
+          "Revise an email for clarity",
+          "Review an existing draft"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Retain your own voice and verify the service's data handling before sharing sensitive documents."
+      },
+      "reviewStatus": "research-draft",
+      "reviewedAt": null,
+      "seoTitle": "Grammarly — AI Tools Directory",
+      "metaDescription": "A writing assistant that offers AI-supported drafting, outlining and revision for everyday written communication."
+    },
+    {
+      "id": "n8n",
+      "slug": "n8n",
+      "title": "n8n",
+      "description": "A workflow automation platform for connecting services, transforming data and adding AI steps or agents to repeatable processes.",
+      "category": "Automation",
+      "tags": [
+        "workflows",
+        "integrations",
+        "agents"
+      ],
+      "sourceName": "n8n",
+      "sourceUrl": "https://n8n.io/ai-agents/",
+      "details": {
+        "officialUrl": "https://n8n.io/",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Connect a form to a business system",
+          "Automate recurring content processing",
+          "Add an approval step to an AI workflow"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Secure credentials and test with non-production data before activating workflows."
+      },
+      "reviewStatus": "research-draft",
+      "reviewedAt": null,
+      "seoTitle": "n8n — AI Tools Directory",
+      "metaDescription": "A workflow automation platform for connecting services, transforming data and adding AI steps or agents to repeatable processes."
+    },
+    {
+      "id": "notion-ai",
+      "slug": "notion-ai",
+      "title": "Notion AI",
+      "description": "AI features inside Notion help users find workspace information and transform it into useful notes and next steps.",
+      "category": "Writing & productivity",
+      "tags": [
+        "knowledge management",
+        "notes",
+        "productivity"
+      ],
+      "sourceName": "Notion",
+      "sourceUrl": "https://www.notion.com/product/ai/use-cases/find-answers-from-apps",
+      "details": {
+        "officialUrl": "https://www.notion.com/product/ai",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Find project context in connected sources",
+          "Draft meeting notes",
+          "Organize tasks and action items"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Check workspace access permissions and review citations to internal information."
+      },
+      "reviewStatus": "research-draft",
+      "reviewedAt": null,
+      "seoTitle": "Notion AI — AI Tools Directory",
+      "metaDescription": "AI features inside Notion help users find workspace information and transform it into useful notes and next steps."
+    },
+    {
+      "id": "perplexity",
+      "slug": "perplexity",
+      "title": "Perplexity",
+      "description": "A research-oriented answer service that searches information and provides source references for many of its responses.",
+      "category": "Assistants & research",
+      "tags": [
+        "research",
+        "search",
+        "citations"
+      ],
+      "sourceName": "Perplexity",
+      "sourceUrl": "https://www.perplexity.ai/help-center/en/articles/10352903-what-is-pro-search",
+      "details": {
+        "officialUrl": "https://www.perplexity.ai/",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Explore a new topic",
+          "Find sources to investigate",
+          "Compare information from several references"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Open the cited sources directly; AI citations and summaries can be incomplete."
+      },
+      "reviewStatus": "research-draft",
+      "reviewedAt": null,
+      "seoTitle": "Perplexity — AI Tools Directory",
+      "metaDescription": "A research-oriented answer service that searches information and provides source references for many of its responses."
+    },
+    {
+      "id": "runway",
+      "slug": "runway",
+      "title": "Runway",
+      "description": "A generative media workspace with tools for developing, editing and experimenting with AI-assisted video content.",
+      "category": "Video & media",
+      "tags": [
+        "video",
+        "generative media",
+        "editing"
+      ],
+      "sourceName": "Runway",
+      "sourceUrl": "https://help.runwayml.com/hc/en-us/articles/37425232841875-Getting-Started-with-Generative-Video",
+      "details": {
+        "officialUrl": "https://runwayml.com/",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Experiment with video concepts",
+          "Develop short visual scenes",
+          "Create draft clips for an editing workflow"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Check input and output rights, releases and the provider's terms before commercial use."
+      },
+      "reviewStatus": "research-draft",
+      "reviewedAt": null,
+      "seoTitle": "Runway — AI Tools Directory",
+      "metaDescription": "A generative media workspace with tools for developing, editing and experimenting with AI-assisted video content."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Brotherfall AI Tools",
+  "domain": "https://aitools.brotherfall.com",
+  "status": "preview",
+  "operatorDisplayName": "Brotherfall",
+  "contactEnabled": false,
+  "affiliateEnabled": false,
+  "privacyReviewed": false,
+  "policyReviewed": false,
+  "catalogReviewed": false,
+  "editorialVersion": "2026-12-23",
+  "productionBranch": "ai-tools",
+  "reviewBranch": "ai-tools-review",
+  "operatorLegalName": "",
+  "retentionDaysAfterResolution": null,
+  "retentionProcessConfirmed": false
+}

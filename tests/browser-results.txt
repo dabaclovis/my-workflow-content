@@ -1,0 +1,1 @@
+Browser smoke test not executed: browser binary was unavailable in the local environment. Static build and offline checks passed; verify the visual preview in a real browser before launch.

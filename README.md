@@ -1,2 +1,77 @@
-# my-workflow-content
-This repo would hold many branches that deploy content to different sub-domain in netlify
+# Brotherfall AI Tools
+**Static directory — aitools.brotherfall.com**
+
+A dependency-free Node static site generator designed for Netlify. It contains original source-based text for 12 AI tools, six category pages, a searchable directory, individual tool profiles, an about/contact experience, and separately navigable information and policy pages. The default is a private/local **preview** with a non-submitting contact form and no-index metadata. No live service, domain or accounts have been configured.
+
+## Review the site
+- Open the companion **Brotherfall-AI-Tools-Preview.html** in a modern browser. It is standalone and contains all pages and client-side search, with no service requests if opened as a local file.
+- Or run `npm run build` (Node 20+, no npm install required) and `npm run preview`. Open http://localhost:8080. This serves the actual multi-page static build. The contact form is disabled in preview.
+- `npm test` checks the built pages and catalog policies. Run after building.
+- The optional browser smoke script needs Playwright and a working Chromium binary; it is not required by Netlify.
+
+## Directory routes (generated)
+| Route | Purpose |
+|---|---|
+| / | Homepage: search, category shortcuts, tools |
+| /directory/ | Search, filter, sort all tool cards |
+| /categories/ | Browse category links |
+| /categories/{research,design,coding,writing,media,automation}/ | Six category pages |
+| /tools/{slug}/ | Source-based tool profiles (12 at initial build) |
+| /about/ | Purpose and independence |
+| /contact/ | Suggestions, corrections, rights and privacy contact |
+| /contact/thanks/ | Contact confirmation (no-index) |
+| /privacy/ | Draft privacy notice – owner review required |
+| /terms/ | Draft usage terms – owner review required |
+| /editorial-policy/ | Content standards and sources |
+| /affiliate-disclosure/ | Referral / sponsorship policy |
+| /copyright/ | Copyright, trademark and correction reporting |
+| /sitemap/ | Human-readable site map |
+| /sitemap.xml | Machine-readable sitemap |
+| /robots.txt | Search crawler rules (preview blocks crawling) |
+| /search-index.json | Client-side search index |
+| /404.html | Custom error page |
+
+The search operates on rendered tool cards with a small JSON search index. It fetches the static index when served over HTTP and uses embedded fallback data. It does not send searches to an external search vendor. The home search passes its term in a directory URL query parameter; this may appear in browser history and ordinary hosting logs.
+
+The UI uses an original CSS geometric mark, locally generated PNG favicon, original monogram tiles (no third-party logos), accessible labels, semantic HTML, local fonts and responsive CSS. There are no remote scripts, ad trackers or analytics.
+
+## Repository and deployment
+Requested repository: https://github.com/dabaclovis/my-workflow-content.git
+
+Proposed isolated branches:
+- `ai-tools` — dedicated production branch configured in the site's Netlify project.
+- `ai-tools-review` — editorial staging branch; only branch the n8n publisher may update.
+- Other subdomain branches remain untouched. No branch should be force-pushed or overwritten.
+
+Repository access and actual branch creation must be confirmed. This artifact is ready for a clean commit. Before adding files, inspect the repository default branch and existing branch contents. If the repository is used for sites with different root structures, choose a separate site folder only after checking existing conventions; the included workflow assumes this site's root is the dedicated branch root.
+
+In Netlify:
+1. Create a dedicated site from the existing GitHub repository, choose production branch `ai-tools`. Do not replace another subdomain's site.
+2. Set base directory to the site root (empty if the branch root is used), build command `node scripts/build.mjs && node tests/verify.mjs`, and publish directory `dist`. These are already present in netlify.toml.
+3. Deploy preview and inspect build logs, links, desktop/mobile, and no-index settings.
+4. After reviewing legal/copyright/privacy requirements and approving the tool catalog, set the launch gates in site.config.json and rebuild. See docs/LAUNCH-CHECKLIST.md.
+5. Enable Netlify Forms detection, verify the monitored contact form, configure notifications and deletion controls, and test submissions. Do not set contactEnabled=true for actual public operation until the form has been verified on a protected preview. The production configuration expects these to be working.
+6. Add custom domain `aitools.brotherfall.com` only to this Netlify site. Follow the exact DNS records Netlify supplies for your domain (do not guess the target or replace the parent site's DNS records). Wait for DNS/HTTPS verification.
+7. Set up Search Console and submit the sitemap after production no-index is lifted. Monitor freshness and broken links.
+
+A dedicated Netlify site can build from the production branch without affecting deployments of other branches. The review branch may have a separate protected branch preview if desired. It should not be configured as the production URL. Preview/no-index is not access control: keep a preview private or protect it in Netlify if confidentiality is required.
+
+## Source workflow
+Import `n8n/01-ai-tools-editorial-publisher.json`. Start with demo / preview; it reads a fictional record, verifies duplicate handling and performs no external writes.
+
+Actual input: `src/data/approved-tools.json` on `ai-tools-review`. The supplied 12 entries are research drafts despite having official links. Approve each manually using docs/WORKFLOW.md. The n8n workflow fetches the manifest through GitHub's REST Contents endpoint, verifies the entry-level review/rights/freshness flags, produces `src/data/catalogs/ai-tools.json`, and writes only to the review branch after confirming the file changed and its SHA. An operator merges approved content into the production branch via a reviewed pull request. Direct production writes are not supported.
+
+The source and catalog are separate. Do not run a workflow that scrapes vendor websites, blindly copies text, adds unlicensed images, or auto-approves source candidates. Contact suggestions go to a private review queue, not into a public catalog. Source discovery/adapters for new authorized provider feeds can be added once source permissions are confirmed.
+
+## Project files
+`src/data/approved-tools.json`: source manifest with pending owner approval.
+`src/data/catalogs/ai-tools.json`: generated public preview catalog.
+`src/assets/`: CSS, browser search JS and brand favicon.
+`scripts/pages.mjs`: reusable page templates and policy text.
+`scripts/catalog-policy.mjs`: shared editorial gate.
+`scripts/build.mjs`: creates dist/ and optional self-contained HTML artifact.
+`n8n/`: import JSON (inactive by default).
+`docs/`: workflow setup, legal/launch checklist, source references.
+`tests/`: static integrity and mocked n8n Code-node tests.
+
+No real API keys, inquiry records, user PII, affiliate credentials, or vendor graphics are included. Do not commit those to the repo. The build is locally tested; live Netlify form handling, domain/DNS, public indexing, remote GitHub write and actual n8n import/execution require verification.

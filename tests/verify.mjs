@@ -1,0 +1,51 @@
+import fs from "node:fs";
+import path from "node:path";
+import assert from "node:assert/strict";
+import {normalizeManifest,validatePublicCatalog,CATEGORIES} from "../scripts/catalog-policy.mjs";
+const root=path.resolve(new URL("..",import.meta.url).pathname);
+const read=p=>fs.readFileSync(path.join(root,p),"utf8");
+const config=JSON.parse(read("site.config.json")),manifest=JSON.parse(read("tests/fixture-manifest.json"));
+const currentCatalog=JSON.parse(read("src/data/catalogs/ai-tools.json"));
+let passed=0;const check=(name,fn)=>{fn();console.log("PASS",name);passed++};
+const draft=normalizeManifest(manifest,{draft:true});const today=new Date().toISOString().slice(0,10);
+const reviewed=JSON.parse(JSON.stringify(manifest));
+for(const r of reviewed.records){
+ r.approved=true;r.rightsConfirmed=true;r.details.verifiedAt=today;
+ r.review={status:"approved",reviewedAt:today,originalCopy:true,vendorSourceVerified:true,assetRights:"none",affiliateApproved:false,sourceHosts:[new URL(r.sourceUrl).hostname,new URL(r.details.officialUrl).hostname]};
+}
+check("12 draft listings for preview, 6 categories",()=>{assert.equal(draft.report.blocked.length,0);assert.equal(draft.catalog.records.length,12);assert.equal(new Set(draft.catalog.records.map(r=>r.category)).size,6)});
+check("owner approval is mandatory",()=>{const pending=normalizeManifest(manifest);assert.equal(pending.catalog.records.length,0);assert.equal(pending.report.blocked.length,12)});
+const valid=normalizeManifest(reviewed);
+check("approved source builds 12 records",()=>{assert.equal(valid.report.blocked.length,0);assert.equal(valid.catalog.records.length,12);assert.equal(valid.catalog.status,"approved")});
+check("reject unsafe link",()=>{const a=structuredClone(reviewed);a.records[0].sourceUrl="javascript:alert(1)";assert.equal(normalizeManifest(a).report.blocked.length,1)});
+check("reject copied assets",()=>{const a=structuredClone(reviewed);a.records[0].review.assetRights="licensed-logo";assert.equal(normalizeManifest(a).report.blocked.length,1)});
+check("reject stale verification",()=>{const a=structuredClone(reviewed);a.records[0].details.verifiedAt="2000-01-01";assert.equal(normalizeManifest(a).report.blocked.length,1)});
+check("reject unknown source host",()=>{const a=structuredClone(reviewed);a.records[0].review.sourceHosts=[];assert.equal(normalizeManifest(a).report.blocked.length,1)});
+check("deduplicate exact and reject conflicts",()=>{const a=structuredClone(reviewed);a.records.push(structuredClone(a.records[0]));assert.equal(normalizeManifest(a).report.duplicates.length,1);a.records.at(-1).description+=" changed";assert.equal(normalizeManifest(a).report.blocked.length,1)});
+check("reject affiliate links by default",()=>{const a=structuredClone(reviewed);a.records[0].details.affiliateUrl="https://example.com/ref";assert.equal(normalizeManifest(a).report.blocked.length,1)});
+check("allow approved affiliate and add disclosure",()=>{const a=structuredClone(reviewed);const r=a.records[0];r.details.affiliateUrl="https://example.com/ref";r.review.affiliateApproved=true;r.review.affiliateHosts=["example.com"];const x=normalizeManifest(a,{affiliateAllowed:true});assert.equal(x.report.blocked.length,0);assert(x.catalog.records.find(y=>y.id===r.id).disclosure)});
+check("production build rejects unapproved catalog",()=>{assert.throws(()=>validatePublicCatalog(draft.catalog,{...config,status:"live",privacyReviewed:true,policyReviewed:true,catalogReviewed:true,contactEnabled:true,operatorLegalName:"Demo test operator",retentionDaysAfterResolution:90,retentionProcessConfirmed:true}),/Research draft/)});
+check("approved catalog passes production validation with launch gates",()=>{validatePublicCatalog(valid.catalog,{...config,status:"live",privacyReviewed:true,policyReviewed:true,catalogReviewed:true,contactEnabled:true,operatorLegalName:"Demo test operator",retentionDaysAfterResolution:90,retentionProcessConfirmed:true})});
+const files=fs.readdirSync(path.join(root,"dist"),{recursive:true}).filter(x=>x.endsWith(".html"));
+check("static HTML page count and search index match catalog",()=>{assert.equal(files.length,19+currentCatalog.records.length);assert.equal(JSON.parse(read("dist/search-index.json")).length,currentCatalog.records.length)});
+check("internal links resolve, no unsafe protocols",()=>{
+ for(const f of files){const html=read("dist/"+f);assert(!/href="javascript:/i.test(html));for(const m of html.matchAll(/href="(\/[^"#?]*)"/g)){
+   const u=m[1];const rel=u==="/"?"index.html":u.endsWith("/")?u.slice(1)+"index.html":u.slice(1);
+   assert(fs.existsSync(path.join(root,"dist",rel)),f+" broken link "+u);
+ }}
+});
+check("all policy pages, sitemap and robots",()=>{for(const page of ["about","contact","privacy","terms","editorial-policy","affiliate-disclosure","copyright","sitemap"])assert(fs.existsSync(path.join(root,"dist",page,"index.html")));assert(read("dist/sitemap.xml").includes("https://aitools.brotherfall.com/tools/"+currentCatalog.records[0].slug+"/"));assert(read("dist/robots.txt").includes(config.status==="preview"?"Disallow: /":"Allow: /"))});
+check("contact disabled in preview; Netlify form enabled only in approved live build",()=>{const html=read("dist/contact/index.html");if(config.status==="preview"){assert(html.includes("fieldset disabled"));assert(!html.includes('data-netlify="true"'))}else{assert(html.includes('data-netlify="true"'));assert(html.includes('netlify-honeypot="bot-field"'))}});
+check("preview noindex and security headers",()=>{if(config.status==="preview"){assert(read("dist/index.html").includes('content="noindex, nofollow"'));assert(read("dist/_headers").includes("X-Robots-Tag: noindex"))}assert(read("dist/_headers").includes("Content-Security-Policy"))});
+check("n8n workflow graph, demo, approved source and stage-only branch",()=>{
+ const w=JSON.parse(read("n8n/01-ai-tools-editorial-publisher.json"));assert.equal(w.active,false);const names=new Set(w.nodes.map(n=>n.name));for(const [from,c] of Object.entries(w.connections)){assert(names.has(from));for(const output of c.main)for(const n of output)assert(names.has(n.node))}
+ const execute=(name,input=[],lookup={},override)=>{const n=w.nodes.find(n=>n.name===name);const out=json=>({json});return new Function("$input","$","Buffer",override??n.parameters.jsCode)({first:()=>out(input[0]),all:()=>input.map(out)},n=>({first:()=>out(lookup[n])}),Buffer)[0].json};
+ const c=execute("Configure workflow"),demo=execute("Demo fixture"),r=execute("Validate & build catalog",[demo],{"Configure workflow":c});assert.equal(r.catalog.records.length,1);assert.equal(r.report.duplicates.length,1);assert(!r.report.canWrite);
+ const cfgCode=w.nodes.find(n=>n.name==="Configure workflow").parameters.jsCode;
+ assert.throws(()=>execute("Configure workflow",[],{},cfgCode.replace('"writeMode":"preview"','"writeMode":"publish"')),/Only preview or stage/);
+ const lc={...c,sourceMode:"live",writeMode:"stage",sourceRightsConfirmed:true};
+ const rr=execute("Validate & build catalog",[{statusCode:200,body:reviewed}],{"Configure workflow":lc});assert(rr.report.canWrite);
+ const held=execute("Validate & build catalog",[{statusCode:200,body:manifest}],{"Configure workflow":lc});assert(!held.report.canWrite);
+ const prepared=execute("Prepare conditional commit",[{statusCode:404}],{"Configure workflow":lc,"Validate & build catalog":rr});assert(prepared.changed);assert.equal(prepared.body.branch,"ai-tools-review");
+});
+console.log("Passed",passed,"checks.");

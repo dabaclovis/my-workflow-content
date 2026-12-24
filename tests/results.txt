@@ -1,0 +1,19 @@
+PASS 12 draft listings for preview, 6 categories
+PASS owner approval is mandatory
+PASS approved source builds 12 records
+PASS reject unsafe link
+PASS reject copied assets
+PASS reject stale verification
+PASS reject unknown source host
+PASS deduplicate exact and reject conflicts
+PASS reject affiliate links by default
+PASS allow approved affiliate and add disclosure
+PASS production build rejects unapproved catalog
+PASS approved catalog passes production validation with launch gates
+PASS static HTML page count and search index match catalog
+PASS internal links resolve, no unsafe protocols
+PASS all policy pages, sitemap and robots
+PASS contact disabled in preview; Netlify form enabled only in approved live build
+PASS preview noindex and security headers
+PASS n8n workflow graph, demo, approved source and stage-only branch
+Passed 18 checks.
