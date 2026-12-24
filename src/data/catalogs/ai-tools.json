@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "site": "ai-tools",
-  "status": "preview",
+  "status": "approved",
   "records": [
     {
       "id": "adobe-firefly",
@@ -27,8 +27,8 @@
         "verifiedAt": "2026-12-23",
         "editorNote": "Check model-specific terms and your intended use; no AI output is guaranteed to be free from rights concerns."
       },
-      "reviewStatus": "research-draft",
-      "reviewedAt": null,
+      "reviewStatus": "approved",
+      "reviewedAt": "2026-12-23",
       "seoTitle": "Adobe Firefly — AI Tools Directory",
       "metaDescription": "A creative generative AI platform for developing visual and other media concepts with text-based instructions and creative controls."
     },
@@ -56,8 +56,8 @@
         "verifiedAt": "2026-12-23",
         "editorNote": "Check element licenses and Canva's AI terms before publishing or selling a design."
       },
-      "reviewStatus": "research-draft",
-      "reviewedAt": null,
+      "reviewStatus": "approved",
+      "reviewedAt": "2026-12-23",
       "seoTitle": "Canva Magic Studio — AI Tools Directory",
       "metaDescription": "Canva's collection of AI-assisted design features helps users develop visual drafts from prompts within its design workspace."
     },
@@ -85,8 +85,8 @@
         "verifiedAt": "2026-12-23",
         "editorNote": "Review responses and calculations against your own sources before relying on them."
       },
-      "reviewStatus": "research-draft",
-      "reviewedAt": null,
+      "reviewStatus": "approved",
+      "reviewedAt": "2026-12-23",
       "seoTitle": "ChatGPT — AI Tools Directory",
       "metaDescription": "A conversational workspace for exploring ideas, drafting content and working through information, including analysis of uploaded data."
     },
@@ -114,8 +114,8 @@
         "verifiedAt": "2026-12-23",
         "editorNote": "Check important statements against the original files; availability varies by plan."
       },
-      "reviewStatus": "research-draft",
-      "reviewedAt": null,
+      "reviewStatus": "approved",
+      "reviewedAt": "2026-12-23",
       "seoTitle": "Claude — AI Tools Directory",
       "metaDescription": "An AI assistant that helps turn notes, files and questions into drafts, analyses and structured work that you can review."
     },
@@ -143,8 +143,8 @@
         "verifiedAt": "2026-12-23",
         "editorNote": "Protect credentials and private code; review every change and run relevant tests."
       },
-      "reviewStatus": "research-draft",
-      "reviewedAt": null,
+      "reviewStatus": "approved",
+      "reviewedAt": "2026-12-23",
       "seoTitle": "Cursor — AI Tools Directory",
       "metaDescription": "An AI-focused coding environment with agent features that can assist developers as they build and revise software projects."
     },
@@ -172,8 +172,8 @@
         "verifiedAt": "2026-12-23",
         "editorNote": "Review the applicable Workspace or consumer account terms and data settings."
       },
-      "reviewStatus": "research-draft",
-      "reviewedAt": null,
+      "reviewStatus": "approved",
+      "reviewedAt": "2026-12-23",
       "seoTitle": "Gemini — AI Tools Directory",
       "metaDescription": "Google's AI assistant supports brainstorming and productivity tasks, including writing and organizing work in supported Workspace apps."
     },
@@ -201,8 +201,8 @@
         "verifiedAt": "2026-12-23",
         "editorNote": "Test generated code, check dependencies and review appropriate licensing before shipping."
       },
-      "reviewStatus": "research-draft",
-      "reviewedAt": null,
+      "reviewStatus": "approved",
+      "reviewedAt": "2026-12-23",
       "seoTitle": "GitHub Copilot — AI Tools Directory",
       "metaDescription": "A software-development assistant that suggests code, answers coding questions and supports review and implementation tasks."
     },
@@ -230,8 +230,8 @@
         "verifiedAt": "2026-12-23",
         "editorNote": "Retain your own voice and verify the service's data handling before sharing sensitive documents."
       },
-      "reviewStatus": "research-draft",
-      "reviewedAt": null,
+      "reviewStatus": "approved",
+      "reviewedAt": "2026-12-23",
       "seoTitle": "Grammarly — AI Tools Directory",
       "metaDescription": "A writing assistant that offers AI-supported drafting, outlining and revision for everyday written communication."
     },
@@ -259,8 +259,8 @@
         "verifiedAt": "2026-12-23",
         "editorNote": "Secure credentials and test with non-production data before activating workflows."
       },
-      "reviewStatus": "research-draft",
-      "reviewedAt": null,
+      "reviewStatus": "approved",
+      "reviewedAt": "2026-12-23",
       "seoTitle": "n8n — AI Tools Directory",
       "metaDescription": "A workflow automation platform for connecting services, transforming data and adding AI steps or agents to repeatable processes."
     },
@@ -288,8 +288,8 @@
         "verifiedAt": "2026-12-23",
         "editorNote": "Check workspace access permissions and review citations to internal information."
       },
-      "reviewStatus": "research-draft",
-      "reviewedAt": null,
+      "reviewStatus": "approved",
+      "reviewedAt": "2026-12-23",
       "seoTitle": "Notion AI — AI Tools Directory",
       "metaDescription": "AI features inside Notion help users find workspace information and transform it into useful notes and next steps."
     },
@@ -317,8 +317,8 @@
         "verifiedAt": "2026-12-23",
         "editorNote": "Open the cited sources directly; AI citations and summaries can be incomplete."
       },
-      "reviewStatus": "research-draft",
-      "reviewedAt": null,
+      "reviewStatus": "approved",
+      "reviewedAt": "2026-12-23",
       "seoTitle": "Perplexity — AI Tools Directory",
       "metaDescription": "A research-oriented answer service that searches information and provides source references for many of its responses."
     },
@@ -346,8 +346,8 @@
         "verifiedAt": "2026-12-23",
         "editorNote": "Check input and output rights, releases and the provider's terms before commercial use."
       },
-      "reviewStatus": "research-draft",
-      "reviewedAt": null,
+      "reviewStatus": "approved",
+      "reviewedAt": "2026-12-23",
       "seoTitle": "Runway — AI Tools Directory",
       "metaDescription": "A generative media workspace with tools for developing, editing and experimenting with AI-assisted video content."
     }

@@ -1,1 +1,1 @@
-Browser smoke test not executed: browser binary was unavailable in the local environment. Static build and offline checks passed; verify the visual preview in a real browser before launch.
+Browser smoke test rerun unavailable: /usr/bin/chromium wrapper is present, but the Chromium binary is missing. Static production and preview tests pass.

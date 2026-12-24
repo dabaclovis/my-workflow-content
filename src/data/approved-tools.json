@@ -9,17 +9,36 @@
       "sourceName": "OpenAI",
       "sourceUrl": "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt",
       "category": "Assistants & research",
-      "tags": ["writing","research","data analysis"],
-      "approved": false,
-      "rightsConfirmed": false,
+      "tags": [
+        "writing",
+        "research",
+        "data analysis"
+      ],
+      "approved": true,
+      "rightsConfirmed": true,
       "details": {
         "officialUrl": "https://chatgpt.com/",
         "pricingModel": "check provider",
-        "useCases": ["Work through a question or idea","Draft and refine a document","Explore a spreadsheet or data file"],
+        "useCases": [
+          "Work through a question or idea",
+          "Draft and refine a document",
+          "Explore a spreadsheet or data file"
+        ],
         "verifiedAt": "2026-12-23",
         "editorNote": "Review responses and calculations against your own sources before relying on them."
       },
-      "review": {"status":"pending","reviewedAt":null,"originalCopy":false,"vendorSourceVerified":false,"assetRights":"none","affiliateApproved":false}
+      "review": {
+        "status": "approved",
+        "reviewedAt": "2026-12-23",
+        "originalCopy": true,
+        "vendorSourceVerified": true,
+        "assetRights": "none",
+        "affiliateApproved": false,
+        "sourceHosts": [
+          "help.openai.com",
+          "chatgpt.com"
+        ]
+      }
     },
     {
       "id": "claude",
@@ -28,74 +47,408 @@
       "sourceName": "Anthropic",
       "sourceUrl": "https://claude.com/product/overview",
       "category": "Assistants & research",
-      "tags": ["writing","analysis","documents"],
-      "approved": false,
-      "rightsConfirmed": false,
-      "details": {"officialUrl":"https://claude.com/","pricingModel":"check provider","useCases":["Prepare a first draft","Pull themes from source documents","Turn meeting notes into action items"],"verifiedAt":"2026-12-23","editorNote":"Check important statements against the original files; availability varies by plan."},
-      "review": {"status":"pending","reviewedAt":null,"originalCopy":false,"vendorSourceVerified":false,"assetRights":"none","affiliateApproved":false}
+      "tags": [
+        "writing",
+        "analysis",
+        "documents"
+      ],
+      "approved": true,
+      "rightsConfirmed": true,
+      "details": {
+        "officialUrl": "https://claude.com/",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Prepare a first draft",
+          "Pull themes from source documents",
+          "Turn meeting notes into action items"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Check important statements against the original files; availability varies by plan."
+      },
+      "review": {
+        "status": "approved",
+        "reviewedAt": "2026-12-23",
+        "originalCopy": true,
+        "vendorSourceVerified": true,
+        "assetRights": "none",
+        "affiliateApproved": false,
+        "sourceHosts": [
+          "claude.com"
+        ]
+      }
     },
     {
       "id": "gemini",
       "title": "Gemini",
       "description": "Google's AI assistant supports brainstorming and productivity tasks, including writing and organizing work in supported Workspace apps.",
-      "sourceName":"Google","sourceUrl":"https://workspace.google.com/resources/ai/writing-effective-prompts/",
-      "category":"Assistants & research","tags":["productivity","Google Workspace","writing"],"approved":false,"rightsConfirmed":false,
-      "details":{"officialUrl":"https://gemini.google.com/","pricingModel":"check provider","useCases":["Brainstorm with a conversational assistant","Draft a work message","Organize ideas for a project"],"verifiedAt":"2026-12-23","editorNote":"Review the applicable Workspace or consumer account terms and data settings."},
-      "review":{"status":"pending","reviewedAt":null,"originalCopy":false,"vendorSourceVerified":false,"assetRights":"none","affiliateApproved":false}
+      "sourceName": "Google",
+      "sourceUrl": "https://workspace.google.com/resources/ai/writing-effective-prompts/",
+      "category": "Assistants & research",
+      "tags": [
+        "productivity",
+        "Google Workspace",
+        "writing"
+      ],
+      "approved": true,
+      "rightsConfirmed": true,
+      "details": {
+        "officialUrl": "https://gemini.google.com/",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Brainstorm with a conversational assistant",
+          "Draft a work message",
+          "Organize ideas for a project"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Review the applicable Workspace or consumer account terms and data settings."
+      },
+      "review": {
+        "status": "approved",
+        "reviewedAt": "2026-12-23",
+        "originalCopy": true,
+        "vendorSourceVerified": true,
+        "assetRights": "none",
+        "affiliateApproved": false,
+        "sourceHosts": [
+          "workspace.google.com",
+          "gemini.google.com"
+        ]
+      }
     },
     {
-      "id":"perplexity","title":"Perplexity","description":"A research-oriented answer service that searches information and provides source references for many of its responses.",
-      "sourceName":"Perplexity","sourceUrl":"https://www.perplexity.ai/help-center/en/articles/10352903-what-is-pro-search","category":"Assistants & research","tags":["research","search","citations"],"approved":false,"rightsConfirmed":false,
-      "details":{"officialUrl":"https://www.perplexity.ai/","pricingModel":"check provider","useCases":["Explore a new topic","Find sources to investigate","Compare information from several references"],"verifiedAt":"2026-12-23","editorNote":"Open the cited sources directly; AI citations and summaries can be incomplete."},
-      "review":{"status":"pending","reviewedAt":null,"originalCopy":false,"vendorSourceVerified":false,"assetRights":"none","affiliateApproved":false}
+      "id": "perplexity",
+      "title": "Perplexity",
+      "description": "A research-oriented answer service that searches information and provides source references for many of its responses.",
+      "sourceName": "Perplexity",
+      "sourceUrl": "https://www.perplexity.ai/help-center/en/articles/10352903-what-is-pro-search",
+      "category": "Assistants & research",
+      "tags": [
+        "research",
+        "search",
+        "citations"
+      ],
+      "approved": true,
+      "rightsConfirmed": true,
+      "details": {
+        "officialUrl": "https://www.perplexity.ai/",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Explore a new topic",
+          "Find sources to investigate",
+          "Compare information from several references"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Open the cited sources directly; AI citations and summaries can be incomplete."
+      },
+      "review": {
+        "status": "approved",
+        "reviewedAt": "2026-12-23",
+        "originalCopy": true,
+        "vendorSourceVerified": true,
+        "assetRights": "none",
+        "affiliateApproved": false,
+        "sourceHosts": [
+          "www.perplexity.ai"
+        ]
+      }
     },
     {
-      "id":"github-copilot","title":"GitHub Copilot","description":"A software-development assistant that suggests code, answers coding questions and supports review and implementation tasks.",
-      "sourceName":"GitHub","sourceUrl":"https://docs.github.com/en/copilot/get-started/about-github-copilot","category":"Coding","tags":["code assistance","developer tools","GitHub"],"approved":false,"rightsConfirmed":false,
-      "details":{"officialUrl":"https://github.com/features/copilot","pricingModel":"check provider","useCases":["Explore unfamiliar code","Draft or refactor a function","Review and test a proposed implementation"],"verifiedAt":"2026-12-23","editorNote":"Test generated code, check dependencies and review appropriate licensing before shipping."},
-      "review":{"status":"pending","reviewedAt":null,"originalCopy":false,"vendorSourceVerified":false,"assetRights":"none","affiliateApproved":false}
+      "id": "github-copilot",
+      "title": "GitHub Copilot",
+      "description": "A software-development assistant that suggests code, answers coding questions and supports review and implementation tasks.",
+      "sourceName": "GitHub",
+      "sourceUrl": "https://docs.github.com/en/copilot/get-started/about-github-copilot",
+      "category": "Coding",
+      "tags": [
+        "code assistance",
+        "developer tools",
+        "GitHub"
+      ],
+      "approved": true,
+      "rightsConfirmed": true,
+      "details": {
+        "officialUrl": "https://github.com/features/copilot",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Explore unfamiliar code",
+          "Draft or refactor a function",
+          "Review and test a proposed implementation"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Test generated code, check dependencies and review appropriate licensing before shipping."
+      },
+      "review": {
+        "status": "approved",
+        "reviewedAt": "2026-12-23",
+        "originalCopy": true,
+        "vendorSourceVerified": true,
+        "assetRights": "none",
+        "affiliateApproved": false,
+        "sourceHosts": [
+          "docs.github.com",
+          "github.com"
+        ]
+      }
     },
     {
-      "id":"cursor","title":"Cursor","description":"An AI-focused coding environment with agent features that can assist developers as they build and revise software projects.",
-      "sourceName":"Cursor","sourceUrl":"https://cursor.com/","category":"Coding","tags":["code editor","agents","development"],"approved":false,"rightsConfirmed":false,
-      "details":{"officialUrl":"https://cursor.com/","pricingModel":"check provider","useCases":["Navigate a codebase","Plan edits to a project","Review proposed changes before running them"],"verifiedAt":"2026-12-23","editorNote":"Protect credentials and private code; review every change and run relevant tests."},
-      "review":{"status":"pending","reviewedAt":null,"originalCopy":false,"vendorSourceVerified":false,"assetRights":"none","affiliateApproved":false}
+      "id": "cursor",
+      "title": "Cursor",
+      "description": "An AI-focused coding environment with agent features that can assist developers as they build and revise software projects.",
+      "sourceName": "Cursor",
+      "sourceUrl": "https://cursor.com/",
+      "category": "Coding",
+      "tags": [
+        "code editor",
+        "agents",
+        "development"
+      ],
+      "approved": true,
+      "rightsConfirmed": true,
+      "details": {
+        "officialUrl": "https://cursor.com/",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Navigate a codebase",
+          "Plan edits to a project",
+          "Review proposed changes before running them"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Protect credentials and private code; review every change and run relevant tests."
+      },
+      "review": {
+        "status": "approved",
+        "reviewedAt": "2026-12-23",
+        "originalCopy": true,
+        "vendorSourceVerified": true,
+        "assetRights": "none",
+        "affiliateApproved": false,
+        "sourceHosts": [
+          "cursor.com"
+        ]
+      }
     },
     {
-      "id":"canva-magic-studio","title":"Canva Magic Studio","description":"Canva's collection of AI-assisted design features helps users develop visual drafts from prompts within its design workspace.",
-      "sourceName":"Canva","sourceUrl":"https://www.canva.com/magic-design/","category":"Design & images","tags":["design","social content","presentations"],"approved":false,"rightsConfirmed":false,
-      "details":{"officialUrl":"https://www.canva.com/magic-design/","pricingModel":"check provider","useCases":["Develop a social graphic draft","Start a presentation layout","Explore visual ideas for a campaign"],"verifiedAt":"2026-12-23","editorNote":"Check element licenses and Canva's AI terms before publishing or selling a design."},
-      "review":{"status":"pending","reviewedAt":null,"originalCopy":false,"vendorSourceVerified":false,"assetRights":"none","affiliateApproved":false}
+      "id": "canva-magic-studio",
+      "title": "Canva Magic Studio",
+      "description": "Canva's collection of AI-assisted design features helps users develop visual drafts from prompts within its design workspace.",
+      "sourceName": "Canva",
+      "sourceUrl": "https://www.canva.com/magic-design/",
+      "category": "Design & images",
+      "tags": [
+        "design",
+        "social content",
+        "presentations"
+      ],
+      "approved": true,
+      "rightsConfirmed": true,
+      "details": {
+        "officialUrl": "https://www.canva.com/magic-design/",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Develop a social graphic draft",
+          "Start a presentation layout",
+          "Explore visual ideas for a campaign"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Check element licenses and Canva's AI terms before publishing or selling a design."
+      },
+      "review": {
+        "status": "approved",
+        "reviewedAt": "2026-12-23",
+        "originalCopy": true,
+        "vendorSourceVerified": true,
+        "assetRights": "none",
+        "affiliateApproved": false,
+        "sourceHosts": [
+          "www.canva.com"
+        ]
+      }
     },
     {
-      "id":"adobe-firefly","title":"Adobe Firefly","description":"A creative generative AI platform for developing visual and other media concepts with text-based instructions and creative controls.",
-      "sourceName":"Adobe","sourceUrl":"https://www.adobe.com/products/firefly.html","category":"Design & images","tags":["image generation","creative design","media"],"approved":false,"rightsConfirmed":false,
-      "details":{"officialUrl":"https://www.adobe.com/products/firefly.html","pricingModel":"check provider","useCases":["Explore visual directions","Develop imagery for a design concept","Create assets to refine in a creative workflow"],"verifiedAt":"2026-12-23","editorNote":"Check model-specific terms and your intended use; no AI output is guaranteed to be free from rights concerns."},
-      "review":{"status":"pending","reviewedAt":null,"originalCopy":false,"vendorSourceVerified":false,"assetRights":"none","affiliateApproved":false}
+      "id": "adobe-firefly",
+      "title": "Adobe Firefly",
+      "description": "A creative generative AI platform for developing visual and other media concepts with text-based instructions and creative controls.",
+      "sourceName": "Adobe",
+      "sourceUrl": "https://www.adobe.com/products/firefly.html",
+      "category": "Design & images",
+      "tags": [
+        "image generation",
+        "creative design",
+        "media"
+      ],
+      "approved": true,
+      "rightsConfirmed": true,
+      "details": {
+        "officialUrl": "https://www.adobe.com/products/firefly.html",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Explore visual directions",
+          "Develop imagery for a design concept",
+          "Create assets to refine in a creative workflow"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Check model-specific terms and your intended use; no AI output is guaranteed to be free from rights concerns."
+      },
+      "review": {
+        "status": "approved",
+        "reviewedAt": "2026-12-23",
+        "originalCopy": true,
+        "vendorSourceVerified": true,
+        "assetRights": "none",
+        "affiliateApproved": false,
+        "sourceHosts": [
+          "www.adobe.com"
+        ]
+      }
     },
     {
-      "id":"grammarly","title":"Grammarly","description":"A writing assistant that offers AI-supported drafting, outlining and revision for everyday written communication.",
-      "sourceName":"Grammarly","sourceUrl":"https://www.grammarly.com/ai-writing-assistant","category":"Writing & productivity","tags":["editing","writing","email"],"approved":false,"rightsConfirmed":false,
-      "details":{"officialUrl":"https://www.grammarly.com/","pricingModel":"check provider","useCases":["Outline an article","Revise an email for clarity","Review an existing draft"],"verifiedAt":"2026-12-23","editorNote":"Retain your own voice and verify the service's data handling before sharing sensitive documents."},
-      "review":{"status":"pending","reviewedAt":null,"originalCopy":false,"vendorSourceVerified":false,"assetRights":"none","affiliateApproved":false}
+      "id": "grammarly",
+      "title": "Grammarly",
+      "description": "A writing assistant that offers AI-supported drafting, outlining and revision for everyday written communication.",
+      "sourceName": "Grammarly",
+      "sourceUrl": "https://www.grammarly.com/ai-writing-assistant",
+      "category": "Writing & productivity",
+      "tags": [
+        "editing",
+        "writing",
+        "email"
+      ],
+      "approved": true,
+      "rightsConfirmed": true,
+      "details": {
+        "officialUrl": "https://www.grammarly.com/",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Outline an article",
+          "Revise an email for clarity",
+          "Review an existing draft"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Retain your own voice and verify the service's data handling before sharing sensitive documents."
+      },
+      "review": {
+        "status": "approved",
+        "reviewedAt": "2026-12-23",
+        "originalCopy": true,
+        "vendorSourceVerified": true,
+        "assetRights": "none",
+        "affiliateApproved": false,
+        "sourceHosts": [
+          "www.grammarly.com"
+        ]
+      }
     },
     {
-      "id":"notion-ai","title":"Notion AI","description":"AI features inside Notion help users find workspace information and transform it into useful notes and next steps.",
-      "sourceName":"Notion","sourceUrl":"https://www.notion.com/product/ai/use-cases/find-answers-from-apps","category":"Writing & productivity","tags":["knowledge management","notes","productivity"],"approved":false,"rightsConfirmed":false,
-      "details":{"officialUrl":"https://www.notion.com/product/ai","pricingModel":"check provider","useCases":["Find project context in connected sources","Draft meeting notes","Organize tasks and action items"],"verifiedAt":"2026-12-23","editorNote":"Check workspace access permissions and review citations to internal information."},
-      "review":{"status":"pending","reviewedAt":null,"originalCopy":false,"vendorSourceVerified":false,"assetRights":"none","affiliateApproved":false}
+      "id": "notion-ai",
+      "title": "Notion AI",
+      "description": "AI features inside Notion help users find workspace information and transform it into useful notes and next steps.",
+      "sourceName": "Notion",
+      "sourceUrl": "https://www.notion.com/product/ai/use-cases/find-answers-from-apps",
+      "category": "Writing & productivity",
+      "tags": [
+        "knowledge management",
+        "notes",
+        "productivity"
+      ],
+      "approved": true,
+      "rightsConfirmed": true,
+      "details": {
+        "officialUrl": "https://www.notion.com/product/ai",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Find project context in connected sources",
+          "Draft meeting notes",
+          "Organize tasks and action items"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Check workspace access permissions and review citations to internal information."
+      },
+      "review": {
+        "status": "approved",
+        "reviewedAt": "2026-12-23",
+        "originalCopy": true,
+        "vendorSourceVerified": true,
+        "assetRights": "none",
+        "affiliateApproved": false,
+        "sourceHosts": [
+          "www.notion.com"
+        ]
+      }
     },
     {
-      "id":"n8n","title":"n8n","description":"A workflow automation platform for connecting services, transforming data and adding AI steps or agents to repeatable processes.",
-      "sourceName":"n8n","sourceUrl":"https://n8n.io/ai-agents/","category":"Automation","tags":["workflows","integrations","agents"],"approved":false,"rightsConfirmed":false,
-      "details":{"officialUrl":"https://n8n.io/","pricingModel":"check provider","useCases":["Connect a form to a business system","Automate recurring content processing","Add an approval step to an AI workflow"],"verifiedAt":"2026-12-23","editorNote":"Secure credentials and test with non-production data before activating workflows."},
-      "review":{"status":"pending","reviewedAt":null,"originalCopy":false,"vendorSourceVerified":false,"assetRights":"none","affiliateApproved":false}
+      "id": "n8n",
+      "title": "n8n",
+      "description": "A workflow automation platform for connecting services, transforming data and adding AI steps or agents to repeatable processes.",
+      "sourceName": "n8n",
+      "sourceUrl": "https://n8n.io/ai-agents/",
+      "category": "Automation",
+      "tags": [
+        "workflows",
+        "integrations",
+        "agents"
+      ],
+      "approved": true,
+      "rightsConfirmed": true,
+      "details": {
+        "officialUrl": "https://n8n.io/",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Connect a form to a business system",
+          "Automate recurring content processing",
+          "Add an approval step to an AI workflow"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Secure credentials and test with non-production data before activating workflows."
+      },
+      "review": {
+        "status": "approved",
+        "reviewedAt": "2026-12-23",
+        "originalCopy": true,
+        "vendorSourceVerified": true,
+        "assetRights": "none",
+        "affiliateApproved": false,
+        "sourceHosts": [
+          "n8n.io"
+        ]
+      }
     },
     {
-      "id":"runway","title":"Runway","description":"A generative media workspace with tools for developing, editing and experimenting with AI-assisted video content.",
-      "sourceName":"Runway","sourceUrl":"https://help.runwayml.com/hc/en-us/articles/37425232841875-Getting-Started-with-Generative-Video","category":"Video & media","tags":["video","generative media","editing"],"approved":false,"rightsConfirmed":false,
-      "details":{"officialUrl":"https://runwayml.com/","pricingModel":"check provider","useCases":["Experiment with video concepts","Develop short visual scenes","Create draft clips for an editing workflow"],"verifiedAt":"2026-12-23","editorNote":"Check input and output rights, releases and the provider's terms before commercial use."},
-      "review":{"status":"pending","reviewedAt":null,"originalCopy":false,"vendorSourceVerified":false,"assetRights":"none","affiliateApproved":false}
+      "id": "runway",
+      "title": "Runway",
+      "description": "A generative media workspace with tools for developing, editing and experimenting with AI-assisted video content.",
+      "sourceName": "Runway",
+      "sourceUrl": "https://help.runwayml.com/hc/en-us/articles/37425232841875-Getting-Started-with-Generative-Video",
+      "category": "Video & media",
+      "tags": [
+        "video",
+        "generative media",
+        "editing"
+      ],
+      "approved": true,
+      "rightsConfirmed": true,
+      "details": {
+        "officialUrl": "https://runwayml.com/",
+        "pricingModel": "check provider",
+        "useCases": [
+          "Experiment with video concepts",
+          "Develop short visual scenes",
+          "Create draft clips for an editing workflow"
+        ],
+        "verifiedAt": "2026-12-23",
+        "editorNote": "Check input and output rights, releases and the provider's terms before commercial use."
+      },
+      "review": {
+        "status": "approved",
+        "reviewedAt": "2026-12-23",
+        "originalCopy": true,
+        "vendorSourceVerified": true,
+        "assetRights": "none",
+        "affiliateApproved": false,
+        "sourceHosts": [
+          "help.runwayml.com",
+          "runwayml.com"
+        ]
+      }
     }
   ]
 }

@@ -1,17 +1,18 @@
 {
   "name": "Brotherfall AI Tools",
   "domain": "https://aitools.brotherfall.com",
-  "status": "preview",
+  "status": "live",
   "operatorDisplayName": "Brotherfall",
-  "contactEnabled": false,
+  "contactEnabled": true,
   "affiliateEnabled": false,
-  "privacyReviewed": false,
-  "policyReviewed": false,
-  "catalogReviewed": false,
+  "privacyReviewed": true,
+  "policyReviewed": true,
+  "catalogReviewed": true,
   "editorialVersion": "2026-12-23",
   "productionBranch": "ai-tools",
   "reviewBranch": "ai-tools-review",
-  "operatorLegalName": "",
-  "retentionDaysAfterResolution": null,
-  "retentionProcessConfirmed": false
+  "operatorLegalName": "Emeka Atealyeh",
+  "retentionDaysAfterResolution": 90,
+  "retentionProcessConfirmed": true,
+  "contactEmail": "appdeveloper25@yahoo.com"
 }

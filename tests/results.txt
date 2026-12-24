@@ -15,7 +15,9 @@ PASS internal links resolve, no unsafe protocols
 PASS all policy pages, sitemap and robots
 PASS unique page titles, descriptions, canonicals and social sharing metadata
 PASS sitemap includes unique public routes and excludes confirmation and 404
-PASS contact disabled in preview; Netlify form enabled only in approved live build
-PASS preview noindex and security headers
+PASS email contact and privacy reflect deployment mode
+PASS launch gate rejects missing or unsafe email
+PASS public pages indexable only in live mode; preview and utility pages noindex
+PASS approved manifest matches public catalog in production
 PASS n8n workflow graph, demo, approved source and stage-only branch
-Passed 20 checks.
+Passed 22 checks.

@@ -5,6 +5,7 @@ import {normalizeManifest,validatePublicCatalog,CATEGORIES} from "../scripts/cat
 const root=path.resolve(new URL("..",import.meta.url).pathname);
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
 const config=JSON.parse(read("site.config.json")),manifest=JSON.parse(read("tests/fixture-manifest.json"));
+if(process.env.CONTEXT && (process.env.CONTEXT!=="production" || (process.env.BRANCH && process.env.BRANCH!==config.productionBranch))) {config.status="preview";config.contactEnabled=false;}
 const currentCatalog=JSON.parse(read("src/data/catalogs/ai-tools.json"));
 let passed=0;const check=(name,fn)=>{fn();console.log("PASS",name);passed++};
 const draft=normalizeManifest(manifest,{draft:true});const today=new Date().toISOString().slice(0,10);
@@ -24,8 +25,8 @@ check("reject unknown source host",()=>{const a=structuredClone(reviewed);a.reco
 check("deduplicate exact and reject conflicts",()=>{const a=structuredClone(reviewed);a.records.push(structuredClone(a.records[0]));assert.equal(normalizeManifest(a).report.duplicates.length,1);a.records.at(-1).description+=" changed";assert.equal(normalizeManifest(a).report.blocked.length,1)});
 check("reject affiliate links by default",()=>{const a=structuredClone(reviewed);a.records[0].details.affiliateUrl="https://example.com/ref";assert.equal(normalizeManifest(a).report.blocked.length,1)});
 check("allow approved affiliate and add disclosure",()=>{const a=structuredClone(reviewed);const r=a.records[0];r.details.affiliateUrl="https://example.com/ref";r.review.affiliateApproved=true;r.review.affiliateHosts=["example.com"];const x=normalizeManifest(a,{affiliateAllowed:true});assert.equal(x.report.blocked.length,0);assert(x.catalog.records.find(y=>y.id===r.id).disclosure)});
-check("production build rejects unapproved catalog",()=>{assert.throws(()=>validatePublicCatalog(draft.catalog,{...config,status:"live",privacyReviewed:true,policyReviewed:true,catalogReviewed:true,contactEnabled:true,operatorLegalName:"Demo test operator",retentionDaysAfterResolution:90,retentionProcessConfirmed:true}),/Research draft/)});
-check("approved catalog passes production validation with launch gates",()=>{validatePublicCatalog(valid.catalog,{...config,status:"live",privacyReviewed:true,policyReviewed:true,catalogReviewed:true,contactEnabled:true,operatorLegalName:"Demo test operator",retentionDaysAfterResolution:90,retentionProcessConfirmed:true})});
+check("production build rejects unapproved catalog",()=>{assert.throws(()=>validatePublicCatalog(draft.catalog,{...config,status:"live",privacyReviewed:true,policyReviewed:true,catalogReviewed:true,contactEnabled:true,operatorLegalName:"Demo test operator",contactEmail:"test@example.com",retentionDaysAfterResolution:90,retentionProcessConfirmed:true}),/Research draft/)});
+check("approved catalog passes production validation with launch gates",()=>{validatePublicCatalog(valid.catalog,{...config,status:"live",privacyReviewed:true,policyReviewed:true,catalogReviewed:true,contactEnabled:true,operatorLegalName:"Demo test operator",contactEmail:"test@example.com",retentionDaysAfterResolution:90,retentionProcessConfirmed:true})});
 const files=fs.readdirSync(path.join(root,"dist"),{recursive:true}).filter(x=>x.endsWith(".html"));
 check("static HTML page count and search index match catalog",()=>{assert.equal(files.length,19+currentCatalog.records.length);assert.equal(JSON.parse(read("dist/search-index.json")).length,currentCatalog.records.length)});
 check("internal links resolve, no unsafe protocols",()=>{
@@ -63,8 +64,39 @@ check("sitemap includes unique public routes and excludes confirmation and 404",
  assert(read("dist/_headers").includes("Content-Type: application/xml; charset=utf-8"));
  assert(read("dist/_headers").includes("Content-Type: text/plain; charset=utf-8"));
 });
-check("contact disabled in preview; Netlify form enabled only in approved live build",()=>{const html=read("dist/contact/index.html");if(config.status==="preview"){assert(html.includes("fieldset disabled"));assert(!html.includes('data-netlify="true"'))}else{assert(html.includes('data-netlify="true"'));assert(html.includes('netlify-honeypot="bot-field"'))}});
-check("preview noindex and security headers",()=>{if(config.status==="preview"){assert(read("dist/index.html").includes('content="noindex, nofollow"'));assert(read("dist/_headers").includes("X-Robots-Tag: noindex"))}assert(read("dist/_headers").includes("Content-Security-Policy"))});
+check("email contact and privacy reflect deployment mode",()=>{
+ const html=read("dist/contact/index.html"), privacy=read("dist/privacy/index.html");
+ assert(!html.includes("<form"));assert(!html.includes('data-netlify="true"'));
+ if(config.status==="preview"){assert(html.includes("Contact is disabled"));assert(!html.includes("mailto:"));assert(!html.includes(config.contactEmail))}
+ else {
+  assert(html.includes("mailto:"+config.contactEmail+"?subject="));assert(html.includes(config.contactEmail));assert(privacy.includes(config.operatorLegalName));
+  assert(privacy.includes("Yahoo Mail"));assert(privacy.includes(config.retentionDaysAfterResolution+" days"));
+  for(const topic of ["Suggest a tool","Listing correction","Copyright or trademark concern","Privacy request","General question"])assert(html.includes(encodeURIComponent("Brotherfall AI Tools: "+topic)));
+ }
+ assert(!privacy.includes("contact-form service"));
+ assert(read("dist/contact/thanks/index.html").includes("No message has been submitted"));
+});
+check("launch gate rejects missing or unsafe email",()=>{
+ const c={...config,status:"live",privacyReviewed:true,policyReviewed:true,catalogReviewed:true,contactEnabled:true,operatorLegalName:"Demo test operator",retentionDaysAfterResolution:90,retentionProcessConfirmed:true};
+ for(const email of ["", "invalid", "a@example.com?bcc=x", "a@example.com\nBCC:x"])assert.throws(()=>validatePublicCatalog(valid.catalog,{...c,contactEmail:email}),/contact email/);
+});
+check("public pages indexable only in live mode; preview and utility pages noindex",()=>{
+ const headers=read("dist/_headers");
+ for(const f of files){
+  const noindex=config.status==="preview"||f==="404.html"||f===path.join("contact","thanks","index.html");
+  assert(read("dist/"+f).includes('name="robots" content="'+(noindex?"noindex, nofollow":"index, follow")+'"'),f);
+ }
+ assert.equal(headers.split("/sitemap.xml")[0].includes("X-Robots-Tag: noindex"),config.status==="preview");
+ assert.equal(read("dist/index.html").includes('<div class="preview-banner">'),config.status==="preview");
+ assert(headers.includes("Content-Security-Policy"));
+});
+check("approved manifest matches public catalog in production",()=>{
+ if(config.status!=="live")return;
+ const source=JSON.parse(read("src/data/approved-tools.json"));
+ const result=normalizeManifest(source,{draft:currentCatalog.status==="preview",affiliateAllowed:config.affiliateEnabled});
+ assert.equal(result.report.blocked.length,0);
+ assert.deepEqual(result.catalog,currentCatalog);
+});
 check("n8n workflow graph, demo, approved source and stage-only branch",()=>{
  const w=JSON.parse(read("n8n/01-ai-tools-editorial-publisher.json"));assert.equal(w.active,false);const names=new Set(w.nodes.map(n=>n.name));for(const [from,c] of Object.entries(w.connections)){assert(names.has(from));for(const output of c.main)for(const n of output)assert(names.has(n.node))}
  const execute=(name,input=[],lookup={},override)=>{const n=w.nodes.find(n=>n.name===name);const out=json=>({json});return new Function("$input","$","Buffer",override??n.parameters.jsCode)({first:()=>out(input[0]),all:()=>input.map(out)},n=>({first:()=>out(lookup[n])}),Buffer)[0].json};

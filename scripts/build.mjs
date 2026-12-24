@@ -6,6 +6,8 @@ import { e,nav,footer,makePages } from "./pages.mjs";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
 const cfg=JSON.parse(read("site.config.json"));
+// Netlify branch deploys and deploy previews must not index or accept messages.
+if(process.env.CONTEXT && (process.env.CONTEXT!=="production" || (process.env.BRANCH && process.env.BRANCH!==cfg.productionBranch))) { cfg.status="preview"; cfg.contactEnabled=false; }
 if(!["preview","live"].includes(cfg.status)||cfg.domain!=="https://aitools.brotherfall.com"||!cfg.operatorDisplayName)throw Error("Review site config");
 const dist=path.join(root,"dist");
 const publicCatalog="src/data/catalogs/ai-tools.json";
@@ -21,7 +23,7 @@ const pages=makePages(records,cfg);
 const css=read("src/assets/style.css"),js=read("src/assets/search.js");
 const index=records.map(r=>({id:r.id,slug:r.slug,title:r.title,category:r.category,verifiedAt:r.details.verifiedAt,text:[r.title,r.description,r.category,r.sourceName,...r.tags,...r.details.useCases].join(" ")}));
 const jsonScript=JSON.stringify(index).replaceAll("<","\\u003c").replaceAll(">","\\u003e").replaceAll("&","\\u0026");
-const banner=cfg.status==="preview"?'<div class="preview-banner">Preview · Catalog and policies await owner approval. Search works; messages are not sent.</div>':"";
+const banner=cfg.status==="preview"?'<div class="preview-banner">Preview · Review deployment. Search works; contact is disabled.</div>':"";
 const write=(p,x)=>{const f=path.join(dist,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,x)};
 fs.rmSync(dist,{recursive:true,force:true});fs.mkdirSync(dist,{recursive:true});
 write("assets/style.css",css);write("assets/search.js",js);
@@ -85,7 +87,7 @@ if(previewPath){
  const templates=[...pp].map(([route,p])=>`<template data-page="${e(route)}" data-title="${e(p.title)}">${convert(p.body)}</template>`).join("");
  const router=`function route(){const hash=location.hash;const path=hash.startsWith("#/")?hash.slice(1).split("?")[0]:"/";const t=[...document.querySelectorAll("template[data-page]")].find(x=>x.dataset.page===path)||document.querySelector('template[data-page="/404.html"]');const main=document.getElementById("main");main.replaceChildren(t.content.cloneNode(true));document.title=t.dataset.title+" | Brotherfall AI Tools";window.attachDirectory(main);window.attachHeroSearch(main);window.scrollTo({top:0,behavior:"instant"});document.querySelectorAll(".nav-links a").forEach(a=>{if(a.getAttribute("href")==="#"+path)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}document.addEventListener("DOMContentLoaded",()=>{window.attachNavigation();route()});addEventListener("hashchange",()=>{if(location.hash.startsWith("#/"))route()});`;
  const favicon=fs.readFileSync(path.join(root,"src/assets/favicon.png")).toString("base64");
- const standalone=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brotherfall AI Tools — Interactive Preview</title><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/png" href="data:image/png;base64,${favicon}"><style>${css}</style></head><body><div class="preview-banner">Interactive preview · All pages and search work locally. The contact form is disabled.</div>${convert(nav())}<main id="main"></main>${convert(footer(pcfg))}${templates}<script id="search-index" type="application/json">${jsonScript}</script><script>${js}</script><script>${router}</script></body></html>`;
+ const standalone=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brotherfall AI Tools — Interactive Preview</title><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/png" href="data:image/png;base64,${favicon}"><style>${css}</style></head><body><div class="preview-banner">Interactive preview · All pages and search work locally. Contact is disabled.</div>${convert(nav())}<main id="main"></main>${convert(footer(pcfg))}${templates}<script id="search-index" type="application/json">${jsonScript}</script><script>${js}</script><script>${router}</script></body></html>`;
  fs.writeFileSync(path.resolve(previewPath),standalone);
 }
 console.log(`Built ${pages.size} static pages, ${records.length} tool records, 6 categories (${cfg.status}).`);

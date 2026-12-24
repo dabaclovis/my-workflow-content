@@ -28,7 +28,7 @@ Manual trigger OR daily schedule (6:10 AM America/New_York)
   → Netlify build, test, regenerate search and sitemap
 ```
 
-The first source manifest is a draft. Data checked against official source pages on December 23, 2026 is not identical to owner approval. Do not mark records verified without checking the original source again if necessary.
+The first 12 source records were checked against official provider pages and approved for launch by the owner on December 23, 2026. Do not mark new or stale records verified without checking the original source again.
 
 ## Setup
 1. Make sure both branches exist from the initial website source. The owner must review the manifest in the review branch.
@@ -79,4 +79,4 @@ Only mark `complete:true` for a complete intended snapshot, not a page of a vend
 The stable input contract supports an upstream n8n workflow that reads official authorized vendor feeds or licensed API responses and creates a private review candidate list. Normalize source ID, canonical link, source date and factual metadata; write original descriptive copy separately; do not copy the vendor's prose. Never treat a public URL, an API key or a search result as permission to republish protected content. Do not pass raw website text to an AI without checking applicable terms and data rights. Avoid automated claims about pricing or commercial-use licenses. Keep pending candidates private until a human approves the manifest.
 
 ## What was tested
-The included offline Node tests run actual extracted n8n Code nodes for demo, mocked approved-source results, pending records, and stage-only conditional commit generation. The workflow has not been executed inside your live n8n server; HTTP credential selection, GitHub response format, branch names, repository auth and Netlify deployment remain untested.
+The included offline Node tests run actual extracted n8n Code nodes for demo, mocked approved-source results, pending records, and stage-only conditional commit generation. The workflow has not been executed inside your live n8n server; HTTP credentials, responses and actual automated writes still require verification.

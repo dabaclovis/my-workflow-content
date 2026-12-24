@@ -78,6 +78,7 @@ function validatePublicCatalog(catalog,config,now=new Date()){
   if(live){
     fail(config.catalogReviewed&&config.policyReviewed&&config.privacyReviewed&&config.contactEnabled,"Launch approvals and monitored contact are required");
     fail(typeof config.operatorLegalName==="string"&&config.operatorLegalName.trim().length>=2&&Number.isInteger(config.retentionDaysAfterResolution)&&config.retentionDaysAfterResolution>0&&config.retentionProcessConfirmed===true,"Confirm legal operator and implemented retention process");
+    fail(typeof config.contactEmail==="string" && /^[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/.test(config.contactEmail) && config.contactEmail.length<=254,"A valid monitored contact email is required");
     fail(catalog.status==="approved","Research draft catalog cannot be published");
   }
   for(const r of catalog.records){
