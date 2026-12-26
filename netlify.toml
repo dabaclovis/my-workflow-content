@@ -1,0 +1,12 @@
+[build]
+  command = "npm test && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[context.deploy-preview]
+  command = "npm test && npm run build"
+
+[context.branch-deploy]
+  command = "npm test && npm run build"
