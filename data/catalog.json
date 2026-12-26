@@ -1,0 +1,38 @@
+[
+  {
+    "name": "QuickBooks Online",
+    "category": "Sales & Finance",
+    "desc": "Cloud bookkeeping, invoicing, and expense tracking for small businesses.",
+    "url": "https://quickbooks.intuit.com/"
+  },
+  {
+    "name": "Notion",
+    "category": "Launch & Ops",
+    "desc": "All-in-one workspace for SOPs, client portals, and internal docs.",
+    "url": "https://www.notion.so/"
+  },
+  {
+    "name": "Kit (ConvertKit)",
+    "category": "Marketing & Content",
+    "desc": "Email marketing and automated welcome funnels built for creators and small brands.",
+    "url": "https://kit.com/"
+  },
+  {
+    "name": "Canva Pro",
+    "category": "Marketing & Content",
+    "desc": "Fast design suite for social templates, pitch decks, and lead magnets.",
+    "url": "https://www.canva.com/"
+  },
+  {
+    "name": "Gusto",
+    "category": "Sales & Finance",
+    "desc": "Payroll, benefits, and contractor payments for growing teams.",
+    "url": "https://gusto.com/"
+  },
+  {
+    "name": "Loom",
+    "category": "Launch & Ops",
+    "desc": "Async video walkthroughs for documenting SOPs and client handoffs.",
+    "url": "https://www.loom.com/"
+  }
+]

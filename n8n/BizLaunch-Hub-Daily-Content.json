@@ -1,0 +1,603 @@
+{
+  "name": "BizLaunch Hub | Daily Template + Tool + Tutorial | 07:30 ET",
+  "nodes": [
+    {
+      "id": "346fb52f-aebc-5495-b74a-d4faa4f0e93f",
+      "name": "Manual test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1040,
+        -160
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "ce217f4e-afa5-5b46-bd39-f64728ae4b0b",
+      "name": "Daily 7:30 AM Eastern",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -1040,
+        70
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 30 7 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bd0a7be8-959e-5562-be3c-a7295470ef58",
+      "name": "Configure workflow",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -800,
+        -40
+      ],
+      "parameters": {
+        "jsCode": "// Start in demo preview. After testing, change sourceMode to \"live\" and writeMode to \"stage\".\nconst sourceMode=\"demo\";\nconst writeMode=\"preview\";\nconst ownerApprovedForStage=true;\nif (![\"demo\",\"live\"].includes(sourceMode)||![\"preview\",\"stage\"].includes(writeMode))throw Error(\"Invalid mode\");\nif(sourceMode===\"demo\"&&writeMode===\"stage\")throw Error(\"Demo cannot stage\");\nconst branch=\"bizlaunch-hub-review\",owner=\"dabaclovis\",repo=\"my-workflow-content\";\nconst api=\"https://api.github.com/repos/\"+owner+\"/\"+repo+\"/contents/\";\nconst date=new Intl.DateTimeFormat(\"en-CA\",{timeZone:\"America/New_York\",year:\"numeric\",month:\"2-digit\",day:\"2-digit\"}).format(new Date());\nif(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date))throw Error(\"Invalid Eastern date\");\nreturn [{json:{sourceMode,writeMode,ownerApprovedForStage,branch,owner,repo,api,date,live:sourceMode===\"live\"}}];"
+      }
+    },
+    {
+      "id": "24877e98-33cf-5b67-b877-b6076a1ca449",
+      "name": "Use live repository?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -570,
+        -40
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "63c84ec5-9ffa-55d0-8e21-8e2cb5b925a6",
+              "leftValue": "={{ $json.live }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "e39613ab-173d-5bce-a3b6-5f8c290fd634",
+      "name": "Read queue",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -320,
+        -180
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $(\"Configure workflow\").first().json.api + \"data/daily-queue.json?ref=\" + $(\"Configure workflow\").first().json.branch }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "b1e8c176-0c69-5217-9812-4f4c48ac694b",
+      "name": "Read daily content",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -90,
+        -180
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $(\"Configure workflow\").first().json.api + \"data/daily-content.json?ref=\" + $(\"Configure workflow\").first().json.branch }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "37d2ddbc-b5dc-5a62-8eba-137a43e77213",
+      "name": "Read existing guides",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        140,
+        -180
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $(\"Configure workflow\").first().json.api + \"data/content.json?ref=\" + $(\"Configure workflow\").first().json.branch }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "551cbd8c-3083-5deb-9fbd-1bc8dc0cf54f",
+      "name": "Read existing tools",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        370,
+        -180
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $(\"Configure workflow\").first().json.api + \"data/catalog.json?ref=\" + $(\"Configure workflow\").first().json.branch }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "9c272dcc-b421-540d-9bec-7b750e76713a",
+      "name": "Demo data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -320,
+        170
+      ],
+      "parameters": {
+        "jsCode": "return [{json:{queue:{\"schemaVersion\": 1, \"batches\": [{\"key\": \"daily-001\", \"template\": {\"id\": \"daily-001-template\", \"name\": \"Weekly project board\", \"category\": \"Launch & Ops\", \"description\": \"A practical, editable CSV worksheet for weekly project board.\", \"headers\": [\"Task\", \"Owner\", \"Status\", \"Due date\", \"Next action\"], \"rows\": [[\"Prepare kickoff\", \"Project lead\", \"To do\", \"2027-01-08\", \"Confirm scope\"], [\"\", \"\", \"\", \"\", \"\"]], \"instructions\": \"Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data.\"}, \"tool\": {\"name\": \"Trello\", \"category\": \"Launch & Ops\", \"desc\": \"Organize work with boards, lists and cards.\", \"url\": \"https://trello.com/\", \"affiliate\": false}, \"tutorial\": {\"id\": \"daily-001-guide\", \"category\": \"Launch & Ops\", \"title\": \"Plan your week with a simple project board\", \"summary\": \"A practical, original workflow to help small business owners plan your week with a simple project board.\", \"duration\": \"5 min read\", \"steps\": [[\"Step 1\", \"List current commitments and break each into concrete outcomes.\"], [\"Step 2\", \"Give each outcome one owner, due date and status.\"], [\"Step 3\", \"Limit work in progress and record the next action.\"], [\"Step 4\", \"Review unfinished tasks at the end of the week.\"]], \"sources\": [[\"Related provider (optional)\", \"https://trello.com/\"]]}}, {\"key\": \"daily-002\", \"template\": {\"id\": \"daily-002-template\", \"name\": \"Appointment preparation tracker\", \"category\": \"Launch & Ops\", \"description\": \"A practical, editable CSV worksheet for appointment preparation tracker.\", \"headers\": [\"Meeting\", \"Purpose\", \"Attendees\", \"Preparation\", \"Follow-up\"], \"rows\": [[\"Discovery call\", \"Understand needs\", \"Client and owner\", \"Prepare questions\", \"Summarize decisions\"], [\"\", \"\", \"\", \"\", \"\"]], \"instructions\": \"Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data.\"}, \"tool\": {\"name\": \"Calendly\", \"category\": \"Launch & Ops\", \"desc\": \"Scheduling software for arranging meetings.\", \"url\": \"https://calendly.com/\", \"affiliate\": false}, \"tutorial\": {\"id\": \"daily-002-guide\", \"category\": \"Launch & Ops\", \"title\": \"Build a repeatable appointment preparation routine\", \"summary\": \"A practical, original workflow to help small business owners build a repeatable appointment preparation routine.\", \"duration\": \"5 min read\", \"steps\": [[\"Step 1\", \"Define what each appointment should accomplish.\"], [\"Step 2\", \"Create a short preparation checklist for each appointment type.\"], [\"Step 3\", \"Record any decisions and assign follow-up actions.\"], [\"Step 4\", \"Review recurring meeting patterns and remove unnecessary steps.\"]], \"sources\": [[\"Related provider (optional)\", \"https://calendly.com/\"]]}}]},ledger:{schemaVersion:1,batches:[]},base:{\"tutorials\": [{\"id\": \"launch-checklist\", \"category\": \"Launch & Ops\", \"title\": \"Start your business: a practical launch checklist\", \"summary\": \"Organize your business structure, registrations, banking and first bookkeeping system.\", \"duration\": \"6 min read\", \"steps\": [[\"Choose a structure\", \"Compare sole proprietorships, LLCs and other structures for your location and circumstances. Consult a qualified adviser when needed.\"], [\"Check registrations and permits\", \"Use your state and local government resources to determine registration, business name and licensing requirements.\"], [\"Determine your tax ID needs\", \"Review the IRS guidance on employer identification numbers and your state tax authority's requirements.\"], [\"Separate business records\", \"Compare business banking options and maintain organized records of business income, expenses and invoices.\"], [\"Build your weekly routine\", \"Set a recurring time to update your bookkeeping records, review outstanding invoices and plan upcoming bills.\"]], \"sources\": [[\"SBA business guide\", \"https://www.sba.gov/business-guide\"], [\"IRS small business resources\", \"https://www.irs.gov/businesses/small-businesses-self-employed\"]]}, {\"id\": \"content-workflow\", \"category\": \"Marketing & Content\", \"title\": \"Build a 30-day local content workflow\", \"summary\": \"Turn common customer questions into useful guides, social posts and a consistent publishing routine.\", \"duration\": \"5 min read\", \"steps\": [[\"Gather customer questions\", \"List four recurring questions from actual client conversations. Choose one theme for each week.\"], [\"Write one helpful guide\", \"Answer the question clearly with your own examples, steps and evidence.\"], [\"Adapt the guide\", \"Create three short posts with distinct takeaways and one email draft. Use only original or permitted assets.\"], [\"Create a calendar\", \"Assign an owner, draft date, review date and publish date. Track links and corrections.\"], [\"Review outcomes\", \"Compare useful engagement, inquiries and site visits. Revise future topics based on what readers need.\"]]}, {\"id\": \"pricing-cash-flow\", \"category\": \"Sales & Finance\", \"title\": \"Organize your service pricing and cash flow\", \"summary\": \"Build a simple model of expected revenue, operating costs and cash timing before setting prices.\", \"duration\": \"7 min read\", \"steps\": [[\"List your costs\", \"Record recurring expenses, one-time purchases and the costs associated with delivering each service.\"], [\"Estimate available time\", \"Separate time for client delivery from administration, sales and time off. Use your own realistic assumptions.\"], [\"Model scenarios\", \"Compare expected project revenue and costs under several workloads; do not treat projections as guarantees.\"], [\"Track timing\", \"Record expected payment dates and bills so you can identify potential cash gaps.\"], [\"Review with a professional\", \"Discuss tax, accounting and business-specific questions with an appropriate qualified adviser. Update your estimates using actual results.\"]]}], \"products\": [{\"id\": \"agency-os\", \"name\": \"Client-ready Agency & Freelancer OS\", \"price\": 49, \"category\": \"Launch & Ops\", \"cover\": \"AGENCY\\nOS\", \"style\": \"sage\", \"desc\": \"A planned workspace concept for proposals, onboarding and client delivery.\", \"tools\": \"Notion · Canva · client-management software\"}, {\"id\": \"cash-flow\", \"name\": \"Service Pricing & Cash Flow Calculator\", \"price\": 37, \"category\": \"Sales & Finance\", \"cover\": \"CASH\\nFLOW\", \"style\": \"sky\", \"desc\": \"A planned spreadsheet for modeling costs, project pricing and cash timing.\", \"tools\": \"Google Sheets · Excel\"}, {\"id\": \"content-engine\", \"name\": \"90-Day Local & Social Content Engine\", \"price\": 29, \"category\": \"Marketing & Content\", \"cover\": \"CONTENT\\nENGINE\", \"style\": \"peach\", \"desc\": \"A planned calendar, editable content concepts and a repeatable publishing process.\", \"tools\": \"Airtable or Trello · Canva\"}, {\"id\": \"sop-playbook\", \"name\": \"Small Business SOP & Hiring Playbook\", \"price\": 59, \"category\": \"Launch & Ops\", \"cover\": \"SOP\\nPLAYBOOK\", \"style\": \"lilac\", \"desc\": \"A planned set of process documents, role descriptions and hiring checklists.\", \"tools\": \"Loom · document editor\"}, {\"id\": \"website-kit\", \"name\": \"Website & Lead Magnet Launch Kit\", \"price\": 45, \"category\": \"Marketing & Content\", \"cover\": \"WEBSITE\\nKIT\", \"style\": \"sand\", \"desc\": \"A planned wireframe guide, opt-in checklist and welcome email planning kit.\", \"tools\": \"Netlify or Webflow · email platform\"}], \"checklist\": [\"Define your customer and the problem your business solves.\", \"Research appropriate business structure and registration requirements.\", \"List service offerings and estimated operating costs.\", \"Set up a recordkeeping and invoicing process.\", \"Prepare a simple, accurate website and contact channel.\", \"Plan the first month of marketing and review tasks weekly.\"]},tools:[{\"name\": \"QuickBooks Online\", \"category\": \"Sales & Finance\", \"desc\": \"Cloud bookkeeping, invoicing, and expense tracking for small businesses.\", \"url\": \"https://quickbooks.intuit.com/\"}, {\"name\": \"Notion\", \"category\": \"Launch & Ops\", \"desc\": \"All-in-one workspace for SOPs, client portals, and internal docs.\", \"url\": \"https://www.notion.so/\"}, {\"name\": \"Kit (ConvertKit)\", \"category\": \"Marketing & Content\", \"desc\": \"Email marketing and automated welcome funnels built for creators and small brands.\", \"url\": \"https://kit.com/\"}, {\"name\": \"Canva Pro\", \"category\": \"Marketing & Content\", \"desc\": \"Fast design suite for social templates, pitch decks, and lead magnets.\", \"url\": \"https://www.canva.com/\"}, {\"name\": \"Gusto\", \"category\": \"Sales & Finance\", \"desc\": \"Payroll, benefits, and contractor payments for growing teams.\", \"url\": \"https://gusto.com/\"}, {\"name\": \"Loom\", \"category\": \"Launch & Ops\", \"desc\": \"Async video walkthroughs for documenting SOPs and client handoffs.\", \"url\": \"https://www.loom.com/\"}],sha:null}}];"
+      }
+    },
+    {
+      "id": "1a9b64f9-7161-58e2-b63a-a43aef71782b",
+      "name": "Select and validate daily batch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        20
+      ],
+      "parameters": {
+        "jsCode": "const c=$(\"Configure workflow\").first().json;\nconst allowedUrls=new Set([\"https://trello.com/\", \"https://calendly.com/\", \"https://buffer.com/\", \"https://clockify.me/\", \"https://www.airtable.com/\", \"https://mailchimp.com/\", \"https://asana.com/\", \"https://www.zoho.com/invoice/\", \"https://bitwarden.com/\", \"https://miro.com/\", \"https://zapier.com/\", \"https://www.figma.com/\", \"https://www.hubspot.com/products/crm\", \"https://todoist.com/\", \"https://metricool.com/\", \"https://www.dropbox.com/\", \"https://www.typeform.com/\", \"https://n8n.io/\", \"https://www.brevo.com/\", \"https://www.pipedrive.com/\", \"https://clickup.com/\", \"https://penpot.app/\", \"https://pagespeed.web.dev/\", \"https://www.freshbooks.com/\", \"https://www.netlify.com/\", \"https://www.make.com/\", \"https://trends.google.com/\", \"https://lookerstudio.google.com/\", \"https://drive.google.com/\", \"https://www.microsoft.com/en-us/microsoft-365/planner/microsoft-planner\"]);\nconst read=name=>{const x=$(name).first().json;if(x.encoding!==\"base64\"||!x.content||!x.sha)throw Error(\"Invalid repository file: \"+name);return {data:JSON.parse(Buffer.from(x.content.replace(/\\s/g,\"\"),\"base64\").toString(\"utf8\")),sha:x.sha};};\nlet source;\nif(c.sourceMode===\"demo\")source=$input.first().json;\nelse {const queue=read(\"Read queue\"),ledger=read(\"Read daily content\"),base=read(\"Read existing guides\"),tools=read(\"Read existing tools\");source={queue:queue.data,ledger:ledger.data,base:base.data,tools:tools.data,sha:ledger.sha};}\nconst {queue,ledger,base,tools,sha}=source;\nfunction must(ok,msg){if(!ok)throw Error(msg)}\nconst validText=(v,min,max)=>typeof v===\"string\"&&v.length>=min&&v.length<=max&&!/[<>\\x00-\\x1f]/.test(v);\nconst id=v=>typeof v===\"string\"&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v)&&v.length<=100;\nconst cats=new Set([\"Launch & Ops\",\"Marketing & Content\",\"Sales & Finance\"]);\nconst norm=s=>s.trim().toLowerCase().replace(/\\s+/g,\" \");\nconst date=x=>typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&!isNaN(Date.parse(x))&&new Date(x+\"T00:00:00Z\").toISOString().slice(0,10)===x;\nmust(queue?.schemaVersion===1&&Array.isArray(queue.batches)&&queue.batches.length<=500,\"Invalid queue\");\nmust(ledger?.schemaVersion===1&&Array.isArray(ledger.batches)&&ledger.batches.length<500,\"Invalid/at-capacity ledger\");\nmust(Array.isArray(base?.products)&&Array.isArray(base?.tutorials)&&Array.isArray(tools),\"Invalid existing catalog\");\nconst seenKeys=new Set(),seenDates=new Set(),templateIds=new Set(base.products.map(x=>x.id)),templateNames=new Set(base.products.map(x=>norm(x.name))),guideIds=new Set(base.tutorials.map(x=>x.id)),guideTitles=new Set(base.tutorials.map(x=>norm(x.title))),toolNames=new Set(tools.map(x=>norm(x.name))),toolUrls=new Set(tools.map(x=>x.url.replace(/\\/$/,\"\").toLowerCase()));\nfunction validate(b){\n  const t=b?.template,g=b?.tutorial,v=b?.tool;\n  must(id(b?.key)&&id(t?.id)&&id(g?.id),\"Invalid IDs\");\n  must([t.category,g.category,v.category].every(x=>cats.has(x)),\"Invalid category\");\n  must([t.name,t.description,t.instructions,g.title,g.summary,g.duration,v.name,v.desc].every(x=>validText(x,3,900)),\"Invalid text\");\n  must(v.affiliate===false&&allowedUrls.has(v.url),\"Unapproved provider URL or affiliate status\");\n  must(Array.isArray(t.headers)&&t.headers.length>=2&&t.headers.length<=15&&Array.isArray(t.rows)&&t.rows.length>=1&&t.rows.length<=30,\"Invalid worksheet\");\n  for(const r of [t.headers,...t.rows])must(Array.isArray(r)&&r.length===t.headers.length&&r.every(x=>validText(x,0,300)&&!/^\\s*[=+\\-@\\t\\r\\n]/.test(x)),\"Unsafe worksheet row\");\n  must(Array.isArray(g.steps)&&g.steps.length>=3&&g.steps.length<=10&&g.steps.every(a=>Array.isArray(a)&&a.length===2&&validText(a[0],2,100)&&validText(a[1],10,900)),\"Invalid tutorial\");\n  must(Array.isArray(g.sources)&&g.sources.every(a=>Array.isArray(a)&&a.length===2&&validText(a[0],2,100)&&a[1]===v.url),\"Invalid source\");\n}\nfunction conflict(b){return seenKeys.has(b.key)||templateIds.has(b.template.id)||templateNames.has(norm(b.template.name))||guideIds.has(b.tutorial.id)||guideTitles.has(norm(b.tutorial.title))||toolNames.has(norm(b.tool.name))||toolUrls.has(b.tool.url.replace(/\\/$/,\"\").toLowerCase())}\nfunction remember(b){seenKeys.add(b.key);templateIds.add(b.template.id);templateNames.add(norm(b.template.name));guideIds.add(b.tutorial.id);guideTitles.add(norm(b.tutorial.title));toolNames.add(norm(b.tool.name));toolUrls.add(b.tool.url.replace(/\\/$/,\"\").toLowerCase())}\nfor(const b of ledger.batches){validate(b);must(date(b.date)&&!seenDates.has(b.date)&&!conflict(b)&&[\"pending\",\"approved\"].includes(b.reviewStatus),\"Invalid or duplicate existing daily batch\");seenDates.add(b.date);remember(b);}\nconst report={date:c.date,sourceMode:c.sourceMode,writeMode:c.writeMode,branch:c.branch,existing:ledger.batches.length,queue:queue.batches.length,selected:0,canWrite:false};\nif(seenDates.has(c.date))return [{json:{...report,status:\"already-staged-today\",ready:false}}];\nlet candidate=null,remaining=0;\nconst queueKeys=new Set();\nfor(const b of queue.batches){validate(b);must(!queueKeys.has(b.key),\"Duplicate queue key\");queueKeys.add(b.key);if(!conflict(b)){remaining++;if(!candidate)candidate=b;}}\nif(!candidate)return [{json:{...report,status:\"queue-exhausted\",remaining:0,ready:false}}];\nconst batch={...candidate,date:c.date,reviewStatus:\"pending\",reviewedAt:null,sourceVerification:{status:\"pending editorial review\",sourceUrl:candidate.tool.url}};\nreturn [{json:{...report,status:c.live?\"candidate-selected\":\"demo-preview\",selected:1,remainingAfterRun:remaining-1,ready:c.live,batch,ledger,sha,providerUrl:batch.tool.url}}];"
+      }
+    },
+    {
+      "id": "0fecffb6-d724-5854-a089-07a059d4cd92",
+      "name": "Probe live source?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        900,
+        20
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b4773634-32ea-50b4-b371-c3b96232186d",
+              "leftValue": "={{ $json.ready }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "5ed439cc-8707-5e49-9572-1614e4d0c754",
+      "name": "Check provider URL",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1140,
+        -100
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.providerUrl }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "8a6147f4-2171-5f3c-bbfa-a2269491e50f",
+      "name": "Prepare conditional commit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1380,
+        -100
+      ],
+      "parameters": {
+        "jsCode": "const c=$(\"Configure workflow\").first().json, s=$(\"Select and validate daily batch\").first().json;\nconst status=Number($input.first().json.statusCode);\nconst reachable=Number.isInteger(status)&&status>=200&&status<400;\nconst b={...s.batch,sourceVerification:{status:reachable?\"reachable; editorial verification required\":\"unreachable; editorial verification required\",httpStatus:Number.isFinite(status)?status:null,checkedAt:new Date().toISOString(),sourceUrl:s.providerUrl}};\nconst canWrite=c.sourceMode===\"live\"&&c.writeMode===\"stage\"&&c.ownerApprovedForStage===true&&c.branch===\"bizlaunch-hub-review\"&&reachable&&typeof s.sha===\"string\"&&/^[a-f0-9]{40}$/.test(s.sha);\nconst next={schemaVersion:1,batches:[...s.ledger.batches,b]};\nreturn [{json:{status:canWrite?\"ready-to-stage\":\"hold-or-preview\",date:c.date,batch:b,branch:c.branch,remainingAfterRun:s.remainingAfterRun,canWrite,commitBody:{message:\"BizLaunch daily batch \"+c.date,content:Buffer.from(JSON.stringify(next,null,2)+\"\\n\",\"utf8\").toString(\"base64\"),sha:s.sha,branch:c.branch}}}];"
+      }
+    },
+    {
+      "id": "f063127a-6617-5e7a-bc77-a5c59068e537",
+      "name": "Write to review branch?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1620,
+        -100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6bb783a5-dce4-5c4f-b378-0cfebfcb473c",
+              "leftValue": "={{ $json.canWrite }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "4fc6d7b9-cebb-5709-af81-684224d2f106",
+      "name": "Commit daily content",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1860,
+        -200
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ $(\"Configure workflow\").first().json.api + \"data/daily-content.json\" }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.commitBody) }}"
+      }
+    },
+    {
+      "id": "5d843e0e-bee3-5560-a30d-ac5a6083a017",
+      "name": "Confirm commit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2100,
+        -200
+      ],
+      "parameters": {
+        "jsCode": "const x=$input.first().json,s=$(\"Prepare conditional commit\").first().json;\nif(!x.commit?.sha||!x.content?.sha)throw Error(\"Commit confirmation missing\");\nreturn [{json:{status:\"staged\",date:s.date,branch:s.branch,commit:x.commit.sha,commitUrl:x.commit.html_url,template:s.batch.template.name,tool:s.batch.tool.name,tutorial:s.batch.tutorial.title,remainingAfterRun:s.remainingAfterRun,reviewStatus:\"pending\",productionPublished:false}}];"
+      }
+    },
+    {
+      "id": "daa578dc-4545-5f31-8bca-859557c0a779",
+      "name": "Preview or hold",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1850,
+        120
+      ],
+      "parameters": {
+        "jsCode": "const s=$input.first().json;\nreturn [{json:{status:s.status,date:s.date,branch:s.branch,remainingAfterRun:s.remainingAfterRun,report:{canWrite:false,productionPublished:false,sourceMode:s.sourceMode,writeMode:s.writeMode},batch:s.batch||null}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual test": {
+      "main": [
+        [
+          {
+            "node": "Configure workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily 7:30 AM Eastern": {
+      "main": [
+        [
+          {
+            "node": "Configure workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure workflow": {
+      "main": [
+        [
+          {
+            "node": "Use live repository?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Use live repository?": {
+      "main": [
+        [
+          {
+            "node": "Read queue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Demo data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read queue": {
+      "main": [
+        [
+          {
+            "node": "Read daily content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read daily content": {
+      "main": [
+        [
+          {
+            "node": "Read existing guides",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read existing guides": {
+      "main": [
+        [
+          {
+            "node": "Read existing tools",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read existing tools": {
+      "main": [
+        [
+          {
+            "node": "Select and validate daily batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Demo data": {
+      "main": [
+        [
+          {
+            "node": "Select and validate daily batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select and validate daily batch": {
+      "main": [
+        [
+          {
+            "node": "Probe live source?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Probe live source?": {
+      "main": [
+        [
+          {
+            "node": "Check provider URL",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preview or hold",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check provider URL": {
+      "main": [
+        [
+          {
+            "node": "Prepare conditional commit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare conditional commit": {
+      "main": [
+        [
+          {
+            "node": "Write to review branch?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write to review branch?": {
+      "main": [
+        [
+          {
+            "node": "Commit daily content",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preview or hold",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commit daily content": {
+      "main": [
+        [
+          {
+            "node": "Confirm commit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York",
+    "saveExecutionProgress": true,
+    "saveManualExecutions": true
+  },
+  "pinData": {}
+}

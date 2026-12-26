@@ -1,0 +1,111 @@
+{
+  "name": "BizLaunch Hub \u2014 Google Sheets Catalog Review",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Daily Review",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        }
+      },
+      "id": "google-sheets",
+      "name": "Read Catalog Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const allowed = new Set([\"Launch & Ops\", \"Marketing & Content\", \"Sales & Finance\"]);\nconst rows = $input.all();\nconst seen = new Set(), catalog = [], blocked = [];\nconst clean = v => typeof v === \"string\" ? v.trim().replace(/\\s+/g,\" \") : \"\";\nconst textOk = (v,min,max) => v.length >= min && v.length <= max && !/[<>\\x00-\\x1f]/.test(v);\nconst secureUrl = v => typeof v===\"string\" && v.length<=1800 && !/[\\s\\\\<>\\x00-\\x1f]/.test(v) && /^https:\\/\\/[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\\.[a-z]{2,}(?::443)?(?:[/?#]|$)/i.test(v);\nfor (let i=0;i<rows.length;i++){\n  const r=rows[i].json;\n  const name=clean(r.name), category=clean(r.category), desc=clean(r.desc), url=clean(r.url);\n  const approved=r.approved===true||/^(yes|true|approved)$/i.test(String(r.approved||\"\").trim());\n  const affiliate=r.affiliate===true||/^(yes|true)$/i.test(String(r.affiliate||\"\").trim());\n  const key=name.toLowerCase();\n  if (!approved || !textOk(name,2,100) || !allowed.has(category) || !textOk(desc,10,500) || !secureUrl(url) || seen.has(key)) {\n    blocked.push({row:i+2,name,reason:\"Needs approval, valid original content, unique name, allowed category and HTTPS provider link\"});\n    continue;\n  }\n  seen.add(key);catalog.push({name,category,desc,url,affiliate});\n}\nconst canStage = rows.length>0 && rows.length<=500 && blocked.length===0 && catalog.length>0;\nreturn [{json:{catalog,report:{input:rows.length,accepted:catalog.length,blocked,canStage,writeMode:\"preview\",canWrite:false,message:\"Review only. No GitHub or Netlify writes. Verify each provider URL, content and affiliate status before staging.\"}}}];"
+      },
+      "id": "build-catalog",
+      "name": "Validate Catalog Preview",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Test": {
+      "main": [
+        [
+          {
+            "node": "Read Catalog Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily Review": {
+      "main": [
+        [
+          {
+            "node": "Read Catalog Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Catalog Sheet": {
+      "main": [
+        [
+          {
+            "node": "Validate Catalog Preview",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

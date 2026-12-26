@@ -1,0 +1,2147 @@
+{
+  "schemaVersion": 1,
+  "batches": [
+    {
+      "key": "daily-001",
+      "template": {
+        "id": "daily-001-template",
+        "name": "Weekly project board",
+        "category": "Launch & Ops",
+        "description": "A practical, editable CSV worksheet for weekly project board.",
+        "headers": [
+          "Task",
+          "Owner",
+          "Status",
+          "Due date",
+          "Next action"
+        ],
+        "rows": [
+          [
+            "Prepare kickoff",
+            "Project lead",
+            "To do",
+            "2027-01-08",
+            "Confirm scope"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Trello",
+        "category": "Launch & Ops",
+        "desc": "Organize work with boards, lists and cards.",
+        "url": "https://trello.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-001-guide",
+        "category": "Launch & Ops",
+        "title": "Plan your week with a simple project board",
+        "summary": "A practical, original workflow to help small business owners plan your week with a simple project board.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "List current commitments and break each into concrete outcomes."
+          ],
+          [
+            "Step 2",
+            "Give each outcome one owner, due date and status."
+          ],
+          [
+            "Step 3",
+            "Limit work in progress and record the next action."
+          ],
+          [
+            "Step 4",
+            "Review unfinished tasks at the end of the week."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://trello.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-002",
+      "template": {
+        "id": "daily-002-template",
+        "name": "Appointment preparation tracker",
+        "category": "Launch & Ops",
+        "description": "A practical, editable CSV worksheet for appointment preparation tracker.",
+        "headers": [
+          "Meeting",
+          "Purpose",
+          "Attendees",
+          "Preparation",
+          "Follow-up"
+        ],
+        "rows": [
+          [
+            "Discovery call",
+            "Understand needs",
+            "Client and owner",
+            "Prepare questions",
+            "Summarize decisions"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Calendly",
+        "category": "Launch & Ops",
+        "desc": "Scheduling software for arranging meetings.",
+        "url": "https://calendly.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-002-guide",
+        "category": "Launch & Ops",
+        "title": "Build a repeatable appointment preparation routine",
+        "summary": "A practical, original workflow to help small business owners build a repeatable appointment preparation routine.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Define what each appointment should accomplish."
+          ],
+          [
+            "Step 2",
+            "Create a short preparation checklist for each appointment type."
+          ],
+          [
+            "Step 3",
+            "Record any decisions and assign follow-up actions."
+          ],
+          [
+            "Step 4",
+            "Review recurring meeting patterns and remove unnecessary steps."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://calendly.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-003",
+      "template": {
+        "id": "daily-003-template",
+        "name": "Social publishing planner",
+        "category": "Marketing & Content",
+        "description": "A practical, editable CSV worksheet for social publishing planner.",
+        "headers": [
+          "Channel",
+          "Topic",
+          "Draft date",
+          "Publish date",
+          "Review status"
+        ],
+        "rows": [
+          [
+            "LinkedIn",
+            "Customer question",
+            "2027-01-05",
+            "2027-01-07",
+            "Draft"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Buffer",
+        "category": "Marketing & Content",
+        "desc": "Software for planning and scheduling social media content.",
+        "url": "https://buffer.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-003-guide",
+        "category": "Marketing & Content",
+        "title": "Create a consistent social publishing routine",
+        "summary": "A practical, original workflow to help small business owners create a consistent social publishing routine.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Choose channels where your intended audience is active."
+          ],
+          [
+            "Step 2",
+            "Write one useful answer to a customer question."
+          ],
+          [
+            "Step 3",
+            "Adapt it for each channel in your own words and use permitted assets."
+          ],
+          [
+            "Step 4",
+            "Check links, review the post, schedule it and note what worked."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://buffer.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-004",
+      "template": {
+        "id": "daily-004-template",
+        "name": "Time allocation log",
+        "category": "Sales & Finance",
+        "description": "A practical, editable CSV worksheet for time allocation log.",
+        "headers": [
+          "Date",
+          "Project",
+          "Activity",
+          "Minutes",
+          "Billable",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "2027-01-05",
+            "Example project",
+            "Planning",
+            "30",
+            "No",
+            "Outline tasks"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Clockify",
+        "category": "Sales & Finance",
+        "desc": "Time tracking software for recording work hours.",
+        "url": "https://clockify.me/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-004-guide",
+        "category": "Sales & Finance",
+        "title": "Understand where your work hours go",
+        "summary": "A practical, original workflow to help small business owners understand where your work hours go.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Choose categories for client work and internal administration."
+          ],
+          [
+            "Step 2",
+            "Record actual time for a representative workweek."
+          ],
+          [
+            "Step 3",
+            "Review activities that consume more time than expected."
+          ],
+          [
+            "Step 4",
+            "Use the findings to adjust your workload assumptions rather than promise specific savings."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://clockify.me/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-005",
+      "template": {
+        "id": "daily-005-template",
+        "name": "Client intake tracker",
+        "category": "Launch & Ops",
+        "description": "A practical, editable CSV worksheet for client intake tracker.",
+        "headers": [
+          "Client reference",
+          "Request",
+          "Priority",
+          "Status",
+          "Owner"
+        ],
+        "rows": [
+          [
+            "C-001",
+            "Website inquiry",
+            "Normal",
+            "New",
+            "Team lead"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Airtable",
+        "category": "Launch & Ops",
+        "desc": "A workspace for organizing structured records and workflows.",
+        "url": "https://www.airtable.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-005-guide",
+        "category": "Launch & Ops",
+        "title": "Organize incoming client requests",
+        "summary": "A practical, original workflow to help small business owners organize incoming client requests.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Decide which information is necessary to respond to a request."
+          ],
+          [
+            "Step 2",
+            "Use a consistent internal reference instead of storing sensitive information."
+          ],
+          [
+            "Step 3",
+            "Assign next actions and owners for every request."
+          ],
+          [
+            "Step 4",
+            "Close completed requests and review recurring patterns."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://www.airtable.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-006",
+      "template": {
+        "id": "daily-006-template",
+        "name": "Email campaign planner",
+        "category": "Marketing & Content",
+        "description": "A practical, editable CSV worksheet for email campaign planner.",
+        "headers": [
+          "Campaign",
+          "Audience",
+          "Objective",
+          "Draft date",
+          "Review status"
+        ],
+        "rows": [
+          [
+            "Product update",
+            "Opted-in subscribers",
+            "Explain change",
+            "2027-01-08",
+            "Draft"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Mailchimp",
+        "category": "Marketing & Content",
+        "desc": "Email marketing software for planning and sending campaigns.",
+        "url": "https://mailchimp.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-006-guide",
+        "category": "Marketing & Content",
+        "title": "Prepare an email campaign checklist",
+        "summary": "A practical, original workflow to help small business owners prepare an email campaign checklist.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Start with a specific objective and appropriate opted-in audience."
+          ],
+          [
+            "Step 2",
+            "Write a clear subject and useful message in original wording."
+          ],
+          [
+            "Step 3",
+            "Review links, unsubscribe options and applicable consent requirements."
+          ],
+          [
+            "Step 4",
+            "Send a test, review the campaign and record lessons without collecting unnecessary data."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://mailchimp.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-007",
+      "template": {
+        "id": "daily-007-template",
+        "name": "Project handoff checklist",
+        "category": "Launch & Ops",
+        "description": "A practical, editable CSV worksheet for project handoff checklist.",
+        "headers": [
+          "Deliverable",
+          "Owner",
+          "Acceptance check",
+          "Status",
+          "Handoff note"
+        ],
+        "rows": [
+          [
+            "Design brief",
+            "Project lead",
+            "Client reviewed",
+            "Ready",
+            "Share summary"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Asana",
+        "category": "Launch & Ops",
+        "desc": "Work management software for organizing projects and tasks.",
+        "url": "https://asana.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-007-guide",
+        "category": "Launch & Ops",
+        "title": "Make project handoffs easier to follow",
+        "summary": "A practical, original workflow to help small business owners make project handoffs easier to follow.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Define the expected deliverables and who accepts them."
+          ],
+          [
+            "Step 2",
+            "Create a checklist of documents and decisions to hand over."
+          ],
+          [
+            "Step 3",
+            "Assign an owner for outstanding tasks and questions."
+          ],
+          [
+            "Step 4",
+            "Hold a brief review and document the final status."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://asana.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-008",
+      "template": {
+        "id": "daily-008-template",
+        "name": "Invoice follow-up log",
+        "category": "Sales & Finance",
+        "description": "A practical, editable CSV worksheet for invoice follow-up log.",
+        "headers": [
+          "Invoice reference",
+          "Issued date",
+          "Due date",
+          "Amount",
+          "Status",
+          "Next follow-up"
+        ],
+        "rows": [
+          [
+            "INV-001",
+            "2027-01-03",
+            "2027-01-17",
+            "100",
+            "Open",
+            "2027-01-18"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Zoho Invoice",
+        "category": "Sales & Finance",
+        "desc": "Invoicing software for managing customer invoices.",
+        "url": "https://www.zoho.com/invoice/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-008-guide",
+        "category": "Sales & Finance",
+        "title": "Create a calm invoice follow-up routine",
+        "summary": "A practical, original workflow to help small business owners create a calm invoice follow-up routine.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Record issued invoices and their actual due dates."
+          ],
+          [
+            "Step 2",
+            "Review open invoices at a consistent weekly interval."
+          ],
+          [
+            "Step 3",
+            "Use polite follow-ups that reference the invoice and agreed terms."
+          ],
+          [
+            "Step 4",
+            "Keep payment records accurate and ask an accountant about specific accounting questions."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://www.zoho.com/invoice/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-009",
+      "template": {
+        "id": "daily-009-template",
+        "name": "Account access inventory",
+        "category": "Launch & Ops",
+        "description": "A practical, editable CSV worksheet for account access inventory.",
+        "headers": [
+          "Service",
+          "Responsible role",
+          "Access review date",
+          "Status",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "Example service",
+            "Administrator",
+            "2027-02-01",
+            "Review",
+            "No passwords stored"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Bitwarden",
+        "category": "Launch & Ops",
+        "desc": "Password management software for organizing credentials.",
+        "url": "https://bitwarden.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-009-guide",
+        "category": "Launch & Ops",
+        "title": "Review who has access to business systems",
+        "summary": "A practical, original workflow to help small business owners review who has access to business systems.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "List the systems you use without recording passwords in a spreadsheet."
+          ],
+          [
+            "Step 2",
+            "Identify an accountable person for each system."
+          ],
+          [
+            "Step 3",
+            "Review unnecessary accounts and access when team members leave."
+          ],
+          [
+            "Step 4",
+            "Use appropriate account security settings and maintain recovery procedures."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://bitwarden.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-010",
+      "template": {
+        "id": "daily-010-template",
+        "name": "Workshop agenda planner",
+        "category": "Launch & Ops",
+        "description": "A practical, editable CSV worksheet for workshop agenda planner.",
+        "headers": [
+          "Session",
+          "Objective",
+          "Activity",
+          "Minutes",
+          "Owner"
+        ],
+        "rows": [
+          [
+            "Kickoff",
+            "Agree priorities",
+            "Discuss options",
+            "15",
+            "Facilitator"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Miro",
+        "category": "Launch & Ops",
+        "desc": "Visual collaboration software with shared boards.",
+        "url": "https://miro.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-010-guide",
+        "category": "Launch & Ops",
+        "title": "Run a focused collaborative workshop",
+        "summary": "A practical, original workflow to help small business owners run a focused collaborative workshop.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Choose a specific outcome and prepare a short agenda."
+          ],
+          [
+            "Step 2",
+            "Invite people who can contribute to the decision."
+          ],
+          [
+            "Step 3",
+            "Capture ideas and group similar points without dismissing alternatives."
+          ],
+          [
+            "Step 4",
+            "Finish by assigning decisions and action owners."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://miro.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-011",
+      "template": {
+        "id": "daily-011-template",
+        "name": "Automation opportunity backlog",
+        "category": "Launch & Ops",
+        "description": "A practical, editable CSV worksheet for automation opportunity backlog.",
+        "headers": [
+          "Process",
+          "Trigger",
+          "Action",
+          "Frequency",
+          "Risk",
+          "Review"
+        ],
+        "rows": [
+          [
+            "New inquiry",
+            "Form received",
+            "Notify owner",
+            "Daily",
+            "Low",
+            "Pending"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Zapier",
+        "category": "Launch & Ops",
+        "desc": "Workflow automation software connecting applications.",
+        "url": "https://zapier.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-011-guide",
+        "category": "Launch & Ops",
+        "title": "Identify repeatable tasks worth automating",
+        "summary": "A practical, original workflow to help small business owners identify repeatable tasks worth automating.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "List routine tasks and their inputs and outputs."
+          ],
+          [
+            "Step 2",
+            "Choose low-risk tasks with clear repeatable steps."
+          ],
+          [
+            "Step 3",
+            "Decide where human approval is required and avoid exposing sensitive data."
+          ],
+          [
+            "Step 4",
+            "Test with sample records and review failures before enabling schedules."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://zapier.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-012",
+      "template": {
+        "id": "daily-012-template",
+        "name": "Design review tracker",
+        "category": "Marketing & Content",
+        "description": "A practical, editable CSV worksheet for design review tracker.",
+        "headers": [
+          "Design",
+          "Reviewer",
+          "Feedback",
+          "Priority",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Landing page",
+            "Editor",
+            "Clarify headline",
+            "Normal",
+            "Open"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Figma",
+        "category": "Marketing & Content",
+        "desc": "Collaborative software for interface and design work.",
+        "url": "https://www.figma.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-012-guide",
+        "category": "Marketing & Content",
+        "title": "Collect design feedback without confusion",
+        "summary": "A practical, original workflow to help small business owners collect design feedback without confusion.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Agree what the design is meant to accomplish."
+          ],
+          [
+            "Step 2",
+            "Ask reviewers to describe specific usability issues."
+          ],
+          [
+            "Step 3",
+            "Combine duplicate feedback and prioritize concrete improvements."
+          ],
+          [
+            "Step 4",
+            "Track decisions and confirm changes with the relevant reviewers."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://www.figma.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-013",
+      "template": {
+        "id": "daily-013-template",
+        "name": "Customer conversation log",
+        "category": "Sales & Finance",
+        "description": "A practical, editable CSV worksheet for customer conversation log.",
+        "headers": [
+          "Contact reference",
+          "Stage",
+          "Last contact",
+          "Next action",
+          "Owner"
+        ],
+        "rows": [
+          [
+            "C-003",
+            "Inquiry",
+            "2027-01-05",
+            "Send summary",
+            "Sales lead"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "HubSpot CRM",
+        "category": "Sales & Finance",
+        "desc": "Customer relationship management software for organizing interactions.",
+        "url": "https://www.hubspot.com/products/crm",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-013-guide",
+        "category": "Sales & Finance",
+        "title": "Build a useful customer follow-up process",
+        "summary": "A practical, original workflow to help small business owners build a useful customer follow-up process.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Create simple stages that reflect actual customer conversations."
+          ],
+          [
+            "Step 2",
+            "Record only information needed to follow up appropriately."
+          ],
+          [
+            "Step 3",
+            "Assign each open conversation a next action and responsible owner."
+          ],
+          [
+            "Step 4",
+            "Review stalled conversations and honor contact preferences."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://www.hubspot.com/products/crm"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-014",
+      "template": {
+        "id": "daily-014-template",
+        "name": "Daily priority planner",
+        "category": "Launch & Ops",
+        "description": "A practical, editable CSV worksheet for daily priority planner.",
+        "headers": [
+          "Task",
+          "Priority",
+          "Time estimate",
+          "Status",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "Prepare proposal",
+            "High",
+            "45 min",
+            "To do",
+            "Confirm scope"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Todoist",
+        "category": "Launch & Ops",
+        "desc": "Task management software for organizing to-do lists.",
+        "url": "https://todoist.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-014-guide",
+        "category": "Launch & Ops",
+        "title": "Choose realistic daily priorities",
+        "summary": "A practical, original workflow to help small business owners choose realistic daily priorities.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "List tasks and distinguish deadlines from preferences."
+          ],
+          [
+            "Step 2",
+            "Choose a small number of essential outcomes for today."
+          ],
+          [
+            "Step 3",
+            "Break large tasks into achievable next actions."
+          ],
+          [
+            "Step 4",
+            "Review completed work and schedule unfinished tasks realistically."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://todoist.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-015",
+      "template": {
+        "id": "daily-015-template",
+        "name": "Content idea backlog",
+        "category": "Marketing & Content",
+        "description": "A practical, editable CSV worksheet for content idea backlog.",
+        "headers": [
+          "Idea",
+          "Audience question",
+          "Channel",
+          "Source",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Improve onboarding",
+            "What happens next?",
+            "Blog",
+            "Own experience",
+            "Idea"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Metricool",
+        "category": "Marketing & Content",
+        "desc": "Software for planning and reviewing social media activity.",
+        "url": "https://metricool.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-015-guide",
+        "category": "Marketing & Content",
+        "title": "Build a sustainable content idea backlog",
+        "summary": "A practical, original workflow to help small business owners build a sustainable content idea backlog.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Collect recurring audience questions from appropriate sources."
+          ],
+          [
+            "Step 2",
+            "Group questions into themes and identify missing answers."
+          ],
+          [
+            "Step 3",
+            "Choose ideas you can substantiate with original examples."
+          ],
+          [
+            "Step 4",
+            "Review drafts for accuracy, permissions and clarity before publishing."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://metricool.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-016",
+      "template": {
+        "id": "daily-016-template",
+        "name": "File organization map",
+        "category": "Launch & Ops",
+        "description": "A practical, editable CSV worksheet for file organization map.",
+        "headers": [
+          "Folder",
+          "Purpose",
+          "Owner",
+          "Access",
+          "Review status"
+        ],
+        "rows": [
+          [
+            "Projects",
+            "Working documents",
+            "Project lead",
+            "Team",
+            "Review"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Dropbox",
+        "category": "Launch & Ops",
+        "desc": "Cloud file storage and sharing software.",
+        "url": "https://www.dropbox.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-016-guide",
+        "category": "Launch & Ops",
+        "title": "Create an orderly business file structure",
+        "summary": "A practical, original workflow to help small business owners create an orderly business file structure.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Separate active work, reference files and archives."
+          ],
+          [
+            "Step 2",
+            "Choose consistent names and clear ownership."
+          ],
+          [
+            "Step 3",
+            "Review permission settings before sharing any file."
+          ],
+          [
+            "Step 4",
+            "Set a recurring review to remove outdated duplicates appropriately."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://www.dropbox.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-017",
+      "template": {
+        "id": "daily-017-template",
+        "name": "Product feedback tracker",
+        "category": "Marketing & Content",
+        "description": "A practical, editable CSV worksheet for product feedback tracker.",
+        "headers": [
+          "Feedback reference",
+          "Theme",
+          "Issue",
+          "Impact",
+          "Decision"
+        ],
+        "rows": [
+          [
+            "F-001",
+            "Usability",
+            "Unclear step",
+            "Medium",
+            "Review"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Typeform",
+        "category": "Marketing & Content",
+        "desc": "Online forms and survey software.",
+        "url": "https://www.typeform.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-017-guide",
+        "category": "Marketing & Content",
+        "title": "Turn product feedback into actionable improvements",
+        "summary": "A practical, original workflow to help small business owners turn product feedback into actionable improvements.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Ask clear questions that relate to real user needs."
+          ],
+          [
+            "Step 2",
+            "Organize feedback by theme without copying private details unnecessarily."
+          ],
+          [
+            "Step 3",
+            "Separate recurring problems from isolated preferences."
+          ],
+          [
+            "Step 4",
+            "Choose improvements to test and document what changed."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://www.typeform.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-018",
+      "template": {
+        "id": "daily-018-template",
+        "name": "Process improvement register",
+        "category": "Launch & Ops",
+        "description": "A practical, editable CSV worksheet for process improvement register.",
+        "headers": [
+          "Process",
+          "Current step",
+          "Problem",
+          "Proposed change",
+          "Test result"
+        ],
+        "rows": [
+          [
+            "Catalog update",
+            "Manual check",
+            "Duplicate rows",
+            "Add validation",
+            "Pending"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "n8n",
+        "category": "Launch & Ops",
+        "desc": "Workflow automation software for connecting applications and data.",
+        "url": "https://n8n.io/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-018-guide",
+        "category": "Launch & Ops",
+        "title": "Document a process before automating it",
+        "summary": "A practical, original workflow to help small business owners document a process before automating it.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Write down the current sequence and expected result."
+          ],
+          [
+            "Step 2",
+            "Identify exception cases and potential errors."
+          ],
+          [
+            "Step 3",
+            "Build a small test with harmless sample data."
+          ],
+          [
+            "Step 4",
+            "Keep review gates for changes that publish content or modify records."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://n8n.io/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-019",
+      "template": {
+        "id": "daily-019-template",
+        "name": "Content repurposing matrix",
+        "category": "Marketing & Content",
+        "description": "A practical, editable CSV worksheet for content repurposing matrix.",
+        "headers": [
+          "Source topic",
+          "Format",
+          "Audience",
+          "Status",
+          "Review date"
+        ],
+        "rows": [
+          [
+            "Customer FAQ",
+            "Email draft",
+            "Subscribers",
+            "Draft",
+            "2027-01-09"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Brevo",
+        "category": "Marketing & Content",
+        "desc": "Marketing software with email campaign tools.",
+        "url": "https://www.brevo.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-019-guide",
+        "category": "Marketing & Content",
+        "title": "Repurpose one topic for different audiences",
+        "summary": "A practical, original workflow to help small business owners repurpose one topic for different audiences.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Choose a useful original topic that answers a real question."
+          ],
+          [
+            "Step 2",
+            "Plan distinct summaries for the website, social posts and email."
+          ],
+          [
+            "Step 3",
+            "Adapt each version for its audience rather than duplicating it verbatim."
+          ],
+          [
+            "Step 4",
+            "Check accuracy, permission and consent before distribution."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://www.brevo.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-020",
+      "template": {
+        "id": "daily-020-template",
+        "name": "Sales opportunity tracker",
+        "category": "Sales & Finance",
+        "description": "A practical, editable CSV worksheet for sales opportunity tracker.",
+        "headers": [
+          "Opportunity",
+          "Stage",
+          "Next action",
+          "Owner",
+          "Review date"
+        ],
+        "rows": [
+          [
+            "Example proposal",
+            "Discussion",
+            "Confirm requirements",
+            "Owner",
+            "2027-01-09"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Pipedrive",
+        "category": "Sales & Finance",
+        "desc": "Sales CRM software for organizing deals and follow-ups.",
+        "url": "https://www.pipedrive.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-020-guide",
+        "category": "Sales & Finance",
+        "title": "Keep a sales pipeline realistic",
+        "summary": "A practical, original workflow to help small business owners keep a sales pipeline realistic.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Define simple stages that correspond to actual conversations."
+          ],
+          [
+            "Step 2",
+            "Record the next action for each opportunity."
+          ],
+          [
+            "Step 3",
+            "Distinguish confirmed facts from estimated values."
+          ],
+          [
+            "Step 4",
+            "Review stale opportunities and remove ones that are no longer relevant."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://www.pipedrive.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-021",
+      "template": {
+        "id": "daily-021-template",
+        "name": "Recurring task checklist",
+        "category": "Launch & Ops",
+        "description": "A practical, editable CSV worksheet for recurring task checklist.",
+        "headers": [
+          "Task",
+          "Frequency",
+          "Owner",
+          "Completion check",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Review inventory",
+            "Weekly",
+            "Operations",
+            "Record findings",
+            "Planned"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "ClickUp",
+        "category": "Launch & Ops",
+        "desc": "Work management software for tasks and projects.",
+        "url": "https://clickup.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-021-guide",
+        "category": "Launch & Ops",
+        "title": "Organize recurring operational work",
+        "summary": "A practical, original workflow to help small business owners organize recurring operational work.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "List tasks that repeat and explain their purpose."
+          ],
+          [
+            "Step 2",
+            "Choose sensible frequencies and assign owners."
+          ],
+          [
+            "Step 3",
+            "Write a simple completion check for each task."
+          ],
+          [
+            "Step 4",
+            "Review whether tasks are still needed and revise the list."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://clickup.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-022",
+      "template": {
+        "id": "daily-022-template",
+        "name": "Brand asset inventory",
+        "category": "Marketing & Content",
+        "description": "A practical, editable CSV worksheet for brand asset inventory.",
+        "headers": [
+          "Asset",
+          "Purpose",
+          "Source",
+          "Permission",
+          "Review status"
+        ],
+        "rows": [
+          [
+            "Original logo",
+            "Website",
+            "Created internally",
+            "Owned",
+            "Approved"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Penpot",
+        "category": "Marketing & Content",
+        "desc": "Collaborative design and prototyping software.",
+        "url": "https://penpot.app/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-022-guide",
+        "category": "Marketing & Content",
+        "title": "Keep track of rights for design assets",
+        "summary": "A practical, original workflow to help small business owners keep track of rights for design assets.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "List the assets used in each publication."
+          ],
+          [
+            "Step 2",
+            "Record where each asset came from and what permission applies."
+          ],
+          [
+            "Step 3",
+            "Avoid assuming that online availability grants reuse rights."
+          ],
+          [
+            "Step 4",
+            "Replace unclear assets with original or appropriately licensed material."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://penpot.app/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-023",
+      "template": {
+        "id": "daily-023-template",
+        "name": "Website quality checklist",
+        "category": "Marketing & Content",
+        "description": "A practical, editable CSV worksheet for website quality checklist.",
+        "headers": [
+          "Page URL",
+          "Check",
+          "Observation",
+          "Priority",
+          "Status"
+        ],
+        "rows": [
+          [
+            "https://example.com/",
+            "Mobile layout",
+            "Review needed",
+            "High",
+            "Open"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "PageSpeed Insights",
+        "category": "Marketing & Content",
+        "desc": "A website performance assessment tool.",
+        "url": "https://pagespeed.web.dev/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-023-guide",
+        "category": "Marketing & Content",
+        "title": "Review a website before publishing updates",
+        "summary": "A practical, original workflow to help small business owners review a website before publishing updates.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Check navigation and links on representative screen sizes."
+          ],
+          [
+            "Step 2",
+            "Review page titles, headings and readable content."
+          ],
+          [
+            "Step 3",
+            "Use performance measurements as diagnostic information, not a guarantee."
+          ],
+          [
+            "Step 4",
+            "Test important actions and fix problems before publishing."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://pagespeed.web.dev/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-024",
+      "template": {
+        "id": "daily-024-template",
+        "name": "Monthly expense review",
+        "category": "Sales & Finance",
+        "description": "A practical, editable CSV worksheet for monthly expense review.",
+        "headers": [
+          "Period",
+          "Expense category",
+          "Amount",
+          "Notes",
+          "Review status"
+        ],
+        "rows": [
+          [
+            "2027-01",
+            "Software",
+            "20",
+            "Example expense",
+            "Review"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "FreshBooks",
+        "category": "Sales & Finance",
+        "desc": "Accounting and invoicing software for businesses.",
+        "url": "https://www.freshbooks.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-024-guide",
+        "category": "Sales & Finance",
+        "title": "Organize a monthly expense review",
+        "summary": "A practical, original workflow to help small business owners organize a monthly expense review.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Gather records for the relevant period."
+          ],
+          [
+            "Step 2",
+            "Group actual expenses into consistent categories."
+          ],
+          [
+            "Step 3",
+            "Compare recurring and one-time items and flag discrepancies."
+          ],
+          [
+            "Step 4",
+            "Discuss accounting or tax treatment with a qualified professional when needed."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://www.freshbooks.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-025",
+      "template": {
+        "id": "daily-025-template",
+        "name": "Website publishing checklist",
+        "category": "Marketing & Content",
+        "description": "A practical, editable CSV worksheet for website publishing checklist.",
+        "headers": [
+          "Page",
+          "Check",
+          "Owner",
+          "Status",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "Home",
+            "Canonical URL",
+            "Editor",
+            "Pending",
+            "Confirm domain"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Netlify",
+        "category": "Marketing & Content",
+        "desc": "Website deployment and hosting platform.",
+        "url": "https://www.netlify.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-025-guide",
+        "category": "Marketing & Content",
+        "title": "Create a website release review routine",
+        "summary": "A practical, original workflow to help small business owners create a website release review routine.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Confirm the content, source rights and target domain."
+          ],
+          [
+            "Step 2",
+            "Check the build output and review a separate preview."
+          ],
+          [
+            "Step 3",
+            "Test links, accessibility and expected page behavior."
+          ],
+          [
+            "Step 4",
+            "Publish only after approval and verify the live changes."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://www.netlify.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-026",
+      "template": {
+        "id": "daily-026-template",
+        "name": "Workflow testing register",
+        "category": "Launch & Ops",
+        "description": "A practical, editable CSV worksheet for workflow testing register.",
+        "headers": [
+          "Test case",
+          "Expected result",
+          "Actual result",
+          "Status",
+          "Review"
+        ],
+        "rows": [
+          [
+            "Duplicate entry",
+            "Reject duplicate",
+            "Not run",
+            "Pending",
+            "Review output"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Make",
+        "category": "Launch & Ops",
+        "desc": "Workflow automation platform for connecting services.",
+        "url": "https://www.make.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-026-guide",
+        "category": "Launch & Ops",
+        "title": "Test automated workflows with sample data",
+        "summary": "A practical, original workflow to help small business owners test automated workflows with sample data.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "List ordinary inputs and common failure cases."
+          ],
+          [
+            "Step 2",
+            "Prepare fictional records that contain no sensitive information."
+          ],
+          [
+            "Step 3",
+            "Compare actual results against expected outcomes."
+          ],
+          [
+            "Step 4",
+            "Keep writes disabled until reviewed, and monitor early production runs."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://www.make.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-027",
+      "template": {
+        "id": "daily-027-template",
+        "name": "Search topic research log",
+        "category": "Marketing & Content",
+        "description": "A practical, editable CSV worksheet for search topic research log.",
+        "headers": [
+          "Topic",
+          "Region",
+          "Period",
+          "Observation",
+          "Next research"
+        ],
+        "rows": [
+          [
+            "Example topic",
+            "United States",
+            "Past year",
+            "Review needed",
+            "Compare related questions"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Google Trends",
+        "category": "Marketing & Content",
+        "desc": "A tool for exploring relative search interest.",
+        "url": "https://trends.google.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-027-guide",
+        "category": "Marketing & Content",
+        "title": "Use search interest to guide topic research",
+        "summary": "A practical, original workflow to help small business owners use search interest to guide topic research.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Choose topics relevant to your audience."
+          ],
+          [
+            "Step 2",
+            "Compare consistent locations and time periods."
+          ],
+          [
+            "Step 3",
+            "Treat search interest as a relative signal rather than exact demand."
+          ],
+          [
+            "Step 4",
+            "Combine findings with real customer questions before choosing topics."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://trends.google.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-028",
+      "template": {
+        "id": "daily-028-template",
+        "name": "Dashboard planning sheet",
+        "category": "Sales & Finance",
+        "description": "A practical, editable CSV worksheet for dashboard planning sheet.",
+        "headers": [
+          "Metric",
+          "Definition",
+          "Source",
+          "Frequency",
+          "Owner"
+        ],
+        "rows": [
+          [
+            "Website visits",
+            "Count from chosen analytics source",
+            "Approved report",
+            "Monthly",
+            "Editor"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Looker Studio",
+        "category": "Sales & Finance",
+        "desc": "A reporting and data visualization tool.",
+        "url": "https://lookerstudio.google.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-028-guide",
+        "category": "Sales & Finance",
+        "title": "Plan a small-business reporting dashboard",
+        "summary": "A practical, original workflow to help small business owners plan a small-business reporting dashboard.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Choose questions the dashboard should help answer."
+          ],
+          [
+            "Step 2",
+            "Define metrics clearly before making charts."
+          ],
+          [
+            "Step 3",
+            "Use appropriate authorized data sources and note missing information."
+          ],
+          [
+            "Step 4",
+            "Review whether the report leads to useful and responsible decisions."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://lookerstudio.google.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-029",
+      "template": {
+        "id": "daily-029-template",
+        "name": "Document review tracker",
+        "category": "Launch & Ops",
+        "description": "A practical, editable CSV worksheet for document review tracker.",
+        "headers": [
+          "Document",
+          "Reviewer",
+          "Version",
+          "Review status",
+          "Next action"
+        ],
+        "rows": [
+          [
+            "Service guide",
+            "Editor",
+            "Draft 1",
+            "Pending",
+            "Review accuracy"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Google Drive",
+        "category": "Launch & Ops",
+        "desc": "Cloud file storage and sharing service.",
+        "url": "https://drive.google.com/",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-029-guide",
+        "category": "Launch & Ops",
+        "title": "Set up a repeatable document review process",
+        "summary": "A practical, original workflow to help small business owners set up a repeatable document review process.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Identify the current working version and owner."
+          ],
+          [
+            "Step 2",
+            "Ask reviewers to check specific content and accuracy."
+          ],
+          [
+            "Step 3",
+            "Record changes and decisions instead of overwriting context silently."
+          ],
+          [
+            "Step 4",
+            "Review sharing permissions before final distribution."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://drive.google.com/"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "daily-030",
+      "template": {
+        "id": "daily-030-template",
+        "name": "Meeting action register",
+        "category": "Launch & Ops",
+        "description": "A practical, editable CSV worksheet for meeting action register.",
+        "headers": [
+          "Meeting",
+          "Decision",
+          "Action",
+          "Owner",
+          "Due date",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Weekly review",
+            "Revise FAQ",
+            "Draft update",
+            "Editor",
+            "2027-01-12",
+            "Open"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "instructions": "Open in your spreadsheet editor. Replace the fictional example row with your own information; do not store sensitive credentials or unnecessary personal data."
+      },
+      "tool": {
+        "name": "Microsoft Planner",
+        "category": "Launch & Ops",
+        "desc": "Task planning software for organizing team work.",
+        "url": "https://www.microsoft.com/en-us/microsoft-365/planner/microsoft-planner",
+        "affiliate": false
+      },
+      "tutorial": {
+        "id": "daily-030-guide",
+        "category": "Launch & Ops",
+        "title": "Turn meetings into clear action items",
+        "summary": "A practical, original workflow to help small business owners turn meetings into clear action items.",
+        "duration": "5 min read",
+        "steps": [
+          [
+            "Step 1",
+            "Set an agenda that states what needs a decision."
+          ],
+          [
+            "Step 2",
+            "Record decisions in concise and accurate language."
+          ],
+          [
+            "Step 3",
+            "Assign each action one owner and realistic due date."
+          ],
+          [
+            "Step 4",
+            "Check progress at the next appropriate review."
+          ]
+        ],
+        "sources": [
+          [
+            "Related provider (optional)",
+            "https://www.microsoft.com/en-us/microsoft-365/planner/microsoft-planner"
+          ]
+        ]
+      }
+    }
+  ]
+}
