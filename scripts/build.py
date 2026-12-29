@@ -184,7 +184,7 @@ def build(site, content, out, icons):
     def write_page(slug, title, description, main, **options):
         write(f'{slug}/index.html', layout(site, title, description, f'/{slug}/', main, **options))
 
-    items = ''.join(f'<li><a href="/{p["slug"]}/">{escape(p["title"])}</a><p>{escape(p["summary"])}</p></li>' for p in pages)
+    items = ''.join(f'<li><a href="/{p["slug"]}/"><strong>{escape(p["title"])}</strong><span>{escape(p["summary"])}</span></a></li>' for p in pages)
     listing = f'<ul class="list">{items}</ul>' if pages else '<p>The first page is on its way.</p>'
     write('index.html', layout(site, site['name'], site['tagline'], '/',
           f'<h1>{escape(site["name"])}</h1><p class="lead">{escape(site["tagline"])}</p>{listing}'))
