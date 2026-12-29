@@ -21,9 +21,13 @@ h1{line-height:1.2;font-size:2rem;margin:.6em 0 .3em}
 h2{line-height:1.3;margin:1.6em 0 .4em}
 .lead{font-size:1.15rem;color:#4a5159}
 .list{list-style:none;padding:0}
-.list li{border-top:1px solid #dde1e5;padding:16px 0}
-.list a{font-weight:700;font-size:1.15rem}
-.list p{margin:.2em 0 0}
+.list li{margin:0 0 14px}
+.list a{display:block;position:relative;padding:18px 52px 18px 20px;border:1px solid #cfd5da;border-left:5px solid var(--c);border-radius:8px;color:#1d2125;text-decoration:none;transition:background .15s,border-color .15s}
+.list a::after{content:"\2192";content:"\2192"/"";position:absolute;right:20px;top:50%;transform:translateY(-50%);color:var(--c);font-size:1.4rem}
+.list a:hover,.list a:focus-visible{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,#fff)}
+.list a:hover strong{text-decoration:underline}
+.list strong{display:block;color:var(--c);font-size:1.15rem;line-height:1.35}
+.list span{display:block;margin-top:.35em}
 .meta{color:#4f575e}
 .meta,footer{font-size:.92rem}
 .t{overflow-x:auto}

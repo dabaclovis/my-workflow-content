@@ -25,11 +25,12 @@
     ? `${found.length} ${found.length === 1 ? 'page' : 'pages'} found for “${query}”.`
     : `No pages found for “${query}”. Try fewer or different words.`;
   for (const { page } of found) {
-    const item = document.createElement('li'), link = document.createElement('a'), summary = document.createElement('p');
+    const item = document.createElement('li'), link = document.createElement('a'), title = document.createElement('strong'), summary = document.createElement('span');
     link.href = page.url;
-    link.textContent = page.title;
+    title.textContent = page.title;
     summary.textContent = page.summary;
-    item.append(link, summary);
+    link.append(title, summary);
+    item.append(link);
     results.append(item);
   }
 })();
