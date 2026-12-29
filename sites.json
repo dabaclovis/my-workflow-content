@@ -1,0 +1,32 @@
+{
+  "smallbiz": {
+    "name": "Small Business Resources",
+    "tagline": "Plain guides to funding, taxes and running a small business.",
+    "url": "https://smallbiz.brotherfall.com",
+    "color": "#1f5f4a"
+  },
+  "worksheets": {
+    "name": "Educational Worksheets",
+    "tagline": "Free printable worksheets with answer keys.",
+    "url": "https://worksheets.brotherfall.com",
+    "color": "#2b4fa2"
+  },
+  "alternatives": {
+    "name": "Software Alternatives",
+    "tagline": "Compare popular software with other options, using published prices.",
+    "url": "https://alternatives.brotherfall.com",
+    "color": "#6b3fa0"
+  },
+  "organize": {
+    "name": "Home Organization",
+    "tagline": "Simple steps to sort out every room.",
+    "url": "https://organize.brotherfall.com",
+    "color": "#9a4a1f"
+  },
+  "hustles": {
+    "name": "Side Hustle Directory",
+    "tagline": "What each side hustle involves, costs and requires.",
+    "url": "https://hustles.brotherfall.com",
+    "color": "#8a2546"
+  }
+}
