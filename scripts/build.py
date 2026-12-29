@@ -133,15 +133,15 @@ def layout(site, title, description, path, main, noindex=False):
 </head>
 <body style="--c:{escape(site['color'])};--c2:{escape(site['color2'])}">
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="bar">
+<header><div class="container bar">
 <a class="logo" href="/"><img src="/favicon.svg" alt="" width="40" height="40">{name}</a>
 <nav aria-label="Main"><ul>{menu}</ul></nav>
 <form action="/search/" role="search"><input type="search" name="q" aria-label="Search this site" placeholder="Search" required><button>Search</button></form>
 </div></header>
-<main class="w" id="main">
+<main class="container" id="main">
 {main}
 </main>
-<footer><div class="bar">
+<footer><div class="container bar">
 <div><a class="logo" href="/"><img src="/favicon.svg" alt="" width="32" height="32">{name}</a><p>{escape(site['tagline'])}</p></div>
 <nav aria-label="Footer"><ul>{footer}</ul></nav>
 <p class="copy">© {date.today().year} {name}</p>
