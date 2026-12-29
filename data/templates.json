@@ -1,0 +1,144 @@
+[
+  {
+    "id": "grant-application-tracker",
+    "name": "Grant application tracker",
+    "category": "Sales & Finance",
+    "description": "Compare grants, record deadlines and keep track of what each application still needs.",
+    "headers": [
+      "Grant",
+      "Agency",
+      "Listing link",
+      "Closing date",
+      "Maximum award",
+      "Eligible?",
+      "Documents needed",
+      "Owner",
+      "Status"
+    ],
+    "rows": [
+      [
+        "Example grant",
+        "Example agency",
+        "https://www.grants.gov/",
+        "2027-03-31",
+        "50000",
+        "Check listing",
+        "Budget, project plan",
+        "Owner",
+        "Researching"
+      ]
+    ]
+  },
+  {
+    "id": "weekly-project-board",
+    "name": "Weekly project board",
+    "category": "Launch & Ops",
+    "description": "See who owns each task, when it is due and what happens next.",
+    "headers": [
+      "Task",
+      "Owner",
+      "Status",
+      "Due date",
+      "Next action"
+    ],
+    "rows": [
+      [
+        "Prepare kickoff",
+        "Project lead",
+        "To do",
+        "2027-01-08",
+        "Confirm scope"
+      ]
+    ]
+  },
+  {
+    "id": "client-intake-tracker",
+    "name": "Client intake tracker",
+    "category": "Launch & Ops",
+    "description": "Log every new request with a priority, a status and an owner.",
+    "headers": [
+      "Client reference",
+      "Request",
+      "Priority",
+      "Status",
+      "Owner"
+    ],
+    "rows": [
+      [
+        "C-001",
+        "Website inquiry",
+        "Normal",
+        "New",
+        "Team lead"
+      ]
+    ]
+  },
+  {
+    "id": "invoice-follow-up-log",
+    "name": "Invoice follow-up log",
+    "category": "Sales & Finance",
+    "description": "Track open invoices, due dates and the date of your next reminder.",
+    "headers": [
+      "Invoice reference",
+      "Issued date",
+      "Due date",
+      "Amount",
+      "Status",
+      "Next follow-up"
+    ],
+    "rows": [
+      [
+        "INV-001",
+        "2027-01-03",
+        "2027-01-17",
+        "100",
+        "Open",
+        "2027-01-18"
+      ]
+    ]
+  },
+  {
+    "id": "sales-opportunity-tracker",
+    "name": "Sales opportunity tracker",
+    "category": "Sales & Finance",
+    "description": "Keep each deal moving with a stage, a next action and a review date.",
+    "headers": [
+      "Opportunity",
+      "Stage",
+      "Next action",
+      "Owner",
+      "Review date"
+    ],
+    "rows": [
+      [
+        "Example proposal",
+        "Discussion",
+        "Confirm requirements",
+        "Owner",
+        "2027-01-09"
+      ]
+    ]
+  },
+  {
+    "id": "monthly-expense-review",
+    "name": "Monthly expense review",
+    "category": "Sales & Finance",
+    "description": "List spending by category each month and note what to check.",
+    "headers": [
+      "Period",
+      "Expense category",
+      "Amount",
+      "Notes",
+      "Review status"
+    ],
+    "rows": [
+      [
+        "2027-01",
+        "Software",
+        "20",
+        "Example expense",
+        "Review"
+      ]
+    ]
+  }
+]
