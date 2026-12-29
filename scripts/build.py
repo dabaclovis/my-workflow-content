@@ -131,7 +131,7 @@ def layout(site, title, description, path, main, noindex=False):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
-<body style="--c:{escape(site['color'])}">
+<body style="--c:{escape(site['color'])};--c2:{escape(site['color2'])}">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="bar">
 <a class="logo" href="/"><img src="/favicon.svg" alt="" width="40" height="40">{name}</a>

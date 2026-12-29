@@ -24,7 +24,7 @@ HTML is shown as plain text. A mistake in a page stops the build, so a broken pa
 
 ## Name, logo and contact address
 
-`sites.json` holds each site's name, colour, menu label and about text. `logos/<branch>/` holds its logo, which is also the favicon. The contact address and the policy are in `scripts/build.py`.
+`sites.json` holds each site's name, gradient colours, menu label and about text. `logos/<branch>/` holds its logo, which is also the favicon. The contact address and the policy are in `scripts/build.py`.
 
 ## Build and test
 
