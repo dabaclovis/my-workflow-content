@@ -4,13 +4,15 @@
 All five site branches share these files. The branch being built decides which entry of sites.json is used.
 """
 import json, os, re, shutil
-from html import escape
+from datetime import date
+from html import escape, unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTACT = 'appdeveloper25@yahoo.com'
+POLICY_DATE = '2026-12-29'
 SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
-RESERVED = {'about', 'assets', '404', 'index'}
+RESERVED = {'about', 'contact', 'policy', 'sitemap', 'search', 'assets', '404', 'index'}
 
 
 def pick_site(sites, env):
@@ -100,8 +102,21 @@ def markdown(text):
     return '\n'.join(html)
 
 
-def layout(site, title, description, path, main):
+def plain(text):
+    """The words of a page without markup, for the search index."""
+    return ' '.join(unescape(re.sub(r'<[^>]+>', ' ', markdown(text))).split())
+
+
+def layout(site, title, description, path, main, noindex=False):
     full = title if title == site['name'] else f"{title} | {site['name']}"
+    name = escape(site['name'])
+
+    def links(items):
+        return ''.join(f'<li><a href="{url}"{" aria-current=page" if url == path else ""}>{escape(label)}</a></li>' for label, url in items)
+
+    menu = links([('Home', '/'), (site['pages_label'], '/sitemap/'), ('About', '/about/'), ('Contact', '/contact/')])
+    footer = links([('About', '/about/'), ('Contact', '/contact/'), ('Policy', '/policy/'), ('Sitemap', '/sitemap/')])
+    robots = '<meta name="robots" content="noindex">\n' if noindex else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -109,46 +124,101 @@ def layout(site, title, description, path, main):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(full)}</title>
 <meta name="description" content="{escape(description)}">
-<link rel="canonical" href="{escape(site['url'] + path)}">
+<meta name="theme-color" content="{escape(site['color'])}">
+{robots}<link rel="canonical" href="{escape(site['url'] + path)}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body style="--c:{escape(site['color'])}">
-<header><div class="w"><a href="/">{escape(site['name'])}</a></div></header>
-<main class="w">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="40" height="40">{name}</a>
+<nav aria-label="Main"><ul>{menu}</ul></nav>
+<form action="/search/" role="search"><input type="search" name="q" aria-label="Search this site" placeholder="Search" required><button>Search</button></form>
+</div></header>
+<main class="w" id="main">
 {main}
 </main>
-<footer><div class="w"><a href="/about/">About this site</a></div></footer>
+<footer><div class="bar">
+<div><a class="logo" href="/"><img src="/favicon.svg" alt="" width="32" height="32">{name}</a><p>{escape(site['tagline'])}</p></div>
+<nav aria-label="Footer"><ul>{footer}</ul></nav>
+<p class="copy">© {date.today().year} {name}</p>
+</div></footer>
 </body>
 </html>
 '''
 
 
-def build(site, content, out):
+def policy(site):
+    return f'''<h1>Policy</h1>
+<p class="lead">How {escape(site['name'])} handles your information, and what you can expect from its pages.</p>
+<p class="meta">Last updated {POLICY_DATE}.</p>
+<h2>Privacy</h2>
+<p>You can read every page without an account. The pages set no cookies, show no ads and contain no visitor tracking.</p>
+<p>The site is hosted by Netlify. As with any website, opening a page sends the host technical details such as your IP address and browser type, which it may keep in its logs.</p>
+<p>Searches run in your browser. The words you search for appear in the page address, so the host may log them with the rest of the address.</p>
+<p>If you email us, we receive your address and your message, and use them only to deal with your message.</p>
+<h2>Accuracy</h2>
+<p>Pages are written with AI and checked automatically against the sources listed on each page. Details change, so confirm anything important with the source. Nothing here is legal, tax or financial advice.</p>
+<h2>Links to other sites</h2>
+<p>Pages link to sources that we don't run. Their own terms and privacy policies apply there.</p>
+<h2>Copyright and corrections</h2>
+<p>If you think a page copies your work or contains a mistake, <a href="/contact/">contact us</a> with the address of the page and what is wrong.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the new version appears on this page with a new date.</p>'''
+
+
+def build(site, content, out, icons):
     pages = sorted((parse_page(p) for p in content.glob('*.md')), key=lambda p: (p['checked_on'], p['slug']), reverse=True)
     shutil.rmtree(out, ignore_errors=True)
     shutil.copytree(ROOT / 'assets', out / 'assets')
+    shutil.copytree(icons, out, dirs_exist_ok=True)
 
     def write(path, html):
         target = out / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html, encoding='utf-8')
 
+    def write_page(slug, title, description, main, **options):
+        write(f'{slug}/index.html', layout(site, title, description, f'/{slug}/', main, **options))
+
     items = ''.join(f'<li><a href="/{p["slug"]}/">{escape(p["title"])}</a><p>{escape(p["summary"])}</p></li>' for p in pages)
+    listing = f'<ul class="list">{items}</ul>' if pages else '<p>The first page is on its way.</p>'
     write('index.html', layout(site, site['name'], site['tagline'], '/',
-          f'<h1>{escape(site["name"])}</h1><p class="lead">{escape(site["tagline"])}</p>'
-          + (f'<ul class="list">{items}</ul>' if pages else '<p>The first page is on its way.</p>')))
+          f'<h1>{escape(site["name"])}</h1><p class="lead">{escape(site["tagline"])}</p>{listing}'))
     for p in pages:
         sources = ''.join(f'<li><a href="{escape(s["url"])}" rel="noopener">{escape(s["title"])}</a></li>' for s in p.get('sources', []))
-        write(f'{p["slug"]}/index.html', layout(site, p['title'], p['summary'], f'/{p["slug"]}/',
+        write_page(p['slug'], p['title'], p['summary'],
               f'<h1>{escape(p["title"])}</h1><p class="lead">{escape(p["summary"])}</p>'
               f'<p class="meta">Checked on {p["checked_on"]}. <button onclick="print()">Print</button></p>'
-              + markdown(p['body']) + (f'<section class="sources"><h2>Sources</h2><ul>{sources}</ul></section>' if sources else '')))
-    write('about/index.html', layout(site, 'About', f'About {site["name"]}', '/about/',
-          '<h1>About this site</h1><p>Pages are written with AI and checked automatically against the sources listed on each page. '
-          'Details change, so confirm anything important with the source. Nothing here is legal, tax or financial advice.</p>'
-          f'<p>Found a mistake or a copyright problem? Email <a href="mailto:{CONTACT}">{CONTACT}</a> and it will be looked at.</p>'))
-    write('404.html', layout(site, 'Page not found', 'Page not found', '/404.html', '<h1>Page not found</h1><p><a href="/">Go to the home page</a></p>'))
-    urls = ''.join(f'<url><loc>{escape(site["url"])}{u}</loc></url>' for u in ['/', '/about/'] + [f'/{p["slug"]}/' for p in pages])
+              + markdown(p['body']) + (f'<section class="sources"><h2>Sources</h2><ul>{sources}</ul></section>' if sources else ''))
+    write_page('about', 'About', f'About {site["name"]}',
+          f'<h1>About {escape(site["name"])}</h1><p class="lead">{escape(site["about"])}</p>'
+          '<h2>How pages are made</h2><p>Pages are written with AI and checked automatically against the sources listed on each page. '
+          'Every page shows the date it was checked. Details change, so confirm anything important with the source. '
+          'Nothing here is legal, tax or financial advice.</p>'
+          '<h2>Found a mistake?</h2><p><a href="/contact/">Tell us</a> and it will be looked at. The <a href="/policy/">policy</a> covers privacy and copyright.</p>')
+    write_page('contact', 'Contact', f'How to contact {site["name"]}',
+          '<h1>Contact</h1><p class="lead">Questions, corrections and copyright concerns are welcome.</p>'
+          f'<p>Email <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>'
+          '<p>If you are writing about a page, include its address and what should change.</p>')
+    write_page('policy', 'Policy', f'Privacy, accuracy and copyright at {site["name"]}', policy(site))
+    write_page('sitemap', 'Sitemap', f'Every page on {site["name"]}',
+          f'<h1>Sitemap</h1><h2>{escape(site["pages_label"])}</h2>{listing}'
+          '<h2>About this site</h2><ul><li><a href="/">Home</a></li><li><a href="/about/">About</a></li>'
+          '<li><a href="/contact/">Contact</a></li><li><a href="/policy/">Policy</a></li></ul>')
+    write_page('search', 'Search', f'Search {site["name"]}',
+          '<h1>Search</h1><p id="status" role="status"></p><ul class="list" id="results"></ul>'
+          '<noscript><p>Search needs JavaScript. The <a href="/sitemap/">sitemap</a> lists every page.</p></noscript>'
+          '<script src="/assets/search.js"></script>', noindex=True)
+    write('search.json', json.dumps([{'url': f'/{p["slug"]}/', 'title': p['title'], 'summary': p['summary'], 'text': plain(p['body'])}
+                                     for p in pages], ensure_ascii=False))
+    write('404.html', layout(site, 'Page not found', 'Page not found', '/404.html',
+          '<h1>Page not found</h1><p>Try the search above, the <a href="/sitemap/">sitemap</a> or the <a href="/">home page</a>.</p>', noindex=True))
+    urls = ''.join(f'<url><loc>{escape(site["url"])}{u}</loc></url>'
+                   for u in ['/', '/about/', '/contact/', '/policy/', '/sitemap/'] + [f'/{p["slug"]}/' for p in pages])
     write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
     write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {site["url"]}/sitemap.xml\n')
     return pages
@@ -157,4 +227,4 @@ def build(site, content, out):
 if __name__ == '__main__':
     sites = json.loads((ROOT / 'sites.json').read_text())
     key = pick_site(sites, os.environ)
-    print(f'Built {key} with {len(build(sites[key], ROOT / "content", ROOT / "dist"))} pages')
+    print(f'Built {key} with {len(build(sites[key], ROOT / "content", ROOT / "dist", ROOT / "logos" / key))} pages')

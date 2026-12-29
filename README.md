@@ -18,7 +18,13 @@ sources: [{"title": "SBA", "url": "https://www.sba.gov/"}]
 Text with **bold** or [a link](https://example.com), lists and simple tables.
 ```
 
+The build adds each page to the home page, the sitemaps and the search on its own. `about`, `contact`, `policy`, `sitemap` and `search` are taken, so no page can use those names.
+
 HTML is shown as plain text. A mistake in a page stops the build, so a broken page can't replace the live site.
+
+## Name, logo and contact address
+
+`sites.json` holds each site's name, colour, menu label and about text. `logos/<branch>/` holds its logo, which is also the favicon. The contact address and the policy are in `scripts/build.py`.
 
 ## Build and test
 
