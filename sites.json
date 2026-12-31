@@ -1,0 +1,47 @@
+{
+  "smallbiz": {
+    "name": "Small Business Resources",
+    "tagline": "Plain guides to funding, taxes and running a small business.",
+    "url": "https://smallbiz.brotherfall.com",
+    "color": "#1f5f4a",
+    "color2": "#0e7490",
+    "pages_label": "Guides",
+    "about": "Practical guides for owners of small businesses in the United States, covering funding, registration, taxes, hiring, insurance and record keeping."
+  },
+  "worksheets": {
+    "name": "Educational Worksheets",
+    "tagline": "Free printable worksheets with answer keys.",
+    "url": "https://worksheets.brotherfall.com",
+    "color": "#2b4fa2",
+    "color2": "#6d3fd1",
+    "pages_label": "Worksheets",
+    "about": "Worksheets that teachers and parents can print at home or in class, each with an answer key."
+  },
+  "alternatives": {
+    "name": "Software Alternatives",
+    "tagline": "Compare popular software with other options, using published prices.",
+    "url": "https://alternatives.brotherfall.com",
+    "color": "#6b3fa0",
+    "color2": "#b8328f",
+    "pages_label": "Comparisons",
+    "about": "Side-by-side comparisons of popular software and the products people consider instead, based on what each vendor publishes."
+  },
+  "organize": {
+    "name": "Home Organization",
+    "tagline": "Simple steps to sort out every room.",
+    "url": "https://organize.brotherfall.com",
+    "color": "#9a4a1f",
+    "color2": "#a16207",
+    "pages_label": "Guides",
+    "about": "Step-by-step guides to sorting, storing and keeping order in every room of the home."
+  },
+  "hustles": {
+    "name": "Side Hustle Directory",
+    "tagline": "What each side hustle involves, costs and requires.",
+    "url": "https://hustles.brotherfall.com",
+    "color": "#8a2546",
+    "color2": "#c2410c",
+    "pages_label": "Side hustles",
+    "about": "A directory of side hustles, with what each one involves, what it costs to start and what it requires."
+  }
+}
