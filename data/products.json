@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T09:05:46.670Z",
+  "generated_at": "2027-01-01T09:31:09.593Z",
   "source": "amazon-affiliate.json",
   "products": [
     {
@@ -296,25 +296,25 @@
       "name": "Project Hail Mary: A Novel",
       "title": "Project Hail Mary: A Novel by Andy Weir",
       "category": "Books",
-      "description": "Join a lone astronaut on a thrilling mission to save humanity in this captivating science fiction novel by Andy Weir.",
-      "long_description": "In 'Project Hail Mary', a solitary astronaut embarks on a desperate mission to save Earth from an impending disaster. This gripping tale unfolds in the vastness of space, combining adventure with intricate science.\n\nWritten by Andy Weir, the author of 'The Martian', this novel is perfect for fans of space exploration. With its compelling narrative and well-researched concepts, it promises to keep readers on the edge of their seats.",
+      "description": "Join a lone astronaut on a thrilling mission to save humanity in this captivating science fiction novel.",
+      "long_description": "Project Hail Mary is an exhilarating journey through space, penned by Andy Weir, the acclaimed author of The Martian. This gripping tale follows a solitary astronaut tasked with a monumental mission to save humanity from impending doom.\n\nAs the story unfolds, readers will be drawn into a world of adventure, scientific discovery, and the resilience of the human spirit. Perfect for fans of space exploration, this novel combines suspense with thought-provoking concepts, making it a compelling read.",
       "highlights": [
-        "Thrilling story of a lone astronaut's mission",
-        "Written by bestselling author Andy Weir",
-        "Captivating blend of science and adventure",
-        "Perfect for fans of space exploration",
-        "Engaging narrative with rich details"
+        "Thrilling space adventure by Andy Weir",
+        "Captivating story of survival and ingenuity",
+        "Explores themes of friendship and sacrifice",
+        "Perfect for fans of science fiction",
+        "Engaging narrative with scientific depth"
       ],
-      "seo_description": "Explore 'Project Hail Mary', a thrilling sci-fi novel by Andy Weir about a lone astronaut's mission to save humanity.",
-      "image_url": "https://m.media-amazon.com/images/I/71wF7+6g7NL._SL1500_.jpg",
+      "seo_description": "Discover Project Hail Mary, a thrilling science fiction novel by Andy Weir.",
+      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81k48Yu5O8L._SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/I/71wF7+6g7NL._SL1500_.jpg"
+        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81k48Yu5O8L._SL1500_.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Project-Hail-Mary-Andy-Weir-ebook/dp/B08FHBV4ZX?_encoding=UTF8&pf_rd_m=ATVPDKIKX0DER&pf_rd_s=merchandised-search-3&pf_rd_r=MH9RPSSZDS381QJQA22G&pf_rd_p=4b96de2c-0845-4fc1-af4a-b56ccea29e27&pf_rd_t=&pf_rd_i=23679109011&th=1&linkCode=ll2&tag=productsbroth-20&linkId=7c0fab4b64aac32e5781f979fd4f3236&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
       "image_status": "blocked",
       "image_source": "source",
-      "source_fingerprint": "4c448b8b",
-      "enriched_at": "2027-01-01T09:05:46.670Z"
+      "source_fingerprint": "6e8aeae3",
+      "enriched_at": "2027-01-01T09:31:09.593Z"
     },
     {
       "id": "B0GR6ZRPGT",
@@ -338,52 +338,51 @@
     {
       "id": "B01N7BJZEA",
       "name": "The Good Daughter: A Chilling Psychological Horror Novel of Family Bonds and Haunting Memories",
-      "title": "The Good Daughter: A Chilling Psychological Horror Novel",
+      "title": "The Good Daughter: A Psychological Horror Novel",
       "category": "Books",
-      "description": "Explore the complexities of family bonds in this gripping psychological horror novel that keeps you on edge.",
-      "long_description": "The Good Daughter delves into the chilling dynamics of family relationships, weaving a tale filled with haunting memories. This psychological horror novel promises to captivate readers with its intense narrative and unexpected twists.\n\nAs the story unfolds, readers will find themselves immersed in a world where every family secret has the potential to unravel lives. Prepare for a thrilling reading experience that will linger long after the last page is turned.",
+      "description": "Explore family bonds and haunting memories in this chilling novel.",
+      "long_description": "The Good Daughter is a gripping psychological horror novel that delves into the complexities of family relationships. With its haunting narrative, this story keeps readers engaged and on the edge of their seats until the very last page.\n\nAs the plot unfolds, the chilling atmosphere and intricate character dynamics reveal the darker sides of familial ties. Prepare for a thrilling journey that will leave a lasting impression on your mind.",
       "highlights": [
-        "Gripping psychological horror story",
+        "Gripping psychological horror narrative",
         "Explores complex family dynamics",
         "Keeps readers on the edge of their seats",
-        "Filled with haunting memories",
-        "Intense narrative with unexpected twists"
+        "Haunting memories drive the story",
+        "Intricate character development"
       ],
       "seo_description": "Discover The Good Daughter, a chilling psychological horror novel about family bonds.",
-      "image_url": "https://m.media-amazon.com/images/I/71k8r6g7NL._SL1500_.jpg",
+      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71wRsR26P5L._SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/I/71k8r6g7NL._SL1500_.jpg"
+        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71wRsR26P5L._SL1500_.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Good-Daughter-Novel-Karin-Slaughter-ebook/dp/B01N7BJZEA?_encoding=UTF8&pf_rd_m=ATVPDKIKX0DER&pf_rd_s=merchandised-search-9&pf_rd_r=MH9RPSSZDS381QJQA22G&pf_rd_p=e6b33c4a-226c-4b80-a8c5-6e48844d133d&pf_rd_t=&pf_rd_i=23679109011&th=1&linkCode=ll2&tag=productsbroth-20&linkId=98793d3532ca98a8bc8f19063f35f1ca&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
       "image_status": "blocked",
       "image_source": "source",
-      "source_fingerprint": "e34f2727",
-      "enriched_at": "2027-01-01T09:05:46.670Z"
+      "source_fingerprint": "52bd8682",
+      "enriched_at": "2027-01-01T09:31:09.593Z"
     },
     {
       "id": "B002MQYOFW",
       "name": "The Hunger Games (Hunger Games Trilogy, Book 1)",
       "title": "The Hunger Games (Hunger Games Trilogy, Book 1)",
       "category": "Books",
-      "description": "Dive into the thrilling world of Katniss Everdeen in this gripping novel.",
-      "long_description": "The Hunger Games is the first book in Suzanne Collins' acclaimed trilogy. It follows the courageous Katniss Everdeen as she navigates the deadly challenges of the Hunger Games, where survival is the ultimate goal.\n\nThis captivating story explores themes of sacrifice, bravery, and the fight against oppression. Join Katniss on her journey as she faces unimaginable trials and discovers her true strength in a dystopian world.",
+      "description": "Join Katniss Everdeen in the thrilling first book of the Hunger Games trilogy.",
+      "long_description": "The Hunger Games is the gripping first installment of Suzanne Collins' acclaimed trilogy. Follow Katniss Everdeen as she faces the deadly challenges of the Hunger Games arena.\n\nThis captivating story explores themes of survival, sacrifice, and rebellion. Immerse yourself in a dystopian world where every decision can mean life or death.",
       "highlights": [
         "Engaging story of survival and resilience",
-        "Explores themes of bravery and sacrifice",
+        "Explores themes of sacrifice and rebellion",
         "Captivating characters and rich world-building",
-        "Part of a critically acclaimed trilogy",
-        "Perfect for fans of dystopian fiction"
+        "Part of a critically acclaimed trilogy"
       ],
-      "seo_description": "Explore the thrilling journey of Katniss Everdeen in The Hunger Games.",
-      "image_url": "https://m.media-amazon.com/images/I/61V+ZJZJYTL._SL1500_.jpg",
+      "seo_description": "Discover the thrilling first book of the Hunger Games trilogy.",
+      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61I24wOsn8L._SL1200_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/I/61V+ZJZJYTL._SL1500_.jpg"
+        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61I24wOsn8L._SL1200_.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Hunger-Games-Trilogy-Book-ebook/dp/B002MQYOFW?_encoding=UTF8&pf_rd_m=ATVPDKIKX0DER&pf_rd_s=merchandised-search-10&pf_rd_r=MH9RPSSZDS381QJQA22G&pf_rd_p=75453260-1a46-4310-a93c-58a2c9b4f1b7&pf_rd_t=&pf_rd_i=23679109011&th=1&linkCode=ll2&tag=productsbroth-20&linkId=655534c8ac896c63a485d3029d49dfa9&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
       "image_status": "blocked",
       "image_source": "source",
-      "source_fingerprint": "bc7e0feb",
-      "enriched_at": "2027-01-01T09:05:46.670Z"
+      "source_fingerprint": "f217ccf7",
+      "enriched_at": "2027-01-01T09:31:09.593Z"
     },
     {
       "id": "B0D2GST88W",
@@ -415,93 +414,99 @@
       "name": "The Calamity Club: A Novel",
       "title": "The Calamity Club: A Novel",
       "category": "Books",
-      "description": "Dive into the captivating tale of friendship, love, and life's challenges in The Calamity Club.",
-      "long_description": "The Calamity Club explores the intricate lives of a close-knit group of friends as they face various trials and tribulations. With each twist and turn, the story reveals the depth of their relationships and the resilience of their bonds.\n\nThis engaging novel invites readers to reflect on the complexities of life and the importance of friendship. Join the characters on their journey and experience the emotional highs and lows that come with navigating love and loyalty.",
+      "description": "Explore the lives of friends facing life's challenges in this captivating novel.",
+      "long_description": "The Calamity Club is a gripping tale that immerses readers in the complexities of friendship, love, and life's unexpected challenges. Follow a diverse group of friends as they navigate their intertwined lives, filled with twists that keep you engaged.\n\nWith each page, discover the depth of their relationships and the trials they face together. This novel promises to be an emotional journey that resonates with anyone who values connection and resilience in the face of adversity.",
       "highlights": [
         "Engaging story about friendship and love",
         "Filled with unexpected twists",
-        "Explores life's challenges and resilience",
-        "Captivating characters and relationships"
+        "Captivating characters and relationships",
+        "Emotional journey through life's challenges"
       ],
-      "seo_description": "Explore the captivating journey of friendship and love in The Calamity Club.",
-      "image_url": "https://m.media-amazon.com/images/I/71k8r6g7NL._SL1500_.jpg",
+      "seo_description": "Dive into The Calamity Club, a novel about friendship and life's challenges.",
+      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81ZoDJj1mfL._SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/I/71k8r6g7NL._SL1500_.jpg"
+        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81ZoDJj1mfL._SL1500_.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Calamity-Club-Novel-Kathryn-Stockett/dp/1954118813?pd_rd_w=mZOvZ&content-id=amzn1.sym.fef9af56-6177-46e9-8710-a5293a68dd39&pf_rd_p=fef9af56-6177-46e9-8710-a5293a68dd39&pf_rd_r=B7WCJRAHKWCGH0XJA2P8&pd_rd_wg=6pqTG&pd_rd_r=9c19747b-13ba-4ccc-a754-093cd2444254&pd_rd_i=1954118813&th=1&linkCode=ll2&tag=productsbroth-20&linkId=a5c00f7a9354c8c5a2920970d7094452&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
       "image_status": "blocked",
       "image_source": "source",
-      "source_fingerprint": "c71214e0",
-      "enriched_at": "2027-01-01T09:05:46.670Z"
+      "source_fingerprint": "8195e6e6",
+      "enriched_at": "2027-01-01T09:31:09.593Z"
     },
     {
       "id": "B01HI7WP0U",
       "name": "Tylenol Extra Strength Rapid Release Gels, 500 mg Acetaminophen, 100 Ct",
-      "title": "Tylenol Extra Strength Rapid Release Gels, 500 mg Acetaminophen, 100 Ct",
+      "title": "Tylenol Extra Strength Rapid Release Gels, 500 mg",
       "category": "Health & Personal Care",
-      "description": "Tylenol Extra Strength Rapid Release Gels provide fast and effective relief from pain and fever. Each gel contains 500 mg of acetaminophen, making it a reliable choice for managing discomfort.",
-      "long_description": "",
-      "highlights": [],
-      "seo_description": "Tylenol Extra Strength Rapid Release Gels provide fast and effective relief from pain and fever. Each gel contains 500 mg of acetaminophen, making it a…",
-      "image_url": "https://m.media-amazon.com/images/I/71k8r6g7NL._SL1500_.jpg",
+      "description": "Fast and effective relief from pain and fever with Tylenol Extra Strength Rapid Release Gels.",
+      "long_description": "Tylenol Extra Strength Rapid Release Gels are designed for quick relief from pain and fever. Each gel contains 500 mg of acetaminophen, ensuring effective management of discomfort.\n\nWhether you're dealing with headaches, muscle aches, or fever, these gels offer a reliable solution. Their rapid release formula allows for faster absorption, helping you feel better sooner.",
+      "highlights": [
+        "Fast relief from pain and fever",
+        "Contains 500 mg acetaminophen per gel",
+        "Rapid release formula for quick action",
+        "Easy-to-swallow gel capsules",
+        "Suitable for adults and children 12 years and older"
+      ],
+      "seo_description": "Get fast relief from pain and fever with Tylenol Extra Strength Rapid Release Gels.",
+      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/711jtkmtUML._AC_SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/I/71k8r6g7NL._SL1500_.jpg"
+        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/711jtkmtUML._AC_SL1500_.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Tylenol-Strength-Release-Acetaminophen-Reliever/dp/B01HI7WP0U?_encoding=UTF8&fpw=new&fpl=fresh&pd_rd_w=Jzgby&content-id=amzn1.sym.7a7bc163-0ce8-479d-b665-268f3b09c33b&pf_rd_p=7a7bc163-0ce8-479d-b665-268f3b09c33b&pf_rd_r=JQFJ7TFDWFRPJ2P1CQ5V&pd_rd_wg=LhygR&pd_rd_r=b75aa0df-4ead-4548-a668-47ec011993cd&pd_rd_i=B01HI7WP0U&th=1&linkCode=ll2&tag=productsbroth-20&linkId=779c2c4af282a9f27265538f382ec9b4&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
       "image_status": "blocked",
       "image_source": "source",
-      "source_fingerprint": "b201cf5e",
-      "enriched_at": "2027-01-01T09:05:46.670Z"
+      "source_fingerprint": "1ac13dbe",
+      "enriched_at": "2027-01-01T09:31:09.593Z"
     },
     {
       "id": "B079VP6DH5",
       "name": "Bounty Paper Towels Quick Size, White, 16 Family Rolls = 40 Regular Rolls",
-      "title": "Bounty Paper Towels Quick Size, White, 16 Family Rolls",
+      "title": "Bounty Paper Towels Quick Size, 16 Family Rolls",
       "category": "Home & Kitchen",
-      "description": "Bounty Paper Towels Quick Size offer exceptional absorbency and strength for all your cleaning tasks.",
-      "long_description": "Designed for quick and efficient cleaning, Bounty Paper Towels Quick Size ensure that you can tackle spills and messes with ease. Each family roll is equivalent to 2.5 regular rolls, providing long-lasting performance.\n\nWith their superior absorbency, these paper towels help you clean up quickly and effectively. Ideal for kitchens and households, Bounty Paper Towels are a reliable choice for all your cleaning needs.",
+      "description": "Bounty Paper Towels Quick Size offer superior absorbency for all your cleaning needs.",
+      "long_description": "Bounty Paper Towels Quick Size are crafted for quick and efficient cleaning, making them ideal for any mess. Each family roll is equivalent to 2.5 regular rolls, ensuring you have long-lasting absorbency and strength at your fingertips.\n\nThese paper towels are perfect for tackling spills, wiping surfaces, and more. With their quick size design, they provide the convenience you need for effective cleaning in your home or kitchen.",
       "highlights": [
-        "Each roll equals 2.5 regular rolls for extra value",
-        "Exceptional absorbency for quick clean-ups",
-        "Strong and durable for tough messes",
-        "Ideal for kitchens and everyday use",
-        "Quick Size for efficient cleaning"
+        "Quick and efficient cleaning solution",
+        "Each roll equals 2.5 regular rolls",
+        "Long-lasting absorbency for tough messes",
+        "Strong enough for all your cleaning needs",
+        "Ideal for home and kitchen use"
       ],
-      "seo_description": "Bounty Paper Towels Quick Size provide exceptional absorbency and strength for all your cleaning tasks.",
-      "image_url": "https://m.media-amazon.com/images/I/71k8r6g7NL._SL1500_.jpg",
+      "seo_description": "Discover Bounty Paper Towels Quick Size for effective cleaning and absorbency.",
+      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81nkuc6FJSL._AC_SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/I/71k8r6g7NL._SL1500_.jpg"
+        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81nkuc6FJSL._AC_SL1500_.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Bounty-Quick-Size-Paper-Towels-Family/dp/B079VP6DH5?_encoding=UTF8&fpw=new&fpl=fresh&pd_rd_w=uty0w&content-id=amzn1.sym.02225398-0dd4-4a8b-b8ea-134be3242c82&pf_rd_p=02225398-0dd4-4a8b-b8ea-134be3242c82&pf_rd_r=JQFJ7TFDWFRPJ2P1CQ5V&pd_rd_wg=LhygR&pd_rd_r=b75aa0df-4ead-4548-a668-47ec011993cd&pd_rd_i=B079VP6DH5&th=1&linkCode=ll2&tag=productsbroth-20&linkId=b45db24b15396cc7aacb1e78eaaeb16c&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
       "image_status": "blocked",
       "image_source": "source",
-      "source_fingerprint": "a76a2aa8",
-      "enriched_at": "2027-01-01T09:05:46.670Z"
+      "source_fingerprint": "bc69b416",
+      "enriched_at": "2027-01-01T09:31:09.593Z"
     },
     {
       "id": "B09BWFX1L6",
       "name": "Amazon Basics 2-Ply Flex-Sheets Paper Towels, 12 Basics Rolls = 40 Regular Rolls, Everyday Value with 150 Sheets per Roll, Packaging May Vary",
       "title": "Amazon Basics 2-Ply Flex-Sheets Paper Towels",
       "category": "Home & Kitchen",
-      "description": "Reliable absorbency and strength, perfect for everyday cleaning tasks.",
-      "long_description": "Amazon Basics 2-Ply Flex-Sheets Paper Towels are designed for effective cleaning and durability. Each roll contains 150 sheets, offering the equivalent of 40 regular rolls, ensuring you have plenty on hand.\n\nThese paper towels are perfect for a variety of tasks, from spills to routine cleaning. Their 2-ply construction provides added strength and absorbency, making them an essential addition to your home or kitchen.",
+      "description": "Reliable absorbency and strength for everyday cleaning tasks.",
+      "long_description": "Amazon Basics 2-Ply Flex-Sheets Paper Towels are designed for effective cleaning with their strong absorbency. Each roll contains 150 sheets, making them a practical choice for various household tasks.\n\nWith 12 rolls equating to 40 regular rolls, these paper towels provide long-lasting performance. Ideal for spills and messes, they ensure you have the right amount of absorbent material on hand whenever you need it.",
       "highlights": [
-        "2-ply construction for enhanced absorbency",
+        "2-ply construction for enhanced strength",
         "Each roll equals 3.33 regular rolls",
-        "150 sheets per roll for long-lasting use",
-        "Ideal for everyday cleaning tasks",
-        "Reliable strength for spills and messes"
+        "150 sheets per roll for extended use",
+        "Reliable absorbency for everyday cleaning",
+        "Versatile for various household tasks"
       ],
-      "seo_description": "Discover Amazon Basics 2-Ply Flex-Sheets Paper Towels for effective cleaning.",
-      "image_url": "https://m.media-amazon.com/images/I/71k8r6g7NL._SL1500_.jpg",
+      "seo_description": "Discover Amazon Basics 2-Ply Flex-Sheets Paper Towels for reliable cleaning.",
+      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71v-pTar1AL._AC_SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/I/71k8r6g7NL._SL1500_.jpg"
+        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71v-pTar1AL._AC_SL1500_.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Amazon-Basics-Ply-Paper-Towel/dp/B09BWFX1L6?_encoding=UTF8&fpw=new&fpl=fresh&pd_rd_w=uty0w&content-id=amzn1.sym.02225398-0dd4-4a8b-b8ea-134be3242c82&pf_rd_p=02225398-0dd4-4a8b-b8ea-134be3242c82&pf_rd_r=JQFJ7TFDWFRPJ2P1CQ5V&pd_rd_wg=LhygR&pd_rd_r=b75aa0df-4ead-4548-a668-47ec011993cd&pd_rd_i=B09BWFX1L6&th=1&linkCode=ll2&tag=productsbroth-20&linkId=041d6191196b8eb96202555846ae8911&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
       "image_status": "blocked",
       "image_source": "source",
-      "source_fingerprint": "751fb1d8",
-      "enriched_at": "2027-01-01T09:05:46.670Z"
+      "source_fingerprint": "215359e7",
+      "enriched_at": "2027-01-01T09:31:09.593Z"
     },
     {
       "id": "B08YLTCDTN",
@@ -512,65 +517,65 @@
       "long_description": "",
       "highlights": [],
       "seo_description": "Nature’s Bounty Zinc 50mg Caplets provide essential immune support. Each caplet contains 50mg of zinc, helping to maintain a healthy immune system and…",
-      "image_url": "https://m.media-amazon.com/images/I/71k8r6g7NL._SL1500_.jpg",
+      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Nrr4+GkCL._AC_SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/I/71k8r6g7NL._SL1500_.jpg"
+        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Nrr4+GkCL._AC_SL1500_.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Natures-Bounty-Zinc-Caplets/dp/B08YLTCDTN?_encoding=UTF8&fpw=new&fpl=fresh&pf_rd_p=6c849c26-172c-4122-816d-140241cfe6ce&pf_rd_r=JQFJ7TFDWFRPJ2P1CQ5V&th=1&linkCode=ll2&tag=productsbroth-20&linkId=a061c2485a561d8bcef53e510b1d28ed&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
       "image_status": "blocked",
       "image_source": "source",
-      "source_fingerprint": "b02df7cf",
-      "enriched_at": "2027-01-01T09:05:46.670Z"
+      "source_fingerprint": "4ce431f8",
+      "enriched_at": "2027-01-01T09:31:09.593Z"
     },
     {
       "id": "B09QS1GGF8",
       "name": "Got2B Glued Styling Spiking Hair Gel, 6 oz tubes - 2 + Travel 1.25 oz tube",
       "title": "Got2B Glued Styling Spiking Hair Gel Set",
       "category": "Beauty",
-      "description": "Achieve strong hold for creative hairstyles with Got2B Glued Hair Gel. This set includes two 6 oz tubes and a travel-sized 1.25 oz tube for styling on the go.",
-      "long_description": "Got2B Glued Styling Spiking Hair Gel is designed for those who want to express their creativity through their hairstyles. With its strong hold, you can create and maintain your desired look all day long.\n\nThis set includes two 6 oz tubes and a convenient 1.25 oz travel tube, making it easy to style your hair wherever you are. Perfect for both everyday use and special occasions, this gel ensures your hair stays in place while you showcase your unique style.",
+      "description": "Achieve strong hold for creative hairstyles with this gel set.",
+      "long_description": "Got2B Glued Styling Spiking Hair Gel is designed for those who want their hairstyles to stay in place all day. This set includes two 6 oz tubes and a convenient travel-sized 1.25 oz tube, ideal for styling on the go.\n\nWhether you're creating spikes, slicks, or any unique look, this gel provides a strong hold that lasts. Perfect for everyday use or special occasions, it ensures your style remains intact wherever you are.",
       "highlights": [
         "Strong hold for creative hairstyles",
         "Includes two 6 oz tubes",
         "Travel-sized 1.25 oz tube included",
         "Perfect for on-the-go styling",
-        "Ideal for everyday and special occasions"
+        "Ideal for spikes and slicks"
       ],
-      "seo_description": "Strong hold Got2B Glued Hair Gel set with two 6 oz tubes and one travel tube.",
-      "image_url": "https://m.media-amazon.com/images/I/71k8r6g7NL._SL1500_.jpg",
+      "seo_description": "Strong hold styling gel set with travel tube for creative hairstyles.",
+      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71PfJ1y5jSL._SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/I/71k8r6g7NL._SL1500_.jpg"
+        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71PfJ1y5jSL._SL1500_.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Got2B-Glued-Styling-Spiking-Hair/dp/B09QS1GGF8?_encoding=UTF8&fpw=new&fpl=fresh&pd_rd_w=gRkoh&content-id=amzn1.sym.b2deeb75-27d7-4bf5-a778-8e55ada0d7b0&pf_rd_p=b2deeb75-27d7-4bf5-a778-8e55ada0d7b0&pf_rd_r=JQFJ7TFDWFRPJ2P1CQ5V&pd_rd_wg=LhygR&pd_rd_r=b75aa0df-4ead-4548-a668-47ec011993cd&pd_rd_i=B09QS1GGF8&th=1&linkCode=ll2&tag=productsbroth-20&linkId=f8b85d1dc5fcb7f410fcb41f67016bfd&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
       "image_status": "blocked",
       "image_source": "source",
-      "source_fingerprint": "ead9fd0c",
-      "enriched_at": "2027-01-01T09:05:46.670Z"
+      "source_fingerprint": "4852af48",
+      "enriched_at": "2027-01-01T09:31:09.593Z"
     },
     {
       "id": "B0CNJ48DND",
       "name": "Old Spice Body Wash for Men, Long-Lasting Swagger Scent, 24 fl oz Pack of 2",
       "title": "Old Spice Body Wash for Men, Swagger Scent, 24 fl oz",
       "category": "Health & Personal Care",
-      "description": "Old Spice Body Wash for Men delivers a refreshing clean with a long-lasting swagger scent. This pack includes two 24 fl oz bottles for your convenience.",
-      "long_description": "Experience the invigorating freshness of Old Spice Body Wash for Men. With its long-lasting swagger scent, this body wash not only cleanses your skin but also leaves you feeling confident throughout the day.\n\nEach pack contains two 24 fl oz bottles, ensuring you have plenty of product to keep your skin clean and refreshed. Perfect for daily use, this body wash is designed to elevate your grooming routine with its signature scent and effective cleansing properties.",
+      "description": "Experience the refreshing scent of Old Spice Body Wash for Men, designed for long-lasting freshness.",
+      "long_description": "Old Spice Body Wash for Men delivers a bold and invigorating swagger scent that keeps you feeling fresh throughout the day. This pack includes two 24 fl oz bottles, ensuring you have plenty of body wash to keep your skin clean and revitalized.\n\nFormulated for men, this body wash not only cleanses but also refreshes your skin, making it an essential part of your daily grooming routine. Enjoy the confidence that comes with a long-lasting fragrance that leaves you feeling ready to take on the day.",
       "highlights": [
-        "Long-lasting swagger scent for confidence",
+        "Long-lasting swagger scent for all-day freshness",
         "Includes two 24 fl oz bottles",
         "Cleanses and refreshes skin effectively",
-        "Perfect for daily use",
-        "Elevates your grooming routine"
+        "Perfect for daily grooming routine",
+        "Bold fragrance designed for men"
       ],
-      "seo_description": "Old Spice Body Wash for Men offers a long-lasting swagger scent and effective cleansing.",
-      "image_url": "https://m.media-amazon.com/images/I/71k8rg7NL._SL1500_.jpg",
+      "seo_description": "Discover Old Spice Body Wash for Men with a long-lasting swagger scent.",
+      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81A9ZKyT5rL._SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/I/71k8rg7NL._SL1500_.jpg"
+        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81A9ZKyT5rL._SL1500_.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Old-Spice-Collection-Swagger-Cedarwood/dp/B0CNJ48DND?_encoding=UTF8&fpw=new&fpl=fresh&pd_rd_w=gRkoh&content-id=amzn1.sym.b2deeb75-27d7-4bf5-a778-8e55ada0d7b0&pf_rd_p=b2deeb75-27d7-4bf5-a778-8e55ada0d7b0&pf_rd_r=JQFJ7TFDWFRPJ2P1CQ5V&pd_rd_wg=LhygR&pd_rd_r=b75aa0df-4ead-4548-a668-47ec011993cd&pd_rd_i=B0CNJ48DND&th=1&linkCode=ll2&tag=productsbroth-20&linkId=7e4b25939798fe05e6a3d3de87439c0f&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
       "image_status": "blocked",
       "image_source": "source",
-      "source_fingerprint": "9a94b9fc",
-      "enriched_at": "2027-01-01T09:05:46.670Z"
+      "source_fingerprint": "61e08d46",
+      "enriched_at": "2027-01-01T09:31:09.593Z"
     }
   ]
 }
