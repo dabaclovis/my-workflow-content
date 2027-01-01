@@ -150,15 +150,32 @@ write('index.html', renderPage(read('index.html'), {
   ],
 }));
 
-// Content pages.
+// Legal details ({{operator}}, {{jurisdiction}}, {{email}}, {{effective}}) come from LEGAL in catalog.js.
+// Values still in [brackets] are highlighted on the page and reported here so they can't ship unnoticed.
+const { LEGAL } = C;
+const unset = Object.entries(LEGAL).filter(([, v]) => String(v).startsWith('[')).map(([k]) => k);
+if (unset.length) console.warn(`  ! legal details not set yet in assets/js/catalog.js → LEGAL: ${unset.join(', ')}`);
+const fillLegal = (html) => html
+  .replace(/(href="[^"]*?)\{\{(\w+)\}\}/g, (m, pre, key) => pre + encodeURI(String(LEGAL[key] ?? ''))) // inside links: raw value
+  .replace(/\{\{(\w+)\}\}/g, (m, key) => {
+    if (!(key in LEGAL)) throw new Error(`Unknown legal token {{${key}}}`);
+    const v = esc(LEGAL[key]);
+    return String(LEGAL[key]).startsWith('[') ? `<span class="todo">${v}</span>` : v;
+  });
+
+// Content + legal pages.
 const pages = [
   ['about.html', 'about', 'About'],
   ['contact.html', 'contact', 'Contact'],
   ['privacy.html', 'privacy', 'Privacy policy'],
-  ['disclosure.html', 'disclosure', 'Amazon disclosure'],
+  ['terms.html', 'terms', 'Terms of use'],
+  ['cookies.html', 'cookies', 'Cookie policy'],
+  ['disclosure.html', 'disclosure', 'Affiliate disclosure'],
+  ['copyright.html', 'copyright', 'Copyright & DMCA'],
+  ['accessibility.html', 'accessibility', 'Accessibility statement'],
 ];
 for (const [file, page, name] of pages) {
-  write(file, renderPage(read(file), {
+  write(file, renderPage(fillLegal(read(file)), {
     page,
     path: `/${file}`,
     jsonLd: [breadcrumbs([['Home', '/'], [name]])],

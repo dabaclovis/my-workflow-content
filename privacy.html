@@ -4,12 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy policy · ProductsBroth</title>
-  <meta name="description" content="How ProductsBroth handles your information.">
+  <meta name="description" content="What ProductsBroth collects (very little), why, who else is involved, and the privacy rights you have under GDPR, UK GDPR, CCPA/CPRA and other laws.">
   <meta name="theme-color" content="#1a1436">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/inter-latin-2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fraunces-latin-1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/styles.css">
   <script src="/assets/js/catalog.js" defer></script>
   <script src="/assets/js/app.js" defer></script>
@@ -19,31 +18,99 @@
     <article class="container prose">
       <span class="eyebrow">Legal</span>
       <h1>Privacy policy</h1>
-      <p class="updated">Last updated: December 31, 2026</p>
+      <p class="updated">Last updated: {{effective}}</p>
 
-      <p>Your privacy matters to us. This policy explains what information ProductsBroth ("we", "us") collects when you visit our website, and how we use it.</p>
+      <p class="callout"><strong>The short version:</strong> we don't use analytics, advertising or tracking cookies, we don't create accounts, and we never sell or share your personal information. Our web host keeps basic server logs for security. Product photos load from Amazon, and Amazon's own privacy notice applies once you click through to Amazon.</p>
 
-      <h2>Information we collect</h2>
+      <nav class="toc" aria-label="On this page">
+        <strong>On this page</strong>
+        <ol>
+          <li><a href="#who">Who we are</a></li>
+          <li><a href="#collect">What we collect</a></li>
+          <li><a href="#third-parties">Third parties and embedded content</a></li>
+          <li><a href="#bases">Why we use it (legal bases)</a></li>
+          <li><a href="#retention">How long we keep it</a></li>
+          <li><a href="#transfers">International transfers</a></li>
+          <li><a href="#rights-eu">Rights in the EU, EEA and UK</a></li>
+          <li><a href="#rights-us">Rights in the US (California and other states)</a></li>
+          <li><a href="#signals">Do Not Track and Global Privacy Control</a></li>
+          <li><a href="#children">Children</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#changes">Changes and contact</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="who">1. Who we are</h2>
+      <p>This website, ProductsBroth ("we", "us", "our"), is operated by {{operator}}, {{jurisdiction}}. We are the "controller" of the personal information described here. For any privacy question or request, email <a href="mailto:{{email}}">{{email}}</a>.</p>
+
+      <h2 id="collect">2. What we collect</h2>
+      <p>You can browse the whole site without giving us any personal information. There are no accounts, no newsletter, no comments and no payment forms. All purchases happen on Amazon.</p>
+      <table>
+        <thead><tr><th scope="col">Data</th><th scope="col">When</th><th scope="col">What it includes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Messages you send us</strong></td><td>You email us, or use the contact form, which opens your own email app.</td><td>Your name, email address and whatever you write.</td></tr>
+          <tr><td><strong>Server logs</strong></td><td>Every page request, collected automatically by our host, Netlify.</td><td>IP address, date and time, page requested, browser and device type, referring page.</td></tr>
+          <tr><td><strong>Cookie-notice choice</strong></td><td>You close the cookie notice.</td><td>One value (<code>pb-cookie-notice</code>) stored <em>only in your browser</em>. We can't read it from our servers.</td></tr>
+        </tbody>
+      </table>
+      <p>We do not collect sensitive personal information, precise location, or payment details. We do not use analytics, advertising pixels, fingerprinting, session recording or social-media trackers.</p>
+
+      <h2 id="third-parties">3. Third parties and embedded content</h2>
+      <p>To keep third-party connections to a minimum, we host our fonts and scripts ourselves. These are the only outside services involved:</p>
       <ul>
-        <li><strong>Information you send us.</strong> If you contact us by email, we receive your name, email address and message. We use this only to reply to you.</li>
-        <li><strong>Technical data.</strong> Our hosting provider may automatically log standard data such as IP address, browser type and pages visited, for security and performance purposes.</li>
+        <li><strong>Netlify, Inc. (hosting).</strong> Delivers the website and keeps the server logs described above. Netlify acts as our service provider (processor). See <a href="https://www.netlify.com/privacy/" rel="noopener">Netlify's privacy policy</a>.</li>
+        <li><strong>Amazon product images.</strong> Product photos load directly from Amazon's image servers (<code>m.media-amazon.com</code>), as the Amazon Associates Program requires. Your browser therefore connects to Amazon, which receives your IP address and browser details. We tell your browser not to send Amazon the page you were on (<code>no-referrer</code>).</li>
+        <li><strong>Amazon.com (when you click "Buy now").</strong> Our product links are affiliate links. When you follow one, Amazon may set cookies so that it can credit us with a commission on qualifying purchases. Amazon does not tell us who you are or what you personally bought; we only see aggregated order reports. Amazon's use of your data is governed by the <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ" rel="noopener">Amazon Privacy Notice</a>.</li>
+        <li><strong>Your email provider</strong> (and ours) handles the messages we exchange.</li>
       </ul>
-      <p>We do not sell, rent or trade your personal information.</p>
+      <p>We do <strong>not</strong> embed videos, social-media widgets, maps, chat tools, advertising networks or analytics. If we ever add one, we will update this policy first. Any embed that sets cookies or tracks you will stay blocked until you agree to it.</p>
 
-      <h2>Cookies and affiliate links</h2>
-      <p>Our site itself does not set tracking cookies. When you click a link to Amazon, Amazon may place cookies on your device to attribute a purchase to our affiliate account. These cookies are governed by <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ" target="_blank" rel="noopener">Amazon's Privacy Notice</a>.</p>
+      <h2 id="bases">4. Why we use it (legal bases)</h2>
+      <ul>
+        <li><strong>To answer your messages.</strong> Legitimate interests (GDPR Art. 6(1)(f)), or steps you asked for before a contract (Art. 6(1)(b)).</li>
+        <li><strong>To run, secure and fix the website</strong> (server logs). Legitimate interests in keeping the site available and protecting it from abuse.</li>
+        <li><strong>To remember that you closed the cookie notice.</strong> Strictly necessary for the feature you asked for.</li>
+        <li><strong>To meet legal obligations</strong>, such as responding to lawful requests or keeping records. Art. 6(1)(c).</li>
+      </ul>
+      <p>We never use your information for automated decisions that have legal or similarly significant effects on you, and we never use it for profiling.</p>
 
-      <h2>Third-party websites</h2>
-      <p>Our pages link to external sites, primarily Amazon.com. We are not responsible for the privacy practices of those sites. Please review their policies before providing any personal information.</p>
+      <h2 id="retention">5. How long we keep it</h2>
+      <ul>
+        <li><strong>Emails:</strong> for as long as we need them to deal with your message, then deleted within 24 months of our last exchange. Longer only if the law requires it or we need them for a legal claim.</li>
+        <li><strong>Server logs:</strong> kept by Netlify for a limited period under its own retention policy. We do not copy them elsewhere.</li>
+        <li><strong>Cookie-notice choice:</strong> stays in your browser until you clear your site data.</li>
+      </ul>
 
-      <h2>Children's privacy</h2>
-      <p>Our website is not directed to children under 13, and we do not knowingly collect personal information from children.</p>
+      <h2 id="transfers">6. International transfers</h2>
+      <p>Netlify and Amazon are based in the United States, and their servers may be located around the world. When personal information from the EU, EEA, UK or Switzerland is transferred, it is protected by appropriate safeguards, such as the European Commission's Standard Contractual Clauses (and the UK Addendum) or the recipient's certification under the EU-U.S. Data Privacy Framework where applicable.</p>
 
-      <h2>Your rights</h2>
-      <p>Depending on where you live, you may have the right to access, correct or delete personal information we hold about you. To make a request, <a href="contact.html">contact us</a>.</p>
+      <h2 id="rights-eu">7. Your rights in the EU, EEA and UK</h2>
+      <p>Under the GDPR and UK GDPR you have the right to <strong>access</strong>, <strong>correct</strong>, <strong>delete</strong>, <strong>restrict</strong> or <strong>object to</strong> the processing of your personal information. You can also ask to <strong>receive a portable copy</strong>, and <strong>withdraw consent</strong> at any time where we rely on it. You also have the right to complain to your local data protection authority; in the UK that is the Information Commissioner's Office (<a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk</a>). We would appreciate the chance to help first.</p>
 
-      <h2>Changes to this policy</h2>
-      <p>We may update this policy from time to time. Changes take effect when posted on this page, with the "last updated" date revised above.</p>
+      <h2 id="rights-us">8. Your rights in the US (California and other states)</h2>
+      <p>This section is for residents of California (CCPA/CPRA) and other US states with consumer privacy laws, such as Colorado, Connecticut, Virginia, Utah, Texas and Oregon.</p>
+      <ul>
+        <li><strong>Categories collected in the last 12 months:</strong> identifiers (IP address, email address), internet activity (server-log data) and the contents of messages you send us. Sources: you and your browser. Purposes: those listed in section 4.</li>
+        <li><strong>We do not sell or "share" personal information</strong> (including for cross-context behavioral advertising). We do not process it for targeted advertising or profiling, and we have never done so. We do not knowingly sell or share data of consumers under 16.</li>
+        <li><strong>Sensitive personal information:</strong> not collected.</li>
+        <li><strong>Your rights:</strong> to know or access, delete and correct your personal information, to opt out of sale, sharing or targeted advertising (although we do none of these), and not to be discriminated against for exercising any of these rights.</li>
+        <li><strong>How to ask:</strong> email <a href="mailto:{{email}}">{{email}}</a>. We may need to verify your request by confirming details only you would know. You may use an authorized agent. We respond within 45 days.</li>
+        <li><strong>Appeals:</strong> if we decline your request, reply with "Appeal" in the subject line and we will respond within 45 days (60 days in Colorado). If you are still unhappy, you may contact your state Attorney General.</li>
+      </ul>
+      <p>People in other countries, such as Canada (PIPEDA), Brazil (LGPD) or Australia (Privacy Act), can use the same email to exercise the rights their local law provides.</p>
+
+      <h2 id="signals">9. Do Not Track and Global Privacy Control</h2>
+      <p>We don't track visitors across websites, so a browser "Do Not Track" signal makes no difference on this site. We recognise <strong>Global Privacy Control (GPC)</strong> as a valid request to opt out of any sale, sharing or targeted advertising. Because we do none of these things, the protection GPC asks for is already in place for every visitor.</p>
+
+      <h2 id="children">10. Children</h2>
+      <p>This site is meant for adults shopping on Amazon. It is not directed to children under 13, or under 16 in the EU/UK, and we do not knowingly collect their personal information (COPPA). If you believe a child has sent us personal information, email us and we will delete it.</p>
+
+      <h2 id="security">11. Security</h2>
+      <p>The site is served only over HTTPS with modern security headers. It has no databases or user accounts to breach, and we limit who can access our email and hosting accounts. No method of transmission is completely secure, but we take reasonable steps to protect the little information we hold.</p>
+
+      <h2 id="changes">12. Changes and contact</h2>
+      <p>If we change how we handle personal information, we will update this page and the "last updated" date. For significant changes, we will also place a notice on the site. Questions or requests: <a href="mailto:{{email}}">{{email}}</a>.</p>
+      <p>See also our <a href="/cookies.html">Cookie policy</a>, <a href="/terms.html">Terms of use</a> and <a href="/disclosure.html">Affiliate disclosure</a>.</p>
     </article>
   </main>
 </body>

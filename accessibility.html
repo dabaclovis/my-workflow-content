@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessibility statement · ProductsBroth</title>
+  <meta name="description" content="Our commitment to WCAG 2.2 AA accessibility, what we've done, known limitations and how to get help or report a barrier.">
+  <meta name="theme-color" content="#1a1436">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fraunces-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/catalog.js" defer></script>
+  <script src="/assets/js/app.js" defer></script>
+</head>
+<body data-page="accessibility">
+  <main id="main" class="page">
+    <article class="container prose">
+      <span class="eyebrow">Legal</span>
+      <h1>Accessibility statement</h1>
+      <p class="updated">Last updated: {{effective}}</p>
+
+      <p>We want everyone, including people with disabilities, to be able to find products on ProductsBroth. We aim to meet the <a href="https://www.w3.org/TR/WCAG22/" rel="noopener">Web Content Accessibility Guidelines (WCAG) 2.2, Level AA</a>.</p>
+
+      <h2>What we've done</h2>
+      <ul>
+        <li>Semantic HTML with landmarks (header, navigation, main, footer), a logical heading order, and a "Skip to content" link</li>
+        <li>Everything works with a keyboard alone, with a clearly visible focus outline</li>
+        <li>Text and button colours checked to at least a 4.5:1 contrast ratio, in both light and dark mode</li>
+        <li>Descriptive alternative text on product images; decorative images are hidden from screen readers</li>
+        <li>Links that open Amazon in a new tab announce this to screen-reader users</li>
+        <li>Labelled search field and form controls; meaning never conveyed by colour alone</li>
+        <li>A responsive layout that adapts to small screens and browser zoom</li>
+        <li>Animations are switched off when your device asks for reduced motion</li>
+        <li>The cookie notice is small and non-blocking, and can be closed with a keyboard</li>
+        <li>Works without JavaScript: products and pages are pre-rendered as plain HTML</li>
+      </ul>
+
+      <h2>Known limitations</h2>
+      <ul>
+        <li><strong>Product images</strong> come from Amazon and sellers. Some contain text that may not be fully described in the alternative text. The product description covers the key details.</li>
+        <li><strong>Product descriptions</strong> are prepared with AI assistance from seller information and may occasionally be unclear. Please tell us if you find one.</li>
+        <li><strong>Amazon.com</strong> is a third-party site outside our control. See <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=G4DBXCWBKPL7N3XB" rel="noopener">Amazon's accessibility help</a>.</li>
+      </ul>
+
+      <h2>How we test</h2>
+      <p>We checked the site ourselves on {{effective}}, including automated colour-contrast checks, a review of the page markup and keyboard behaviour, and rendering at different screen sizes. We review it again whenever the design changes. This is a self-assessment; the site has not yet been audited by an independent third party, so it may not yet fully conform everywhere. Please tell us about anything we've missed.</p>
+
+      <h2>Feedback and help</h2>
+      <p>If something is hard to use, or you need information in another format, please email <a href="mailto:{{email}}?subject=Accessibility">{{email}}</a> with the page address and a short description. We aim to reply within 5 business days and to fix confirmed barriers as quickly as we can.</p>
+
+      <h2>Compatibility</h2>
+      <p>The site is designed for current versions of Chrome, Edge, Firefox and Safari on desktop and mobile. It uses standard HTML and ARIA, so it is meant to work with common assistive technologies such as NVDA, JAWS, VoiceOver and TalkBack.</p>
+    </article>
+  </main>
+</body>
+</html>

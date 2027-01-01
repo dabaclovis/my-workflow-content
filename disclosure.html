@@ -7,9 +7,8 @@
   <meta name="description" content="Affiliate disclosure for the Amazon Services LLC Associates Program.">
   <meta name="theme-color" content="#1a1436">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/inter-latin-2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fraunces-latin-1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/styles.css">
   <script src="/assets/js/catalog.js" defer></script>
   <script src="/assets/js/app.js" defer></script>
@@ -18,8 +17,8 @@
   <main id="main" class="page">
     <article class="container prose">
       <span class="eyebrow">Legal</span>
-      <h1>Amazon affiliate disclosure</h1>
-      <p class="updated">Last updated: December 31, 2026</p>
+      <h1>Affiliate disclosure</h1>
+      <p class="updated">Last updated: {{effective}}</p>
 
       <p class="callout"><strong>As an Amazon Associate, we earn from qualifying purchases.</strong></p>
 
@@ -31,6 +30,20 @@
         <li><strong>You pay the same price</strong> whether or not you use our links.</li>
         <li>Commissions help keep this site running and never influence which products we feature.</li>
       </ul>
+
+      <h2>Where you'll see it</h2>
+      <p>Every "Buy now" button and product link to Amazon is an affiliate link. We mark these links as sponsored in the page code. A short disclosure also appears at the top of every page, next to each "Buy now" button and in the footer, so you see it before you click.</p>
+
+      <h2>How we choose products</h2>
+      <ul>
+        <li>We pick products we think are useful, popular or well-reviewed. Brands do not pay us to be featured, and we don't accept free products in exchange for coverage.</li>
+        <li>We have not personally tested every product. Our descriptions summarise the manufacturer's and seller's information and are <strong>not hands-on reviews</strong> unless we clearly say so.</li>
+        <li>Descriptions are prepared with the help of AI tools and then reviewed by us. Always check the Amazon listing for current details before you buy.</li>
+        <li>We don't write fake reviews or ratings, and we don't show star ratings or testimonials we haven't verified.</li>
+      </ul>
+
+      <h2>FTC compliance</h2>
+      <p>This disclosure is provided in line with the U.S. Federal Trade Commission's <a href="https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking" rel="noopener">Guides Concerning the Use of Endorsements and Testimonials in Advertising</a> (16 CFR Part 255), and with similar rules elsewhere, such as the UK CMA and ASA guidance and EU consumer law on hidden advertising.</p>
 
       <h2>Prices and availability</h2>
       <p>Product prices and availability are accurate as of the date and time indicated on Amazon and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of that product.</p>

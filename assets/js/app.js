@@ -11,10 +11,9 @@
   if (!C) return;
 
   const CONFIG = {
-    // Which products exist: your source file (raw GitHub copy as a backup).
+    // Which products exist: your source file (same origin only — no third-party requests).
     sources: [
       '/amazon-affiliate.json',
-      'https://raw.githubusercontent.com/dabaclovis/my-workflow-content/main/amazon-affiliate.json',
     ],
     // Images + AI copy added by the n8n workflow (optional).
     enriched: '/data/products.json',
@@ -202,8 +201,41 @@
     });
   }
 
+  /* ---------- Cookie notice ----------
+     Informational only: this site sets no analytics, advertising or tracking cookies, so no
+     opt-in is legally required. The dismissal is remembered in localStorage ("strictly
+     necessary" — it only stores that you closed the notice). If you ever add analytics or ads,
+     replace this with a real opt-in banner that blocks those scripts until the visitor agrees. */
+  const NOTICE_KEY = 'pb-cookie-notice';
+  const store = {
+    get: () => { try { return localStorage.getItem(NOTICE_KEY); } catch { return null; } },
+    set: (v) => { try { localStorage.setItem(NOTICE_KEY, v); } catch { /* storage blocked: show again next visit */ } },
+  };
+
+  function initCookieNotice() {
+    let box = $('#cookie-notice');
+    const open = (focus) => {
+      if (!box) {
+        document.body.insertAdjacentHTML('beforeend', `
+          <section class="cookie-notice" id="cookie-notice" role="region" aria-label="Cookie notice">
+            <p><strong>No tracking here.</strong> ${C.esc(C.SITE.name)} doesn't use analytics, advertising or tracking cookies.
+            Product photos load from Amazon's servers, and Amazon may set its own cookies if you click through to buy.
+            <a href="/cookies.html">Cookie policy</a></p>
+            <button class="btn btn-primary btn-sm" type="button" data-cookie-ok>Got it</button>
+          </section>`);
+        box = $('#cookie-notice');
+        $('[data-cookie-ok]', box).addEventListener('click', () => { store.set('dismissed'); box.hidden = true; });
+      }
+      box.hidden = false;
+      if (focus) $('[data-cookie-ok]', box).focus();
+    };
+    if (store.get() !== 'dismissed') open(false);
+    $$('[data-cookie-settings]').forEach((b) => b.addEventListener('click', () => open(true)));
+  }
+
   /* ---------- Boot ---------- */
   ensureLayout();
+  initCookieNotice();
   const routes = { home: initHome, product: initProduct, contact: initContact };
   routes[document.body.dataset.page]?.();
 })();

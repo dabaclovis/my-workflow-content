@@ -15,6 +15,15 @@
     contactEmail: 'hello@productsbroth.com', // TODO: replace with your inbox
   };
 
+  // One place for the legal details used across the policy pages ({{operator}}, {{jurisdiction}}, …).
+  // scripts/build.mjs fills these into every legal page and warns while any still start with "[".
+  const LEGAL = {
+    operator: '[Your full legal name or business name]', // who runs the site (the "data controller")
+    jurisdiction: '[Your state/province, country]',       // governing law + where disputes are heard
+    email: SITE.contactEmail,                              // privacy, DMCA and accessibility requests
+    effective: 'January 1, 2027',                          // "last updated" date on all legal pages
+  };
+
   /* ---------- Utilities ---------- */
   const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -173,7 +182,15 @@
           </div>
           <div>
             <h3>Legal</h3>
-            <ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/disclosure.html">Amazon disclosure</a></li></ul>
+            <ul>
+              <li><a href="/privacy.html">Privacy policy</a></li>
+              <li><a href="/terms.html">Terms of use</a></li>
+              <li><a href="/cookies.html">Cookie policy</a></li>
+              <li><a href="/disclosure.html">Affiliate disclosure</a></li>
+              <li><a href="/copyright.html">Copyright &amp; DMCA</a></li>
+              <li><a href="/accessibility.html">Accessibility</a></li>
+              <li><button class="link-button" type="button" data-cookie-settings>Cookie settings</button></li>
+            </ul>
           </div>
         </div>
         <p class="footer-disclosure"><strong>Amazon Associates disclosure:</strong> ${esc(SITE.name)} is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. ${esc(SITE.disclosure)} Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</p>
@@ -230,7 +247,7 @@
 
             <div class="buy-box">
               <a class="btn btn-amazon" href="${esc(p.link)}" target="_blank" rel="sponsored nofollow noopener noreferrer">
-                Buy now ${icon.external}
+                Buy now<span class="visually-hidden"> on Amazon (opens in a new tab)</span> ${icon.external}
               </a>
               <p class="note">${icon.info}<span>You'll continue to Amazon.com to see the current price, sizes and availability. ${esc(SITE.disclosure)}</span></p>
               ${related.items.length ? `
@@ -257,7 +274,7 @@
   }
 
   root.Catalog = {
-    SITE, esc, slugify, asinFrom, safeUrl, toList, clip, normalize, mergeCatalog, relatedFor,
+    SITE, LEGAL, esc, slugify, asinFrom, safeUrl, toList, clip, normalize, mergeCatalog, relatedFor,
     icon, logoMark, fallbackMedia, imgTag, headerHtml, footerHtml, chipsHtml, countText, rowHtml, detailHtml,
   };
 })(typeof window !== 'undefined' ? window : globalThis);
