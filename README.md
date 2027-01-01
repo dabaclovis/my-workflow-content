@@ -63,18 +63,23 @@ Append an object to `products` in `amazon-affiliate.json`:
 ```
 `image_url` can be rough: the Image Agent replaces it with the best photo from the Amazon page. Pushing this file redeploys the site, so the product gets its own page and a sitemap entry right away. The next 9:00 run enriches it.
 
-### n8n workflow (daily 9:00 refresh)
+### n8n workflow (runs on every product push, plus a daily retry)
+
+**Triggers:**
+- **On push to GitHub:** runs within seconds of a push to `main` that changes `amazon-affiliate.json`. It reads the file exactly as pushed. Pushes that only touch other files are ignored, and so are the workflow's own commits (tagged `[n8n]`), so it can't trigger itself.
+- **Daily 9am (retry):** retries products Amazon blocked earlier. It's cheap, because everything already done is skipped. You can delete this node if you want push-only.
 
 | Step | What happens |
 |---|---|
 | Settings | Repo, branch, file names, Telegram chat ID. **Edit this node in n8n.** |
+| Should run? | Applies the push filter above. The daily trigger always continues. |
 | Fetch source / existing | Reads `amazon-affiliate.json` and yesterday's `data/products.json` from GitHub |
 | Plan enrichment | Only **new**, **changed** or **previously blocked** products continue. Everything else is reused, with no Amazon requests and no OpenAI cost. |
 | Loop (1 product at a time, 4 s pause) | Fetch the Amazon page, then extract photo links, title and feature bullets |
 | **Image Agent** (vision) | Looks at up to 6 small previews and picks the hero photo and gallery order, skipping size charts and infographics. It answers with photo positions, so it can't invent a link. |
 | **Detail Agent** | Writes the title, summary, description, highlights and SEO description from the facts only (no prices, no invented specs) |
 | Build → Data changed? → Push | Affiliate links are copied exactly. Commits `data/products.json` only when something changed. |
-| Telegram summary | Sent daily: counts, products blocked by Amazon, agent errors, and whether the site was updated |
+| Telegram summary | Sent after each run: what triggered it (your push and commit message, or the daily retry), counts, products blocked by Amazon, agent errors, and whether the site was updated |
 
 **Fallbacks:** if Amazon blocks a request (common on n8n Cloud), the product keeps its current data and is retried the next morning. If an agent fails, the workflow uses Amazon's photo order and your own text. If the run crashes, the error workflow sends a Telegram alert.
 
@@ -87,7 +92,7 @@ Append an object to `products` in `amazon-affiliate.json`:
    2. Send your new bot any message.
    3. Open `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy `message.chat.id`.
 3. **Credentials** (create in n8n, then select them on the nodes):
-   - **GitHub API**: a fine-grained token with *Contents: Read and write* on this repo. Used by *Fetch source JSON*, *Get existing products.json* and *Push to GitHub*.
+   - **GitHub API**: a fine-grained token on this repo with *Contents: Read and write* and *Webhooks: Read and write*. The webhook permission lets *On push to GitHub* register itself with the repo. Also used by *Fetch source JSON*, *Get existing products.json* and *Push to GitHub*.
    - **OpenAI API**: used by *OpenAI (vision)* and *OpenAI (copy)*. The default is `gpt-4o-mini`; choose a newer mini model in the node if your account lists one (it must support images). OpenAI has no free tier for this, but the cost is small because only new or changed products reach the agents.
    - **Telegram API**: the bot token. Used by *Telegram summary* and *Telegram alert*.
 4. **Chat ID:** paste your chat ID into the **Settings** node (`telegramChatId`) and into the **Telegram alert** node of the error workflow.
@@ -98,6 +103,14 @@ Append an object to `products` in `amazon-affiliate.json`:
    1. Disable **Push to GitHub** (select it and press `D`). Click **Test workflow**, then check *Collect result* and the Telegram message.
    2. Re-enable **Push to GitHub** and run again. `data/products.json` should appear on GitHub and Netlify should start a deploy.
    3. Run a third time. Telegram should say *No changes to publish*.
-7. **Activate** the daily workflow.
+7. **Activate** the workflow. The push trigger only listens while the workflow is active; a manual test uses a temporary test address instead. To confirm it, push a small change to `amazon-affiliate.json`. A Telegram "catalog update" message should arrive within a minute or two.
+
+**Updating an already-imported workflow:**
+1. Note which credentials you selected on each node.
+2. Delete the old workflow, or deactivate it so the two don't both run.
+3. Import the new JSON, then re-select the credentials.
+4. Re-enter your chat ID in **Settings** and set the timezone and error workflow again.
+
+**Two quick pushes:** if you push twice within about a minute, two runs can overlap, and the second one's commit may be rejected by GitHub as out of date. You'd get a Telegram error alert. Nothing is lost: run the workflow manually, or let the 9:00 retry finish the job.
 
 To change node code, edit `n8n/build-workflow.mjs` and run `node n8n/build-workflow.mjs` to regenerate both JSON files.

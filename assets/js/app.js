@@ -11,13 +11,13 @@
   if (!C) return;
 
   const CONFIG = {
-    // The n8n workflow writes data/products.json (enriched by the Image + Detail agents).
-    // Until it runs, the raw source file is used.
-    dataSources: [
-      '/data/products.json',
+    // Which products exist: your source file (raw GitHub copy as a backup).
+    sources: [
       '/amazon-affiliate.json',
       'https://raw.githubusercontent.com/dabaclovis/my-workflow-content/main/amazon-affiliate.json',
     ],
+    // Images + AI copy added by the n8n workflow (optional).
+    enriched: '/data/products.json',
   };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -44,21 +44,24 @@
   }, true);
 
   /* ---------- Data ---------- */
+  const fetchList = async (url) => {
+    try {
+      const res = await fetch(url, { cache: 'no-cache' });
+      if (!res.ok) return null;
+      const data = await res.json();
+      const list = Array.isArray(data) ? data : data.products;
+      return Array.isArray(list) && list.length ? list : null;
+    } catch { return null; }
+  };
+
   let cache;
   async function loadProducts() {
     if (cache) return cache;
-    for (const src of CONFIG.dataSources) {
-      try {
-        const res = await fetch(src, { cache: 'no-cache' });
-        if (!res.ok) continue;
-        const data = await res.json();
-        const list = Array.isArray(data) ? data : data.products;
-        if (!Array.isArray(list) || !list.length) continue;
-        cache = list.map(C.normalize).filter((p) => p.link); // never render a product we cannot link to
-        return cache;
-      } catch { /* try next source */ }
-    }
-    throw new Error('No product source could be loaded');
+    const [enriched, ...sources] = await Promise.all([CONFIG.enriched, ...CONFIG.sources].map(fetchList));
+    const source = sources.find(Boolean);
+    if (!source && !enriched) throw new Error('No product source could be loaded');
+    cache = C.mergeCatalog(source, enriched).filter((p) => p.link); // never render a product we cannot link to
+    return cache;
   }
 
   const matches = (p, query) => {

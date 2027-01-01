@@ -72,6 +72,27 @@
     };
   }
 
+  /**
+   * amazon-affiliate.json decides WHICH products exist (new ones appear immediately, removed ones disappear);
+   * data/products.json (written by n8n) adds images + AI copy on top, matched by product id.
+   * The affiliate link always comes from your source file.
+   */
+  function mergeCatalog(source, enriched) {
+    const src = Array.isArray(source) ? source : [];
+    const extra = Array.isArray(enriched) ? enriched : [];
+    if (!src.length) return extra.map(normalize);
+    const byId = new Map(extra.map((e) => [String(e.id), e]));
+    return src.map((p, i) => {
+      const e = byId.get(normalize(p, i).id);
+      if (!e) return normalize(p, i);
+      return normalize(Object.assign({}, e, {
+        name: p.name || e.name,
+        category: p.category || e.category,
+        affiliate_link: p.affiliate_link || e.affiliate_link,
+      }), i);
+    });
+  }
+
   /** Same-category products first; if there are none, other products under a different heading. */
   function relatedFor(products, p, limit = 4) {
     const others = products.filter((x) => x.id !== p.id);
@@ -236,7 +257,7 @@
   }
 
   root.Catalog = {
-    SITE, esc, slugify, asinFrom, safeUrl, toList, clip, normalize, relatedFor,
+    SITE, esc, slugify, asinFrom, safeUrl, toList, clip, normalize, mergeCatalog, relatedFor,
     icon, logoMark, fallbackMedia, imgTag, headerHtml, footerHtml, chipsHtml, countText, rowHtml, detailHtml,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

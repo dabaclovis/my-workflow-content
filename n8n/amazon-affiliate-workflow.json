@@ -1,5 +1,5 @@
 {
-  "name": "ProductsBroth · Daily Refresh",
+  "name": "ProductsBroth · Catalog Update",
   "nodes": [
     {
       "id": "note-overview",
@@ -14,17 +14,51 @@
         "width": 900,
         "height": 330,
         "color": 5,
-        "content": "## ProductsBroth · daily refresh (9:00)\n1. Reads your **amazon-affiliate.json** and yesterday's **data/products.json** from GitHub\n2. Only **new / changed / previously blocked** products continue (saves Amazon requests + OpenAI cost)\n3. Per product: fetch the Amazon page → **Image Agent** looks at the photos and picks the hero + gallery → **Detail Agent** writes the page copy\n4. Commits **data/products.json** only if something changed → Netlify rebuilds pages + sitemap\n5. Sends a **Telegram** summary\n\n**Setup:** edit the **Settings** node (Telegram chat ID), attach GitHub / OpenAI / Telegram credentials, set Settings → Timezone, and pick the \"Error alert\" workflow under Settings → Error workflow."
+        "content": "## ProductsBroth · catalog update\n**Runs when you push a change to amazon-affiliate.json on main** (its own [n8n] commits are ignored), plus a **daily 9:00 retry** for products Amazon blocked.\n1. Reads your **amazon-affiliate.json** (exactly as pushed) and the current **data/products.json** from GitHub\n2. Only **new / changed / previously blocked** products continue (saves Amazon requests + OpenAI cost)\n3. Per product: fetch the Amazon page → **Image Agent** looks at the photos and picks the hero + gallery → **Detail Agent** writes the page copy\n4. Commits **data/products.json** only if something changed → Netlify rebuilds pages + sitemap\n5. Sends a **Telegram** summary\n\n**Setup:** edit the **Settings** node (Telegram chat ID), attach GitHub / OpenAI / Telegram credentials, set Settings → Timezone, and pick the \"Error alert\" workflow under Settings → Error workflow."
       }
     },
     {
+      "id": "push-trigger",
+      "name": "On push to GitHub",
+      "type": "n8n-nodes-base.githubTrigger",
+      "typeVersion": 1,
+      "position": [
+        -220,
+        180
+      ],
+      "parameters": {
+        "authentication": "accessToken",
+        "owner": {
+          "__rl": true,
+          "mode": "name",
+          "value": "dabaclovis"
+        },
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": "my-workflow-content"
+        },
+        "events": [
+          "push"
+        ],
+        "options": {}
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL",
+          "name": "GitHub account"
+        }
+      },
+      "webhookId": "c3e9a1b2-4d5f-4a6b-8c7d-9e0f1a2b3c4d"
+    },
+    {
       "id": "trigger",
-      "name": "Every day at 9am",
+      "name": "Daily 9am (retry)",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
-        0,
-        300
+        -220,
+        420
       ],
       "parameters": {
         "rule": {
@@ -43,11 +77,24 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "jsCode": "// ✏️ Edit these values in n8n (no need to regenerate the workflow).\nconst owner = 'dabaclovis';\nconst repo = 'my-workflow-content';\nconst branch = 'main';\nconst sourceFile = 'amazon-affiliate.json';   // the file you edit by hand\nconst outputFile = 'data/products.json';      // written by this workflow, read by the website\nconst telegramChatId = 'YOUR_TELEGRAM_CHAT_ID';\nconst maxVisionImages = 6;                     // photos the Image Agent looks at per product\n\nconst api = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/';\nreturn [{ json: {\n  owner, repo, branch, sourceFile, outputFile, telegramChatId, maxVisionImages,\n  api,\n  outputUrl: api + outputFile + '?ref=' + branch,\n  outputPutUrl: api + outputFile,\n} }];"
+      }
+    },
+    {
+      "id": "should-run",
+      "name": "Should run?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
         220,
         300
       ],
       "parameters": {
-        "jsCode": "// ✏️ Edit these values in n8n (no need to regenerate the workflow).\nconst owner = 'dabaclovis';\nconst repo = 'my-workflow-content';\nconst branch = 'main';\nconst sourceFile = 'amazon-affiliate.json';   // the file you edit by hand\nconst outputFile = 'data/products.json';      // written by this workflow, read by the website\nconst telegramChatId = 'YOUR_TELEGRAM_CHAT_ID';\nconst maxVisionImages = 6;                     // photos the Image Agent looks at per product\n\nconst api = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/';\nreturn [{ json: {\n  owner, repo, branch, sourceFile, outputFile, telegramChatId, maxVisionImages,\n  sourceUrl: api + sourceFile + '?ref=' + branch,\n  outputUrl: api + outputFile + '?ref=' + branch,\n  outputPutUrl: api + outputFile,\n} }];"
+        "jsCode": "// Decide whether this execution should do any work.\n// • Daily run → always continue (retries products Amazon blocked earlier).\n// • Push → continue only for pushes to the main branch that change the product file,\n//   and never for this workflow's own commits (tagged [n8n]) — otherwise it would trigger itself forever.\nconst s = $('Settings').first().json;\nif (!$('On push to GitHub').isExecuted) return [{ json: { trigger: 'daily', ref: s.branch } }];\n\nconst raw = $('On push to GitHub').first().json || {};\nconst e = raw.body || raw;                       // GitHub Trigger wraps the payload in \"body\"\nconst commits = Array.isArray(e.commits) ? e.commits : [];\nconst onBranch = e.ref === 'refs/heads/' + s.branch;\nconst human = commits.filter((c) => !/\\[n8n\\]/.test(c.message || ''));\nconst touched = human.some((c) => [].concat(c.added || [], c.modified || []).includes(s.sourceFile));\nif (!onBranch || !touched) return [];            // ping events, other branches, other files, our own commits\n\nreturn [{ json: {\n  trigger: 'push',\n  ref: e.after || s.branch,                      // read the file exactly as pushed\n  pusher: (e.pusher && e.pusher.name) || (e.sender && e.sender.login) || '',\n  commit: (human[human.length - 1] || {}).message || '',\n} }];"
       }
     },
     {
@@ -60,7 +107,7 @@
         300
       ],
       "parameters": {
-        "url": "={{ $('Settings').first().json.sourceUrl }}",
+        "url": "={{ $('Settings').first().json.api + $('Settings').first().json.sourceFile + '?ref=' + $('Should run?').first().json.ref }}",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "githubApi",
         "sendHeaders": true,
@@ -370,7 +417,7 @@
         "text": "=Write the detail page content for this product.\n\nSource name: {{ $('Extract page data').first().json.product.name }}\nAmazon page title: {{ $('Extract page data').first().json.pageTitle || 'n/a' }}\nCategory: {{ $('Extract page data').first().json.product.category }}\nExisting description: {{ $('Extract page data').first().json.product.description }}\nFeature bullets from Amazon (may be empty):\n{{ JSON.stringify($('Extract page data').first().json.bullets, null, 2) }}",
         "hasOutputParser": true,
         "options": {
-          "systemMessage": "You are the Detail Page Agent for ProductsBroth, an Amazon affiliate storefront.\nWrite clear, trustworthy, conversion-focused copy for a product detail page.\n\nRules:\n- title: clean product title, max 70 characters. Keep brand and product type, drop keyword stuffing.\n- summary: 1–2 sentences, max 220 characters. Shown under the title on the landing page.\n- long_description: two short paragraphs separated by a blank line, max 120 words total.\n- highlights: 4–6 benefit-led bullet points, each max 90 characters.\n- seo_description: max 155 characters.\n- Use ONLY facts present in the inputs. Never invent materials, sizes, specs, ratings or reviews.\n- Never mention prices, discounts, deals, shipping promises, \"best\", or urgency (\"buy now\", \"limited\").\n- Never mention commissions or affiliate links. American English. Respond with JSON only.",
+          "systemMessage": "You are the Detail Page Agent for ProductsBroth, an Amazon affiliate storefront.\nWrite clear, trustworthy, conversion-focused copy for a product detail page.\n\nRules:\n- title: clean product title, max 70 characters. Keep brand and product type, drop keyword stuffing.\n- summary: 1–2 sentences, max 220 characters. Shown under the title on the landing page.\n- long_description: two short paragraphs separated by a blank line, max 120 words total.\n- highlights: 4–6 benefit-led bullet points, each max 90 characters.\n- seo_description: max 155 characters.\n- Use ONLY facts present in the inputs. Never invent materials, sizes, specs, ratings or reviews.\n- Never mention prices, discounts, deals, shipping promises, \"best\", or urgency (\"buy now\", \"limited\").\n- Never mention commissions or affiliate links. American English.\n- All five fields are required and must be non-empty; highlights must contain 4–6 items. Respond with JSON only.",
           "passthroughBinaryImages": false
         }
       },
@@ -387,7 +434,7 @@
         80
       ],
       "parameters": {
-        "jsCode": "const clip = (s, max) => {\n  const t = String(s || '').replace(/\\s+/g, ' ').trim();\n  if (t.length <= max) return t;\n  return t.slice(0, max - 1).replace(/\\s+\\S*$/, '') + '…';\n};\n\n// Turn this product's agent outputs into one clean result and hand it back to the loop.\nconst ctx = $('Extract page data').first().json;\nconst imageOut = ($('Image Agent').first().json || {}).output || {};\nconst detailOut = ($input.first().json || {}).output || {};\n\n// Map the agent's picks (positions of attached photos) back to full-size URLs.\n// \"Bundle images\" only ran this iteration if there were candidates, so only read it then.\nconst attached = ctx.visionCandidates.length ? ($('Bundle images').first().json.visionMap || []) : [];\nconst pick = (k) => (Number.isInteger(k) && k >= 0 && k < attached.length) ? ctx.visionCandidates[attached[k]].full : null;\n\nlet images = [...new Set([pick(imageOut.primary_index), ...(Array.isArray(imageOut.gallery_indices) ? imageOut.gallery_indices : []).map(pick)].filter(Boolean))];\nlet imageSource = 'agent';\nif (!images.length && ctx.imageCandidates.length) {          // agent failed or skipped → Amazon's own order\n  images = ctx.imageCandidates.slice(0, 5);\n  imageSource = 'page-order';\n}\nconst imageStatus = ctx.blocked ? 'blocked' : (images.length ? 'ok' : 'fallback');\n\nconst p = ctx.product;\nconst highlights = (Array.isArray(detailOut.highlights) ? detailOut.highlights : [])\n  .map((h) => clip(h, 90)).filter(Boolean).slice(0, 6);\n\nreturn [{ json: {\n  id: ctx.id,\n  fingerprint: ctx.fingerprint,\n  reason: ctx.reason,\n  product: p,\n  blocked: ctx.blocked,\n  images: images.slice(0, 6),\n  imageStatus,\n  imageSource: images.length ? imageSource : 'source',\n  detail: {\n    title: clip(detailOut.title, 70),\n    summary: clip(detailOut.summary, 220),\n    long_description: String(detailOut.long_description || '').trim().slice(0, 1200),\n    highlights,\n    seo_description: clip(detailOut.seo_description, 155),\n  },\n  agentErrors: [($('Image Agent').first().json || {}).error, ($input.first().json || {}).error].filter(Boolean).map(String),\n} }];"
+        "jsCode": "const clip = (s, max) => {\n  const t = String(s || '').replace(/\\s+/g, ' ').trim();\n  if (t.length <= max) return t;\n  return t.slice(0, max - 1).replace(/\\s+\\S*$/, '') + '…';\n};\n\n// Turn this product's agent outputs into one clean result and hand it back to the loop.\nconst ctx = $('Extract page data').first().json;\nconst imageOut = ($('Image Agent').first().json || {}).output || {};\nconst detailOut = ($input.first().json || {}).output || {};\n\n// Map the agent's picks (positions of attached photos) back to full-size URLs.\n// \"Bundle images\" only ran this iteration if there were candidates, so only read it then.\nconst attached = ctx.visionCandidates.length ? ($('Bundle images').first().json.visionMap || []) : [];\nconst pick = (k) => (Number.isInteger(k) && k >= 0 && k < attached.length) ? ctx.visionCandidates[attached[k]].full : null;\n\nlet images = [...new Set([pick(imageOut.primary_index), ...(Array.isArray(imageOut.gallery_indices) ? imageOut.gallery_indices : []).map(pick)].filter(Boolean))];\nlet imageSource = 'agent';\nif (!images.length && ctx.imageCandidates.length) {          // agent failed or skipped → Amazon's own order\n  images = ctx.imageCandidates.slice(0, 5);\n  imageSource = 'page-order';\n}\nconst imageStatus = ctx.blocked ? 'blocked' : (images.length ? 'ok' : 'fallback');\n\nconst p = ctx.product;\nconst highlights = (Array.isArray(detailOut.highlights) ? detailOut.highlights : [])\n  .map((h) => clip(h, 90)).filter(Boolean).slice(0, 6);\n\nreturn [{ json: {\n  id: ctx.id,\n  fingerprint: ctx.fingerprint,\n  reason: ctx.reason,\n  product: p,\n  blocked: ctx.blocked,\n  images: images.slice(0, 6),\n  imageStatus,\n  imageSource: images.length ? imageSource : 'source',\n  detail: {\n    title: clip(detailOut.title, 70),\n    summary: clip(detailOut.summary, 220),\n    long_description: String(detailOut.long_description || '').trim().slice(0, 1200),\n    highlights,\n    // Never leave the meta description empty: fall back to the summary, then your own description.\n    seo_description: clip(detailOut.seo_description || detailOut.summary || p.description, 155),\n  },\n  agentErrors: [($('Image Agent').first().json || {}).error, ($input.first().json || {}).error].filter(Boolean).map(String),\n} }];"
       }
     },
     {
@@ -428,7 +475,7 @@
         560
       ],
       "parameters": {
-        "jsCode": "const asinFrom = (u) => { const m = String(u || '').match(/\\/(?:dp|gp\\/product)\\/([A-Z0-9]{10})(?=[\\/?#]|$)/i); return m ? m[1].toUpperCase() : null; };\nconst productId = (p, index) => String(p.id || asinFrom(p.affiliate_link) || asinFrom(p.url) || ('item-' + (index + 1)));\nconst fingerprint = (p) => {\n  const s = JSON.stringify([p.name, p.url, p.image_url, p.description, p.category, p.affiliate_link]);\n  let h = 5381;\n  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;\n  return (h >>> 0).toString(16);\n};\nconst readPrevious = () => {\n  const existing = $('Get existing products.json').first().json || {};\n  if (!existing.content) return { products: [], sha: existing.sha || null };\n  try {\n    const doc = JSON.parse(Buffer.from(existing.content, 'base64').toString('utf8'));\n    return { products: Array.isArray(doc.products) ? doc.products : [], sha: existing.sha || null };\n  } catch (e) { return { products: [], sha: existing.sha || null }; }\n};\n\n// Decide whether to commit, and write the Telegram summary for both outcomes.\nconst settings = $('Settings').first().json;\nconst built = $input.first().json;\nconst next = built.doc;\nconst prev = readPrevious();\nconst changed = JSON.stringify(prev.products) !== JSON.stringify(next.products);\n\nconst esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst results = built.results || [];\nconst count = (f) => results.filter(f).length;\nconst blocked = results.filter((r) => r.imageStatus === 'blocked');\nconst errors = results.filter((r) => r.agentErrors && r.agentErrors.length);\n\nconst lines = [\n  '<b>🛍️ ProductsBroth · daily refresh</b>',\n  'Products in catalog: ' + next.products.length,\n  results.length\n    ? 'Enriched today: ' + results.length + ' (' + count((r) => r.reason === 'new') + ' new, ' + count((r) => r.reason === 'changed') + ' changed, ' + count((r) => r.reason === 'retry') + ' retried)'\n    : 'Enriched today: 0 (nothing new or changed)',\n];\nif (results.length) lines.push('Images: ' + count((r) => r.imageStatus === 'ok') + ' ✅ picked · ' + blocked.length + ' ⚠️ blocked by Amazon');\nif (blocked.length) lines.push('Kept current image, will retry tomorrow:\\n' + blocked.map((r) => '• ' + esc(r.name)).join('\\n'));\nif (errors.length) lines.push('Agent errors (used fallback text):\\n' + errors.map((r) => '• ' + esc(r.name)).join('\\n'));\nlines.push(changed ? '✅ Site updated: committed ' + esc(settings.outputFile) + ', Netlify is deploying.' : '➖ No changes to publish.');\n\nconst out = { changed, summary: lines.join('\\n') };\nif (changed) {\n  const body = {\n    message: 'chore(data): refresh products.json (' + next.products.length + ' products) [n8n]',\n    content: Buffer.from(JSON.stringify(next, null, 2) + '\\n', 'utf8').toString('base64'),\n    branch: settings.branch,\n  };\n  if (prev.sha) body.sha = prev.sha;\n  out.body = body;\n}\nreturn [{ json: out }];"
+        "jsCode": "const asinFrom = (u) => { const m = String(u || '').match(/\\/(?:dp|gp\\/product)\\/([A-Z0-9]{10})(?=[\\/?#]|$)/i); return m ? m[1].toUpperCase() : null; };\nconst productId = (p, index) => String(p.id || asinFrom(p.affiliate_link) || asinFrom(p.url) || ('item-' + (index + 1)));\nconst fingerprint = (p) => {\n  const s = JSON.stringify([p.name, p.url, p.image_url, p.description, p.category, p.affiliate_link]);\n  let h = 5381;\n  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;\n  return (h >>> 0).toString(16);\n};\nconst readPrevious = () => {\n  const existing = $('Get existing products.json').first().json || {};\n  if (!existing.content) return { products: [], sha: existing.sha || null };\n  try {\n    const doc = JSON.parse(Buffer.from(existing.content, 'base64').toString('utf8'));\n    return { products: Array.isArray(doc.products) ? doc.products : [], sha: existing.sha || null };\n  } catch (e) { return { products: [], sha: existing.sha || null }; }\n};\n\n// Decide whether to commit, and write the Telegram summary for both outcomes.\nconst settings = $('Settings').first().json;\nconst built = $input.first().json;\nconst next = built.doc;\nconst prev = readPrevious();\nconst changed = JSON.stringify(prev.products) !== JSON.stringify(next.products);\n\nconst esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst results = built.results || [];\nconst count = (f) => results.filter(f).length;\nconst blocked = results.filter((r) => r.imageStatus === 'blocked');\nconst errors = results.filter((r) => r.agentErrors && r.agentErrors.length);\n\nconst t = $('Should run?').first().json;\nconst lines = [\n  t.trigger === 'push'\n    ? '<b>🛍️ ProductsBroth · catalog update</b>\\nTriggered by push' + (t.pusher ? ' from ' + esc(t.pusher) : '') + (t.commit ? ': <i>' + esc(t.commit.split('\\n')[0].slice(0, 80)) + '</i>' : '')\n    : '<b>🛍️ ProductsBroth · daily retry</b>',\n  'Products in catalog: ' + next.products.length,\n  results.length\n    ? 'Enriched today: ' + results.length + ' (' + count((r) => r.reason === 'new') + ' new, ' + count((r) => r.reason === 'changed') + ' changed, ' + count((r) => r.reason === 'retry') + ' retried)'\n    : 'Enriched today: 0 (nothing new or changed)',\n];\nif (results.length) lines.push('Images: ' + count((r) => r.imageStatus === 'ok') + ' ✅ picked · ' + blocked.length + ' ⚠️ blocked by Amazon');\nif (blocked.length) lines.push('Kept current image, will retry tomorrow:\\n' + blocked.map((r) => '• ' + esc(r.name)).join('\\n'));\nif (errors.length) lines.push('Agent errors (used fallback text):\\n' + errors.map((r) => '• ' + esc(r.name)).join('\\n'));\nlines.push(changed ? '✅ Site updated: committed ' + esc(settings.outputFile) + ', Netlify is deploying.' : '➖ No changes to publish.');\n\nconst out = { changed, summary: lines.join('\\n') };\nif (changed) {\n  const body = {\n    message: 'chore(data): refresh products.json (' + next.products.length + ' products) [n8n]',\n    content: Buffer.from(JSON.stringify(next, null, 2) + '\\n', 'utf8').toString('base64'),\n    branch: settings.branch,\n  };\n  if (prev.sha) body.sha = prev.sha;\n  out.body = body;\n}\nreturn [{ json: out }];"
       }
     },
     {
@@ -565,7 +612,8 @@
         300
       ],
       "parameters": {
-        "jsonSchemaExample": "{\n  \"primary_index\": 0,\n  \"gallery_indices\": [\n    0,\n    2,\n    1\n  ],\n  \"notes\": \"Photo 0 is the clean front shot on white; photo 3 is a size chart.\"\n}"
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"primary_index\": {\n      \"type\": \"integer\",\n      \"description\": \"Position of the best hero photo, or -1 if no photos are attached\"\n    },\n    \"gallery_indices\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"integer\"\n      },\n      \"description\": \"Up to 5 photo positions in display order, starting with primary_index\"\n    },\n    \"notes\": {\n      \"type\": \"string\",\n      \"description\": \"One short sentence explaining the choice\"\n    }\n  },\n  \"required\": [\n    \"primary_index\",\n    \"gallery_indices\",\n    \"notes\"\n  ]\n}"
       }
     },
     {
@@ -605,12 +653,24 @@
         300
       ],
       "parameters": {
-        "jsonSchemaExample": "{\n  \"title\": \"Short clean product title\",\n  \"summary\": \"One or two sentence summary for the landing page.\",\n  \"long_description\": \"First paragraph.\\n\\nSecond paragraph.\",\n  \"highlights\": [\n    \"Benefit one\",\n    \"Benefit two\",\n    \"Benefit three\",\n    \"Benefit four\"\n  ],\n  \"seo_description\": \"Meta description under 155 characters.\"\n}"
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"title\": {\n      \"type\": \"string\",\n      \"description\": \"Clean product title, max 70 characters\"\n    },\n    \"summary\": {\n      \"type\": \"string\",\n      \"description\": \"1–2 sentences, max 220 characters\"\n    },\n    \"long_description\": {\n      \"type\": \"string\",\n      \"description\": \"Two short paragraphs separated by a blank line\"\n    },\n    \"highlights\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      },\n      \"description\": \"4–6 benefit-led bullet points, each max 90 characters\"\n    },\n    \"seo_description\": {\n      \"type\": \"string\",\n      \"description\": \"Meta description, max 155 characters\"\n    }\n  },\n  \"required\": [\n    \"title\",\n    \"summary\",\n    \"long_description\",\n    \"highlights\",\n    \"seo_description\"\n  ]\n}"
       }
     }
   ],
   "connections": {
-    "Every day at 9am": {
+    "On push to GitHub": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily 9am (retry)": {
       "main": [
         [
           {
@@ -622,6 +682,17 @@
       ]
     },
     "Settings": {
+      "main": [
+        [
+          {
+            "node": "Should run?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Should run?": {
       "main": [
         [
           {

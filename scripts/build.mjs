@@ -33,23 +33,29 @@ const write = (path, content) => {
 };
 
 /* ---------------- Products ---------------- */
+// amazon-affiliate.json decides which products exist; data/products.json (n8n) adds images + copy.
 function loadProducts() {
-  for (const f of ['data/products.json', 'amazon-affiliate.json']) {
-    if (!existsSync(join(ROOT, f))) continue;
+  const listOf = (f) => {
+    if (!existsSync(join(ROOT, f))) return null;
     const doc = JSON.parse(read(f));
     const list = Array.isArray(doc) ? doc : doc.products;
-    if (!Array.isArray(list) || !list.length) continue;
-    const seen = new Set();
-    const products = [];
-    list.map(C.normalize).forEach((p) => {
-      if (!p.link) return console.warn(`  ! skipped "${p.title}": no valid Amazon link`);
-      if (seen.has(p.id)) return console.warn(`  ! skipped duplicate product id ${p.id}`);
-      seen.add(p.id);
-      products.push(p);
-    });
-    return { source: f, products };
-  }
-  throw new Error('No products found in data/products.json or amazon-affiliate.json');
+    return Array.isArray(list) && list.length ? list : null;
+  };
+  const source = listOf('amazon-affiliate.json');
+  const enriched = listOf('data/products.json');
+  if (!source && !enriched) throw new Error('No products found in amazon-affiliate.json or data/products.json');
+
+  const enrichedIds = new Set((enriched || []).map((e) => String(e.id)));
+  const seen = new Set();
+  const products = [];
+  C.mergeCatalog(source, enriched).forEach((p) => {
+    if (!p.link) return console.warn(`  ! skipped "${p.title}": no valid Amazon link`);
+    if (seen.has(p.id)) return console.warn(`  ! skipped duplicate product id ${p.id}`);
+    seen.add(p.id);
+    products.push(p);
+  });
+  const done = products.filter((p) => enrichedIds.has(p.id)).length;
+  return { source: `amazon-affiliate.json + data/products.json (${done}/${products.length} enriched)`, products };
 }
 
 /* ---------------- Head / SEO ---------------- */

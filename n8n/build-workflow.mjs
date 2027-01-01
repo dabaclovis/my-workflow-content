@@ -1,5 +1,6 @@
 // Generates the two n8n workflows (import in n8n: Workflows → Import from file):
-//   n8n/amazon-affiliate-workflow.json  — daily 9:00 refresh (Image Agent + Detail Agent → GitHub)
+//   n8n/amazon-affiliate-workflow.json  — runs on push of amazon-affiliate.json + daily 9:00 retry
+//                                          (Image Agent + Detail Agent → data/products.json on GitHub)
 //   n8n/error-alert-workflow.json       — Telegram alert if the main workflow crashes
 // Edit the Code-node sources below, then run:  node n8n/build-workflow.mjs
 import { writeFileSync } from 'node:fs';
@@ -28,9 +29,33 @@ const maxVisionImages = 6;                     // photos the Image Agent looks a
 const api = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/';
 return [{ json: {
   owner, repo, branch, sourceFile, outputFile, telegramChatId, maxVisionImages,
-  sourceUrl: api + sourceFile + '?ref=' + branch,
+  api,
   outputUrl: api + outputFile + '?ref=' + branch,
   outputPutUrl: api + outputFile,
+} }];
+`;
+
+const SHOULD_RUN_CODE = String.raw`
+// Decide whether this execution should do any work.
+// • Daily run → always continue (retries products Amazon blocked earlier).
+// • Push → continue only for pushes to the main branch that change the product file,
+//   and never for this workflow's own commits (tagged [n8n]) — otherwise it would trigger itself forever.
+const s = $('Settings').first().json;
+if (!$('On push to GitHub').isExecuted) return [{ json: { trigger: 'daily', ref: s.branch } }];
+
+const raw = $('On push to GitHub').first().json || {};
+const e = raw.body || raw;                       // GitHub Trigger wraps the payload in "body"
+const commits = Array.isArray(e.commits) ? e.commits : [];
+const onBranch = e.ref === 'refs/heads/' + s.branch;
+const human = commits.filter((c) => !/\[n8n\]/.test(c.message || ''));
+const touched = human.some((c) => [].concat(c.added || [], c.modified || []).includes(s.sourceFile));
+if (!onBranch || !touched) return [];            // ping events, other branches, other files, our own commits
+
+return [{ json: {
+  trigger: 'push',
+  ref: e.after || s.branch,                      // read the file exactly as pushed
+  pusher: (e.pusher && e.pusher.name) || (e.sender && e.sender.login) || '',
+  commit: (human[human.length - 1] || {}).message || '',
 } }];
 `;
 
@@ -187,7 +212,8 @@ return [{ json: {
     summary: clip(detailOut.summary, 220),
     long_description: String(detailOut.long_description || '').trim().slice(0, 1200),
     highlights,
-    seo_description: clip(detailOut.seo_description, 155),
+    // Never leave the meta description empty: fall back to the summary, then your own description.
+    seo_description: clip(detailOut.seo_description || detailOut.summary || p.description, 155),
   },
   agentErrors: [($('Image Agent').first().json || {}).error, ($input.first().json || {}).error].filter(Boolean).map(String),
 } }];
@@ -259,8 +285,11 @@ const count = (f) => results.filter(f).length;
 const blocked = results.filter((r) => r.imageStatus === 'blocked');
 const errors = results.filter((r) => r.agentErrors && r.agentErrors.length);
 
+const t = $('Should run?').first().json;
 const lines = [
-  '<b>🛍️ ProductsBroth · daily refresh</b>',
+  t.trigger === 'push'
+    ? '<b>🛍️ ProductsBroth · catalog update</b>\nTriggered by push' + (t.pusher ? ' from ' + esc(t.pusher) : '') + (t.commit ? ': <i>' + esc(t.commit.split('\n')[0].slice(0, 80)) + '</i>' : '')
+    : '<b>🛍️ ProductsBroth · daily retry</b>',
   'Products in catalog: ' + next.products.length,
   results.length
     ? 'Enriched today: ' + results.length + ' (' + count((r) => r.reason === 'new') + ' new, ' + count((r) => r.reason === 'changed') + ' changed, ' + count((r) => r.reason === 'retry') + ' retried)'
@@ -311,7 +340,8 @@ Rules:
 - seo_description: max 155 characters.
 - Use ONLY facts present in the inputs. Never invent materials, sizes, specs, ratings or reviews.
 - Never mention prices, discounts, deals, shipping promises, "best", or urgency ("buy now", "limited").
-- Never mention commissions or affiliate links. American English. Respond with JSON only.`;
+- Never mention commissions or affiliate links. American English.
+- All five fields are required and must be non-empty; highlights must contain 4–6 items. Respond with JSON only.`;
 
 const DETAIL_PROMPT = `=Write the detail page content for this product.
 
@@ -358,9 +388,11 @@ const model = (id, name, position, temperature) => ({
   credentials: OPENAI_CRED,
 });
 
-const parser = (id, name, position, example) => ({
+// Strict JSON Schema (every field required). A plain example leaves fields optional,
+// and the model then sometimes skips highlights / seo_description.
+const parser = (id, name, position, schema) => ({
   id, name, type: '@n8n/n8n-nodes-langchain.outputParserStructured', typeVersion: 1.2, position,
-  parameters: { jsonSchemaExample: JSON.stringify(example, null, 2) },
+  parameters: { schemaType: 'manual', inputSchema: JSON.stringify(schema, null, 2) },
 });
 
 const S = (field) => `={{ $('Settings').first().json.${field} }}`;
@@ -374,8 +406,9 @@ const nodes = [
     id: 'note-overview', name: 'Overview', type: 'n8n-nodes-base.stickyNote', typeVersion: 1, position: [-60, -320],
     parameters: {
       width: 900, height: 330, color: 5,
-      content: `## ProductsBroth · daily refresh (9:00)
-1. Reads your **amazon-affiliate.json** and yesterday's **data/products.json** from GitHub
+      content: `## ProductsBroth · catalog update
+**Runs when you push a change to amazon-affiliate.json on main** (its own [n8n] commits are ignored), plus a **daily 9:00 retry** for products Amazon blocked.
+1. Reads your **amazon-affiliate.json** (exactly as pushed) and the current **data/products.json** from GitHub
 2. Only **new / changed / previously blocked** products continue (saves Amazon requests + OpenAI cost)
 3. Per product: fetch the Amazon page → **Image Agent** looks at the photos and picks the hero + gallery → **Detail Agent** writes the page copy
 4. Commits **data/products.json** only if something changed → Netlify rebuilds pages + sitemap
@@ -385,13 +418,26 @@ const nodes = [
     },
   },
   {
-    id: 'trigger', name: 'Every day at 9am', type: 'n8n-nodes-base.scheduleTrigger', typeVersion: 1.2, position: [0, Y],
+    id: 'push-trigger', name: 'On push to GitHub', type: 'n8n-nodes-base.githubTrigger', typeVersion: 1, position: [-220, Y - 120],
+    parameters: {
+      authentication: 'accessToken',
+      owner: { __rl: true, mode: 'name', value: 'dabaclovis' },
+      repository: { __rl: true, mode: 'name', value: 'my-workflow-content' },
+      events: ['push'],
+      options: {},
+    },
+    credentials: GITHUB_CRED,
+    webhookId: 'c3e9a1b2-4d5f-4a6b-8c7d-9e0f1a2b3c4d',
+  },
+  {
+    id: 'trigger', name: 'Daily 9am (retry)', type: 'n8n-nodes-base.scheduleTrigger', typeVersion: 1.2, position: [-220, Y + 120],
     parameters: { rule: { interval: [{ field: 'cronExpression', expression: '0 9 * * *' }] } },
   },
-  code('settings', 'Settings', [220, Y], SETTINGS_CODE),
+  code('settings', 'Settings', [0, Y], SETTINGS_CODE),
+  code('should-run', 'Should run?', [220, Y], SHOULD_RUN_CODE),
   {
     id: 'fetch-source', name: 'Fetch source JSON', type: 'n8n-nodes-base.httpRequest', typeVersion: 4.2, position: [440, Y],
-    parameters: github(S('sourceUrl'), {
+    parameters: github("={{ $('Settings').first().json.api + $('Settings').first().json.sourceFile + '?ref=' + $('Should run?').first().json.ref }}", {
       accept: 'application/vnd.github.raw+json',
       params: { options: { response: { response: { responseFormat: 'json' } } } },
     }),
@@ -485,22 +531,36 @@ const nodes = [
   },
   // AI sub-nodes
   model('image-model', 'OpenAI (vision)', [2800, LOOP_Y + 220], 0),
-  parser('image-parser', 'Image picks', [2960, LOOP_Y + 220], { primary_index: 0, gallery_indices: [0, 2, 1], notes: 'Photo 0 is the clean front shot on white; photo 3 is a size chart.' }),
+  parser('image-parser', 'Image picks', [2960, LOOP_Y + 220], {
+    type: 'object',
+    properties: {
+      primary_index: { type: 'integer', description: 'Position of the best hero photo, or -1 if no photos are attached' },
+      gallery_indices: { type: 'array', items: { type: 'integer' }, description: 'Up to 5 photo positions in display order, starting with primary_index' },
+      notes: { type: 'string', description: 'One short sentence explaining the choice' },
+    },
+    required: ['primary_index', 'gallery_indices', 'notes'],
+  }),
   model('detail-model', 'OpenAI (copy)', [3140, LOOP_Y + 220], 0.4),
   parser('detail-parser', 'Detail copy', [3300, LOOP_Y + 220], {
-    title: 'Short clean product title',
-    summary: 'One or two sentence summary for the landing page.',
-    long_description: 'First paragraph.\n\nSecond paragraph.',
-    highlights: ['Benefit one', 'Benefit two', 'Benefit three', 'Benefit four'],
-    seo_description: 'Meta description under 155 characters.',
+    type: 'object',
+    properties: {
+      title: { type: 'string', description: 'Clean product title, max 70 characters' },
+      summary: { type: 'string', description: '1–2 sentences, max 220 characters' },
+      long_description: { type: 'string', description: 'Two short paragraphs separated by a blank line' },
+      highlights: { type: 'array', items: { type: 'string' }, description: '4–6 benefit-led bullet points, each max 90 characters' },
+      seo_description: { type: 'string', description: 'Meta description, max 155 characters' },
+    },
+    required: ['title', 'summary', 'long_description', 'highlights', 'seo_description'],
   }),
 ];
 
 const main = (node, index = 0) => ({ node, type: 'main', index });
 const ai = (node, type) => ({ node, type, index: 0 });
 const connections = {
-  'Every day at 9am': { main: [[main('Settings')]] },
-  'Settings': { main: [[main('Fetch source JSON')]] },
+  'On push to GitHub': { main: [[main('Settings')]] },
+  'Daily 9am (retry)': { main: [[main('Settings')]] },
+  'Settings': { main: [[main('Should run?')]] },
+  'Should run?': { main: [[main('Fetch source JSON')]] },
   'Fetch source JSON': { main: [[main('Get existing products.json')]] },
   'Get existing products.json': { main: [[main('Plan enrichment')]] },
   'Plan enrichment': { main: [[main('Anything to enrich?')]] },
@@ -527,7 +587,7 @@ const connections = {
 };
 
 const workflow = {
-  name: 'ProductsBroth · Daily Refresh',
+  name: 'ProductsBroth · Catalog Update',
   nodes,
   connections,
   active: false,
