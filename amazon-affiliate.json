@@ -1,0 +1,35 @@
+{
+    "title": "Amazon Affiliate Program",
+    "description": "The Amazon Affiliate Program, also known as Amazon Associates, is a popular affiliate marketing program that allows individuals and businesses to earn commissions by promoting Amazon products. Affiliates can create unique referral links to Amazon products and earn a percentage of the sales generated through those links.",
+    "key_features": [
+        "Earn commissions by promoting Amazon products.",
+        "Access to a wide range of products across various categories.",
+        "Easy-to-use affiliate dashboard for tracking performance and earnings.",
+        "Customizable referral links and banners for marketing.",
+        "Regular payment options and reporting tools."
+    ],
+    "products": [
+        {
+           "name": "Chevara Women’s Fringe Faux Suede Jacket Vintage Lapel Collar Moto Coat Long Sleeve Button Down Crop Tassel Outerwear",
+            "image_url": "https://m.media-amazon.com/images/I/71PS+agjNrL._AC_SL1500_.jpg",
+            "description": "This stylish faux suede jacket features a vintage lapel collar, long sleeves, and a button-down front. Perfect for casual outings or dressing up your look.",
+            "category": "Clothing",
+            "affiliate_link": "https://www.amazon.com/Chevara-Womens-Vintage-Outerwear-0394-Khaki-M-CW/dp/B0H5PZVSJM?pf_rd_p=152eabe6-0d41-4dda-a93d-1fc524ad4246&pf_rd_r=KZP2K71B15997XB459MM&sr=1-1-7a5b8ddc-4cbb-4483-a273-c16deded8af7&th=1&psc=1&linkCode=ll2&tag=productsbroth-20&linkId=b8b6a27b61c18e1ccebd9e81799d85e8&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl"
+        },
+        {
+            "name":"Women Mid Long Pea Coat, Faux Fur Lapel Collar Trench Coat with Belt",
+            "image_url":"https://m.media-amazon.com/images/I/71N5tpgRsrL._AC_SL1500_.jpg",
+            "description": "A stylish pea coat with a faux fur lapel collar and belt for a cozy yet fashionable look.",
+            "category":"Clothing",
+            "affiliate_link":"https://www.amazon.com/Pea-Coat-Elegant-Breasted-Overcoat/dp/B0H2TVRRZ4?pf_rd_p=b08bf2c9-6d6b-4539-92c5-7b991413281e&pf_rd_r=KZP2K71B15997XB459MM&sr=1-1-e2ef80a6-5230-4a81-b475-dbe3bf29df72&th=1&psc=1&linkCode=ll2&tag=productsbroth-20&linkId=f18c4359cb7b6fcc02866e2c27008c15&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl"
+        },
+        {
+            "name":"Meta Quest 3 512GB | VR Headset — Golf+ Included — Tee Off in VR",
+            "image_url":"https://m.media-amazon.com/images/I/61o-aqKthrL._SL1500_.jpg",
+            "description": "Experience immersive virtual reality with the Meta Quest 3 VR headset, featuring 512GB of storage and the included Golf+ game for a fun VR golfing experience.",
+            "category":"Electronics",   
+            "affiliate_link": "https://www.amazon.com/Meta-Quest-512GB-Virtual-Reality/dp/B0CD1JTBSC?pf_rd_p=67f77f5c-4f1e-475c-afe8-31dfef3ea24b&pf_rd_r=KZP2K71B15997XB459MM&sr=1-2-7650bff5-552a-4762-99e7-e30169560afb&th=1&linkCode=ll2&tag=productsbroth-20&linkId=2e7122724ec398197fca1fae847bbeca&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl"
+        }
+        
+    ]
+}

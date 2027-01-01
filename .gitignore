@@ -1,0 +1,5 @@
+# Build output (Netlify rebuilds it on every deploy)
+dist/
+node_modules/
+.DS_Store
+Thumbs.db

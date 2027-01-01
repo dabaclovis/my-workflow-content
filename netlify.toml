@@ -1,0 +1,41 @@
+# Netlify runs the static build on every deploy (including each n8n push of data/products.json),
+# which regenerates product pages, sitemap.xml and robots.txt. The site URL comes from Netlify's
+# built-in URL variable; set SITE_URL in the Netlify UI to override it (e.g. for a custom domain).
+[build]
+  command = "node scripts/build.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Product data is refreshed daily by the n8n workflow; keep it fresh at the edge.
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/amazon-affiliate.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Asset filenames aren't content-hashed, so let the CDN revalidate (ETags keep this cheap).
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=utf-8"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+# Old query-string product URLs keep working: product.html renders them (noindex)
+# and links point to the canonical /products/<slug>/ pages.
