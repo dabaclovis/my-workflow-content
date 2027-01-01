@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T09:31:09.593Z",
+  "generated_at": "2027-01-01T14:04:03.249Z",
   "source": "amazon-affiliate.json",
   "products": [
     {
@@ -116,77 +116,88 @@
     {
       "id": "B0FJN3BTPV",
       "name": "Owala FreeSip Stainless Steel Water Bottle 24 oz Black Cherry",
-      "title": "Owala FreeSip Stainless Steel Water Bottle 24 oz",
+      "title": "Owala FreeSip Stainless Steel Water Bottle 24 oz Black Cherry",
       "category": "Sports & Outdoors",
-      "description": "Stay hydrated with the Owala FreeSip Water Bottle, featuring a sleek design and double-wall insulation.",
-      "long_description": "The Owala FreeSip Stainless Steel Water Bottle is designed for those who value both style and functionality. With its leak-proof lid and double-wall insulation, it keeps your beverages at the perfect temperature while preventing spills.\n\nThis 24 oz bottle is perfect for on-the-go hydration, whether you're at the gym, office, or outdoors. Its sleek design makes it easy to carry, and the durable stainless steel construction ensures long-lasting use.",
+      "description": "Stay hydrated with the Owala FreeSip Stainless Steel Water Bottle, designed for convenience and style.",
+      "long_description": "The Owala FreeSip Stainless Steel Water Bottle features a sleek design and a leak-proof lid, ensuring you stay hydrated on the go. With double-wall insulation, it keeps your drinks cold for up to 24 hours, making it perfect for any activity.\n\nThis versatile bottle offers two ways to sip: upright through the built-in straw or by tilting to swig. Its cup-holder friendly design and safe materials make it an ideal companion for car rides, biking, or outdoor adventures.",
       "highlights": [
-        "Leak-proof lid for worry-free hydration",
-        "Double-wall insulation keeps drinks cold",
-        "Sleek design for easy portability",
-        "Durable stainless steel construction",
-        "Perfect for gym, office, or outdoor use"
+        "TWO WAYS TO SIP: Built-in straw or tilt to swig for convenience.",
+        "100% LEAKPROOF WHEN LOCKED: Carry loop doubles as a lock for safety.",
+        "COLD FOR UP TO 24 HOURS: Triple-wall insulation keeps drinks cold.",
+        "CUP-HOLDER FRIENDLY: Slim design fits most cup holders easily.",
+        "SAFE MATERIALS & EASY CARE: BPA-free and easy to clean."
       ],
-      "seo_description": "Stay hydrated with the Owala FreeSip Stainless Steel Water Bottle.",
+      "seo_description": "Discover the Owala FreeSip Stainless Steel Water Bottle, perfect for hydration on the go.",
       "image_url": "https://m.media-amazon.com/images/I/41ZPiDU6woL._AC_SL1080_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/I/41ZPiDU6woL._AC_SL1080_.jpg"
+        "https://m.media-amazon.com/images/I/41ZPiDU6woL._AC_SL1080_.jpg",
+        "https://m.media-amazon.com/images/I/61KpRRIJM2L._AC_SL1080_.jpg",
+        "https://m.media-amazon.com/images/I/51-8I7nCpsL._AC_SL1080_.jpg",
+        "https://m.media-amazon.com/images/I/51yFIp16rEL._AC_SL1080_.jpg",
+        "https://m.media-amazon.com/images/I/51cyTKZyITL._AC_SL1080_.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Owala-FreeSip-Insulated-Stainless-BPA-Free/dp/B0FJN3BTPV?pd_rd_w=Z9ie5&content-id=amzn1.sym.fef9af56-6177-46e9-8710-a5293a68dd39&pf_rd_p=fef9af56-6177-46e9-8710-a5293a68dd39&pf_rd_r=ZSJNG6VCYKABQF79BNWP&pd_rd_wg=QDtQL&pd_rd_r=2555d6c7-a36e-4817-bdee-362983344575&pd_rd_i=B0FJN3BTPV&th=1&linkCode=ll2&tag=productsbroth-20&linkId=cdd9bc9b851e4ada934a21542248e3d9&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
-      "image_status": "blocked",
-      "image_source": "source",
+      "image_status": "ok",
+      "image_source": "agent",
       "source_fingerprint": "37486c52",
-      "enriched_at": "2027-01-01T09:05:46.670Z"
+      "enriched_at": "2027-01-01T14:04:03.249Z"
     },
     {
       "id": "B0BJMSH4JX",
       "name": "Hearth & Homestead Whipped Beef Tallow for Skin & Face, Unscented, 1.3oz",
       "title": "Hearth & Homestead Whipped Beef Tallow for Skin & Face",
       "category": "Beauty",
-      "description": "Nourish your skin with this unscented moisturizer made from high-quality beef tallow.",
-      "long_description": "Hearth & Homestead Whipped Beef Tallow is a rich, nourishing moisturizer designed for dry or sensitive skin. Its unscented formula makes it suitable for all skin types, providing deep hydration without irritation.\n\nThis whipped tallow is crafted from high-quality beef tallow, ensuring your skin receives the best natural ingredients. Ideal for daily use, it helps restore moisture and improve skin texture, leaving your skin feeling soft and healthy.",
+      "description": "Nourish your skin with this unscented whipped beef tallow moisturizer.",
+      "long_description": "Hearth & Homestead Whipped Beef Tallow is designed to nourish and hydrate dry or sensitive skin. Crafted from high-quality beef tallow, this moisturizer provides a protective barrier and promotes skin recovery.\n\nEthically sourced and small-batch crafted in Virginia, this product retains essential nutrients through a careful rendering process. Rich in vitamins and fatty acids, it serves as an effective alternative to petroleum-based products, making it suitable for all ages and skin types.",
       "highlights": [
-        "Unscented formula suitable for sensitive skin",
-        "Rich in nutrients for deep hydration",
-        "Helps restore moisture balance",
-        "Improves skin texture and softness",
-        "Made from high-quality beef tallow"
+        "ANCESTRAL WHOLE-BODY HYDRATION for skin recovery",
+        "ETHICAL, REGENERATIVE FARM-SOURCED from Virginia",
+        "NON-BLEACHED for maximum nutrients retention",
+        "ECZEMA BALM rich in Vitamins A, D, E, K",
+        "MULTI-PURPOSE moisturizer for all ages",
+        "BREATHABLE and absorbable for effective results"
       ],
-      "seo_description": "Hearth & Homestead Whipped Beef Tallow is an unscented moisturizer for dry skin.",
+      "seo_description": "Discover Hearth & Homestead Whipped Beef Tallow for skin hydration.",
       "image_url": "https://m.media-amazon.com/images/I/81JoLjLVotL._SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/I/81JoLjLVotL._SL1500_.jpg"
+        "https://m.media-amazon.com/images/I/81JoLjLVotL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/71hZyTzebjL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/81SiE1QUDBL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/71-SRjEaleL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/81A1pVagTlL._SL1500_.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Hearth-Homestead-Handmade-Whipped-Unscented/dp/B0BJMSH4JX?pd_rd_w=WIkPa&content-id=amzn1.sym.fef9af56-6177-46e9-8710-a5293a68dd39&pf_rd_p=fef9af56-6177-46e9-8710-a5293a68dd39&pf_rd_r=ZSJNG6VCYKABQF79BNWP&pd_rd_wg=QDtQL&pd_rd_r=2555d6c7-a36e-4817-bdee-362983344575&pd_rd_i=B0BJMSH4JX&th=1&linkCode=ll2&tag=productsbroth-20&linkId=5b325aec102996da2bda642260e27ec6&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
-      "image_status": "blocked",
-      "image_source": "source",
+      "image_status": "ok",
+      "image_source": "agent",
       "source_fingerprint": "8aaf4a3",
-      "enriched_at": "2027-01-01T09:05:46.670Z"
+      "enriched_at": "2027-01-01T14:04:03.249Z"
     },
     {
       "id": "1668236516",
       "name": "Theo of Golden: A Novel",
       "title": "Theo of Golden: A Novel",
       "category": "Books",
-      "description": "Embark on a captivating journey with Theo of Golden, a novel filled with mystery and adventure.",
-      "long_description": "Theo of Golden is a mesmerizing tale that transports readers into a world brimming with intrigue and excitement. Ideal for those who love fantasy and fiction, this novel promises an unforgettable experience.\n\nJoin Theo on his adventurous quest as he navigates through challenges and discovers the magic that lies within. This book is a must-read for anyone seeking a thrilling escape into a beautifully crafted narrative.",
+      "description": "Dive into a captivating journey of mystery and adventure in this novel.",
+      "long_description": "Theo of Golden is a captivating novel that immerses readers in a world filled with intrigue and excitement. Perfect for fans of fantasy and fiction, this story promises an unforgettable experience.\n\nJoin Theo as he navigates through challenges and discovers the magic that lies within. This novel is a must-read for anyone looking to escape into a realm of adventure and wonder.",
       "highlights": [
-        "Captivating journey through mystery and adventure",
-        "Ideal for fantasy and fiction lovers",
-        "Mesmerizing tale with rich storytelling",
-        "Unforgettable experience for readers",
-        "Engaging characters and plot twists"
+        "Captivating story filled with mystery and adventure",
+        "Ideal for fans of fantasy and fiction",
+        "An unforgettable reading experience",
+        "Engaging characters and rich world-building"
       ],
-      "seo_description": "Discover the captivating novel, Theo of Golden, filled with mystery and adventure.",
+      "seo_description": "Explore mystery and adventure in Theo of Golden: A Novel.",
       "image_url": "https://m.media-amazon.com/images/I/71EHzyil7NL._SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/I/71EHzyil7NL._SL1500_.jpg"
+        "https://m.media-amazon.com/images/I/71EHzyil7NL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/71HxFvZMJVL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/31ur7b7xrLL.jpg",
+        "https://m.media-amazon.com/images/I/41U3dQhhuXL.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Theo-Golden-Novel-Allen-Levi/dp/1668236516?pd_rd_w=jcFgG&content-id=amzn1.sym.fef9af56-6177-46e9-8710-a5293a68dd39&pf_rd_p=fef9af56-6177-46e9-8710-a5293a68dd39&pf_rd_r=ZSJNG6VCYKABQF79BNWP&pd_rd_wg=QDtQL&pd_rd_r=2555d6c7-a36e-4817-bdee-362983344575&pd_rd_i=1668236516&th=1&linkCode=ll2&tag=productsbroth-20&linkId=20a8f6a7c3f72bcc796fd39406b6e826&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
-      "image_status": "blocked",
-      "image_source": "source",
+      "image_status": "ok",
+      "image_source": "agent",
       "source_fingerprint": "10cd122b",
-      "enriched_at": "2027-01-01T09:05:46.670Z"
+      "enriched_at": "2027-01-01T14:04:03.249Z"
     },
     {
       "id": "B0BW8ZFMDJ",
@@ -222,266 +233,298 @@
       "name": "Amazon Basics Neoprene Dumbbell Hand Weights for Exercise and Muscle Toning",
       "title": "Amazon Basics Neoprene Dumbbell Hand Weights",
       "category": "Sports & Outdoors",
-      "description": "Enhance your workout with these comfortable and durable dumbbell hand weights.",
-      "long_description": "The Amazon Basics Neoprene Dumbbell Hand Weights are designed to elevate your fitness routine. Perfect for muscle toning, these weights provide a comfortable grip for effective workouts.\n\nConstructed with durable materials, these hand weights are ideal for both beginners and experienced fitness enthusiasts. Incorporate them into your exercise regimen for added resistance and improved strength.",
+      "description": "Enhance your workout with these comfortable, durable dumbbell hand weights.",
+      "long_description": "The Amazon Basics Neoprene Dumbbell Hand Weights are designed for effective exercise and muscle toning. Each set includes two 3-pound weights, perfect for strength training routines.\n\nCrafted from durable cast iron and PVC, these weights feature a neoprene texture for a comfortable grip. The hexagon-shaped ends prevent rolling, ensuring stability during workouts and easy storage between sets.",
       "highlights": [
-        "Comfortable grip for effective workouts",
-        "Durable construction for long-lasting use",
-        "Ideal for muscle toning and strengthening",
-        "Perfect for beginners and fitness enthusiasts",
-        "Versatile for various exercises"
+        "SET COMPOSITION: Includes 2 pieces at 3 pounds each",
+        "DURABLE CONSTRUCTION: Made from cast iron & PVC",
+        "NONSLIP GRIP: Comfortable, secure hold for lifting",
+        "NO-ROLL HEAD: Hexagon shape keeps weights stationary",
+        "EASY IDENTIFICATION: Printed weight numbers for quick selection",
+        "VERSATILE TRAINING: Compact design targets multiple muscle groups"
       ],
-      "seo_description": "Discover Amazon Basics Neoprene Dumbbell Hand Weights for effective muscle toning.",
+      "seo_description": "Shop Amazon Basics Neoprene Dumbbell Hand Weights for effective muscle toning.",
       "image_url": "https://m.media-amazon.com/images/I/71MZxmfhaxL._AC_SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/I/71MZxmfhaxL._AC_SL1500_.jpg"
+        "https://m.media-amazon.com/images/I/71MZxmfhaxL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/61BIU3KeMQL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/71BCH2OL39L._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/71mlrvVGCfL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/71rhdZyQAnL._AC_SL1500_.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/AmazonBasics-Pound-Neoprene-Dumbbells-Weights/dp/B01LR5RG08?pd_rd_w=6v7HE&content-id=amzn1.sym.fef9af56-6177-46e9-8710-a5293a68dd39&pf_rd_p=fef9af56-6177-46e9-8710-a5293a68dd39&pf_rd_r=728V7CJV41HV6PB1KVC8&pd_rd_wg=q0Hmm&pd_rd_r=df7fc933-dac2-464a-95c6-f3423420d948&pd_rd_i=B01LR5RG08&th=1&linkCode=ll2&tag=productsbroth-20&linkId=3e76de60660194592ab0032db60f1228&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
-      "image_status": "blocked",
-      "image_source": "source",
+      "image_status": "ok",
+      "image_source": "agent",
       "source_fingerprint": "4d481cb2",
-      "enriched_at": "2027-01-01T09:05:46.670Z"
+      "enriched_at": "2027-01-01T14:04:03.249Z"
     },
     {
       "id": "B0GRC32G8X",
       "name": "A Court of Forgotten Melody: The Valkyrie Cycle, Movements II & III (A Court of Thorns and Roses, 7)",
       "title": "A Court of Forgotten Melody: The Valkyrie Cycle, Movements II & III",
       "category": "Books",
-      "description": "Continue the epic tale of love, betrayal, and redemption in this seventh installment of the Valkyrie Cycle series.",
-      "long_description": "A Court of Forgotten Melody dives deeper into the enchanting world of the Valkyrie Cycle, where love and betrayal intertwine. This seventh installment promises to captivate fans with its rich storytelling and complex characters.\n\nJoin the journey as the characters face their greatest challenges yet, exploring themes of redemption and resilience. Perfect for lovers of fantasy and romance, this book is a must-read for those who crave an immersive literary experience.",
+      "description": "Dive into the seventh installment of the Valkyrie Cycle, filled with love, betrayal, and redemption.",
+      "long_description": "A Court of Forgotten Melody continues the gripping saga of the Valkyrie Cycle series. This installment explores the intricate dynamics of love and betrayal, drawing readers deeper into a world of fantasy.\n\nFans of the series will be captivated by the rich storytelling and complex characters. Experience the journey of redemption as the narrative unfolds, promising to keep you on the edge of your seat.",
       "highlights": [
-        "Seventh installment in the Valkyrie Cycle series",
-        "Captivating blend of fantasy and romance",
-        "Explores themes of love and betrayal",
-        "Rich storytelling with complex characters",
-        "Perfect for fans of epic tales"
+        "Seventh book in the captivating Valkyrie Cycle series",
+        "Engaging tale of love, betrayal, and redemption",
+        "Rich storytelling that immerses readers",
+        "Complex characters that resonate deeply",
+        "Perfect for fans of fantasy and romance"
       ],
-      "seo_description": "Discover the captivating seventh installment of the Valkyrie Cycle series.",
+      "seo_description": "Explore love and betrayal in A Court of Forgotten Melody, the seventh Valkyrie Cycle book.",
       "image_url": "https://m.media-amazon.com/images/I/81WqWLDz8iL._SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/I/81WqWLDz8iL._SL1500_.jpg"
+        "https://m.media-amazon.com/images/I/81WqWLDz8iL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/51PAMY4WzmL.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Court-Forgotten-Melody-Thorns-Roses/dp/B0GRC32G8X?pd_rd_w=ggnAh&content-id=amzn1.sym.fef9af56-6177-46e9-8710-a5293a68dd39&pf_rd_p=fef9af56-6177-46e9-8710-a5293a68dd39&pf_rd_r=728V7CJV41HV6PB1KVC8&pd_rd_wg=q0Hmm&pd_rd_r=df7fc933-dac2-464a-95c6-f3423420d948&pd_rd_i=B0GRC32G8X&th=1&linkCode=ll2&tag=productsbroth-20&linkId=a8170a73f337db1d59132f255e4f40eb&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
-      "image_status": "blocked",
-      "image_source": "source",
+      "image_status": "ok",
+      "image_source": "page-order",
       "source_fingerprint": "35426d80",
-      "enriched_at": "2027-01-01T09:05:46.670Z"
+      "enriched_at": "2027-01-01T14:04:03.249Z"
     },
     {
       "id": "1494896478",
       "name": "Money. Wealth. Life Insurance.: How the Wealthy Use Life Insurance as a Tax-Free Personal Bank to Supercharge Their Savings and Create Generational Wealth",
       "title": "Money. Wealth. Life Insurance. Book",
       "category": "Books",
-      "description": "Discover how the wealthy use life insurance as a tax-free personal bank.",
-      "long_description": "Money. Wealth. Life Insurance. offers a deep dive into the strategies employed by the wealthy to leverage life insurance for financial growth. This book serves as a valuable resource for those aiming to enhance their financial planning.\n\nLearn how to utilize life insurance as a powerful tool for savings and wealth creation. With practical insights, this guide helps readers understand the potential of life insurance in building generational wealth and improving overall financial strategy.",
+      "description": "Discover how the wealthy use life insurance as a tax-free personal bank to enhance savings and build generational wealth.",
+      "long_description": "\"Money. Wealth. Life Insurance.\" is a comprehensive guide that reveals how affluent individuals leverage life insurance to create a tax-free personal bank. This book offers valuable insights for anyone aiming to refine their financial strategies.\n\nLearn the techniques used by the wealthy to supercharge their savings and secure a prosperous financial future. Whether you're new to financial planning or looking to enhance your existing strategies, this book provides essential knowledge for building generational wealth.",
       "highlights": [
-        "Learn to use life insurance for tax-free savings",
+        "Learn how life insurance can be a tax-free bank",
+        "Enhance your savings with proven strategies",
         "Build generational wealth effectively",
-        "Enhance your financial strategy",
-        "Practical insights for wealth creation"
+        "Gain insights from the wealthy's financial tactics"
       ],
-      "seo_description": "Explore how the wealthy use life insurance for tax-free savings and wealth.",
+      "seo_description": "Explore how the wealthy use life insurance to build savings and generational wealth.",
       "image_url": "https://m.media-amazon.com/images/I/61FrswuxTRL._SL1360_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/I/61FrswuxTRL._SL1360_.jpg"
+        "https://m.media-amazon.com/images/I/61FrswuxTRL._SL1360_.jpg",
+        "https://m.media-amazon.com/images/I/41eG6rvozkL.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Money-Wealth-Life-Insurance-Supercharge/dp/1494896478?crid=3TIGR7SHO60KU&dib=eyJ2IjoiMSJ9.tJ1WVRHkGsF5F6gfPieFRh-TDFCstWozGFiOQpaJkrzo1uMrIeHrL-GpwO5AVgyZ_HLAD0uIH2bCY-u9m_Dfth5jxxatL1YVRcoTRFuz7wkd4g254VNdoGbUZRhv3gK-vLo66T8JOz1I-MvcQFIlxKGTChRiwS60ecOEo1ArPGOFuMp9SkctPTjH4-4QldWKM7n5nDQPq2DZVYck-7EFGo386SQ-oT7xg20q1koGKY4.0u-_qNQAecjO950VrtdU_iSBvUTX1byJisc9GfvSjf0&dib_tag=se&keywords=money%2Bwealth%2Blife%2Binsurance&qid=1798786205&s=books&sprefix=money%2Bwealth%2Blif%2Cstripbooks%2C137&sr=1-1&th=1&linkCode=ll2&tag=productsbroth-20&linkId=10255a8bed8670eb085dc5af74f48355&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
-      "image_status": "blocked",
-      "image_source": "source",
+      "image_status": "ok",
+      "image_source": "agent",
       "source_fingerprint": "719cc505",
-      "enriched_at": "2027-01-01T09:05:46.670Z"
+      "enriched_at": "2027-01-01T14:04:03.249Z"
     },
     {
       "id": "B08FHBV4ZX",
       "name": "Project Hail Mary: A Novel",
-      "title": "Project Hail Mary: A Novel by Andy Weir",
+      "title": "Project Hail Mary: A Novel",
       "category": "Books",
-      "description": "Join a lone astronaut on a thrilling mission to save humanity in this captivating science fiction novel.",
-      "long_description": "Project Hail Mary is an exhilarating journey through space, penned by Andy Weir, the acclaimed author of The Martian. This gripping tale follows a solitary astronaut tasked with a monumental mission to save humanity from impending doom.\n\nAs the story unfolds, readers will be drawn into a world of adventure, scientific discovery, and the resilience of the human spirit. Perfect for fans of space exploration, this novel combines suspense with thought-provoking concepts, making it a compelling read.",
+      "description": "Join a lone astronaut on a thrilling mission to save humanity in this gripping science fiction tale by Andy Weir.",
+      "long_description": "Project Hail Mary is a captivating science fiction novel that follows an astronaut's journey to save humanity from an impending disaster. Written by Andy Weir, known for his bestselling work The Martian, this story is filled with suspense and adventure.\n\nAs the protagonist navigates the challenges of space exploration, readers are taken on a rollercoaster ride of emotions and discoveries. This book is perfect for those who enjoy tales of bravery, ingenuity, and the vastness of the universe.",
       "highlights": [
-        "Thrilling space adventure by Andy Weir",
-        "Captivating story of survival and ingenuity",
-        "Explores themes of friendship and sacrifice",
-        "Perfect for fans of science fiction",
-        "Engaging narrative with scientific depth"
+        "Thrilling space exploration narrative",
+        "Written by bestselling author Andy Weir",
+        "Engaging story of survival and ingenuity",
+        "Perfect for science fiction fans",
+        "Captivating characters and plot twists"
       ],
-      "seo_description": "Discover Project Hail Mary, a thrilling science fiction novel by Andy Weir.",
-      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81k48Yu5O8L._SL1500_.jpg",
+      "seo_description": "Discover Project Hail Mary, a thrilling sci-fi novel by Andy Weir about an astronaut's mission to save humanity.",
+      "image_url": "https://m.media-amazon.com/images/I/81mpYNTj6SL._SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81k48Yu5O8L._SL1500_.jpg"
+        "https://m.media-amazon.com/images/I/81mpYNTj6SL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/51xFIML-7lL.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Project-Hail-Mary-Andy-Weir-ebook/dp/B08FHBV4ZX?_encoding=UTF8&pf_rd_m=ATVPDKIKX0DER&pf_rd_s=merchandised-search-3&pf_rd_r=MH9RPSSZDS381QJQA22G&pf_rd_p=4b96de2c-0845-4fc1-af4a-b56ccea29e27&pf_rd_t=&pf_rd_i=23679109011&th=1&linkCode=ll2&tag=productsbroth-20&linkId=7c0fab4b64aac32e5781f979fd4f3236&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
-      "image_status": "blocked",
-      "image_source": "source",
+      "image_status": "ok",
+      "image_source": "agent",
       "source_fingerprint": "6e8aeae3",
-      "enriched_at": "2027-01-01T09:31:09.593Z"
+      "enriched_at": "2027-01-01T14:04:03.249Z"
     },
     {
       "id": "B0GR6ZRPGT",
       "name": "A Court of Forgotten Melody: The Valkyrie Cycle, Movements II & III (A Court of Thorns and Roses Book 7)",
-      "title": "A Court of Forgotten Melody: The Valkyrie Cycle, Movements II & III (A Court of Thorns and Roses Book 7)",
+      "title": "A Court of Forgotten Melody: The Valkyrie Cycle, Book 7",
       "category": "Books",
-      "description": "A Court of Forgotten Melody is the seventh installment in the Valkyrie Cycle series, continuing the epic tale of love, betrayal, and redemption. Fans of fantasy and romance will be captivated by this latest addition.",
-      "long_description": "",
-      "highlights": [],
-      "seo_description": "A Court of Forgotten Melody is the seventh installment in the Valkyrie Cycle series, continuing the epic tale of love, betrayal, and redemption. Fans of…",
-      "image_url": "https://m.media-amazon.com/images/I/81WqWLDz8iL._SL1500_.jpg",
+      "description": "Continue the epic tale of love, betrayal, and redemption in this fantasy romance.",
+      "long_description": "A Court of Forgotten Melody is the seventh installment in the Valkyrie Cycle series. It continues the gripping narrative that fans have come to love, filled with twists and emotional depth.\n\nDive into a world where love and betrayal intertwine, and characters face their destinies. This latest addition promises to captivate both new readers and long-time fans of the series.",
+      "highlights": [
+        "Epic tale of love and betrayal",
+        "Seventh book in the Valkyrie Cycle",
+        "Captivating fantasy romance",
+        "Continues a beloved series",
+        "Perfect for fans of epic storytelling"
+      ],
+      "seo_description": "Discover the captivating journey in A Court of Forgotten Melody, Book 7.",
+      "image_url": "https://m.media-amazon.com/images/I/81UHIVO7S3L._SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/I/81WqWLDz8iL._SL1500_.jpg"
+        "https://m.media-amazon.com/images/I/81UHIVO7S3L._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/51ovGBofkqL.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Court-Forgotten-Melody-Thorns-Roses-ebook/dp/B0GR6ZRPGT?_encoding=UTF8&pf_rd_m=ATVPDKIKX0DER&pf_rd_s=merchandised-search-4&pf_rd_r=MH9RPSSZDS381QJQA22G&pf_rd_p=00475d6a-9335-4ffa-89c3-9c8dce4d3776&pf_rd_t=&pf_rd_i=23679109011&th=1&linkCode=ll2&tag=productsbroth-20&linkId=35983199ff7d5ca8e28149070b3b71fe&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
-      "image_status": "blocked",
-      "image_source": "source",
+      "image_status": "ok",
+      "image_source": "page-order",
       "source_fingerprint": "4ee8c58d",
-      "enriched_at": "2027-01-01T09:05:46.670Z"
+      "enriched_at": "2027-01-01T14:04:03.249Z"
     },
     {
       "id": "B01N7BJZEA",
       "name": "The Good Daughter: A Chilling Psychological Horror Novel of Family Bonds and Haunting Memories",
-      "title": "The Good Daughter: A Psychological Horror Novel",
+      "title": "The Good Daughter: A Chilling Psychological Horror Novel",
       "category": "Books",
-      "description": "Explore family bonds and haunting memories in this chilling novel.",
-      "long_description": "The Good Daughter is a gripping psychological horror novel that delves into the complexities of family relationships. With its haunting narrative, this story keeps readers engaged and on the edge of their seats until the very last page.\n\nAs the plot unfolds, the chilling atmosphere and intricate character dynamics reveal the darker sides of familial ties. Prepare for a thrilling journey that will leave a lasting impression on your mind.",
+      "description": "Explore family bonds and haunting memories in this gripping psychological horror novel.",
+      "long_description": "The Good Daughter delves into the intricate dynamics of family relationships, weaving a tale that is both chilling and thought-provoking. As the story unfolds, readers will find themselves captivated by the haunting memories that shape the characters' lives.\n\nThis psychological horror novel keeps you on the edge of your seat, revealing the dark secrets that lie beneath the surface of familial love. Prepare for a thrilling journey that explores the depths of fear and the complexities of human connections.",
       "highlights": [
-        "Gripping psychological horror narrative",
+        "Gripping psychological horror story",
         "Explores complex family dynamics",
-        "Keeps readers on the edge of their seats",
-        "Haunting memories drive the story",
-        "Intricate character development"
+        "Keeps readers on edge until the end",
+        "Captivating tale of haunting memories",
+        "Unveils dark secrets of familial love"
       ],
       "seo_description": "Discover The Good Daughter, a chilling psychological horror novel about family bonds.",
-      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71wRsR26P5L._SL1500_.jpg",
+      "image_url": "https://m.media-amazon.com/images/I/81mvbp5J7WL._SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71wRsR26P5L._SL1500_.jpg"
+        "https://m.media-amazon.com/images/I/81mvbp5J7WL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/41x6i+ME-WL.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Good-Daughter-Novel-Karin-Slaughter-ebook/dp/B01N7BJZEA?_encoding=UTF8&pf_rd_m=ATVPDKIKX0DER&pf_rd_s=merchandised-search-9&pf_rd_r=MH9RPSSZDS381QJQA22G&pf_rd_p=e6b33c4a-226c-4b80-a8c5-6e48844d133d&pf_rd_t=&pf_rd_i=23679109011&th=1&linkCode=ll2&tag=productsbroth-20&linkId=98793d3532ca98a8bc8f19063f35f1ca&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
-      "image_status": "blocked",
-      "image_source": "source",
+      "image_status": "ok",
+      "image_source": "page-order",
       "source_fingerprint": "52bd8682",
-      "enriched_at": "2027-01-01T09:31:09.593Z"
+      "enriched_at": "2027-01-01T14:04:03.249Z"
     },
     {
       "id": "B002MQYOFW",
       "name": "The Hunger Games (Hunger Games Trilogy, Book 1)",
       "title": "The Hunger Games (Hunger Games Trilogy, Book 1)",
       "category": "Books",
-      "description": "Join Katniss Everdeen in the thrilling first book of the Hunger Games trilogy.",
-      "long_description": "The Hunger Games is the gripping first installment of Suzanne Collins' acclaimed trilogy. Follow Katniss Everdeen as she faces the deadly challenges of the Hunger Games arena.\n\nThis captivating story explores themes of survival, sacrifice, and rebellion. Immerse yourself in a dystopian world where every decision can mean life or death.",
+      "description": "Join Katniss Everdeen in the thrilling first book of the Hunger Games Trilogy.",
+      "long_description": "The Hunger Games introduces readers to a dystopian world where survival is a daily struggle. Follow Katniss as she faces the challenges of the deadly arena and fights for her life.\n\nWritten by Suzanne Collins, this captivating novel explores themes of courage, sacrifice, and the fight against oppression. Experience the excitement and tension that has captivated millions.",
       "highlights": [
-        "Engaging story of survival and resilience",
-        "Explores themes of sacrifice and rebellion",
-        "Captivating characters and rich world-building",
+        "Engaging dystopian storyline",
+        "Strong female protagonist",
+        "Explores themes of courage",
+        "Captivating and suspenseful",
         "Part of a critically acclaimed trilogy"
       ],
-      "seo_description": "Discover the thrilling first book of the Hunger Games trilogy.",
-      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61I24wOsn8L._SL1200_.jpg",
+      "seo_description": "Discover the thrilling first book in the Hunger Games Trilogy by Suzanne Collins.",
+      "image_url": "https://m.media-amazon.com/images/I/81qPd0bhz0L._SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61I24wOsn8L._SL1200_.jpg"
+        "https://m.media-amazon.com/images/I/81qPd0bhz0L._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/51fpAO2BjXL.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Hunger-Games-Trilogy-Book-ebook/dp/B002MQYOFW?_encoding=UTF8&pf_rd_m=ATVPDKIKX0DER&pf_rd_s=merchandised-search-10&pf_rd_r=MH9RPSSZDS381QJQA22G&pf_rd_p=75453260-1a46-4310-a93c-58a2c9b4f1b7&pf_rd_t=&pf_rd_i=23679109011&th=1&linkCode=ll2&tag=productsbroth-20&linkId=655534c8ac896c63a485d3029d49dfa9&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
-      "image_status": "blocked",
-      "image_source": "source",
+      "image_status": "ok",
+      "image_source": "agent",
       "source_fingerprint": "f217ccf7",
-      "enriched_at": "2027-01-01T09:31:09.593Z"
+      "enriched_at": "2027-01-01T14:04:03.249Z"
     },
     {
       "id": "B0D2GST88W",
       "name": "Lights Out (Into Darkness Book 1)",
       "title": "Lights Out (Into Darkness Book 1)",
       "category": "Books",
-      "description": "Experience suspense and intrigue in this gripping tale of danger and secrets.",
-      "long_description": "Lights Out is the first installment in the Into Darkness series, immersing readers in a world where every character faces peril and hidden truths. As the story unfolds, the tension escalates, keeping you on the edge of your seat.\n\nJoin the journey as characters confront their fears and unravel the mysteries surrounding them. This captivating narrative promises to engage and entertain, making it a must-read for fans of suspenseful fiction.",
+      "description": "Lights Out is the thrilling first installment in the Into Darkness series, filled with suspense and intrigue.",
+      "long_description": "In Lights Out, readers are immersed in a gripping tale where danger lurks at every corner. The characters must navigate a world shrouded in secrets, making choices that could change their lives forever.\n\nThis book sets the stage for an intense journey, captivating readers with its intricate plot and well-developed characters. Prepare for a suspenseful adventure that will keep you on the edge of your seat.",
       "highlights": [
-        "Gripping tale of suspense and intrigue",
         "First book in the Into Darkness series",
-        "Filled with danger and secrets",
-        "Engaging characters and plot",
-        "Perfect for fans of thrilling fiction"
+        "Engaging suspense and intrigue",
+        "Intricate plot with well-developed characters",
+        "A thrilling journey filled with danger",
+        "Perfect for fans of suspenseful tales"
       ],
-      "seo_description": "Discover suspense and intrigue in Lights Out, the first book of the Into Darkness series.",
-      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81cPgbF3XHL._SL1500_.jpg",
+      "seo_description": "Discover Lights Out, the first book in the Into Darkness series, filled with suspense.",
+      "image_url": "https://m.media-amazon.com/images/I/81cPgbF3XHL._SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81cPgbF3XHL._SL1500_.jpg"
+        "https://m.media-amazon.com/images/I/81cPgbF3XHL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/51zndyYcOWL.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Lights-Out-Into-Darkness-Novel-ebook/dp/B0D2GST88W?_encoding=UTF8&pf_rd_m=ATVPDKIKX0DER&pf_rd_s=merchandised-search-11&pf_rd_r=MH9RPSSZDS381QJQA22G&pf_rd_p=5ead1907-1ca6-4f84-9fb5-cd04772467f1&pf_rd_t=&pf_rd_i=23679109011&th=1&linkCode=ll2&tag=productsbroth-20&linkId=8ada32db34ddb2f0363615c52e0c5ecd&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
-      "image_status": "blocked",
-      "image_source": "source",
+      "image_status": "ok",
+      "image_source": "agent",
       "source_fingerprint": "572ed1d3",
-      "enriched_at": "2027-01-01T09:05:46.670Z"
+      "enriched_at": "2027-01-01T14:04:03.249Z"
     },
     {
       "id": "1954118813",
       "name": "The Calamity Club: A Novel",
       "title": "The Calamity Club: A Novel",
       "category": "Books",
-      "description": "Explore the lives of friends facing life's challenges in this captivating novel.",
-      "long_description": "The Calamity Club is a gripping tale that immerses readers in the complexities of friendship, love, and life's unexpected challenges. Follow a diverse group of friends as they navigate their intertwined lives, filled with twists that keep you engaged.\n\nWith each page, discover the depth of their relationships and the trials they face together. This novel promises to be an emotional journey that resonates with anyone who values connection and resilience in the face of adversity.",
+      "description": "Explore the captivating journey of friendship, love, and life's challenges in The Calamity Club.",
+      "long_description": "The Calamity Club is a compelling novel that immerses readers in the lives of a close-knit group of friends. As they navigate the complexities of life, love, and friendship, the story unfolds with unexpected twists that keep you engaged.\n\nThis gripping narrative invites you to experience the highs and lows of each character's journey. With every page, you'll find yourself drawn deeper into their world, making it a must-read for anyone who cherishes rich storytelling and emotional depth.",
       "highlights": [
-        "Engaging story about friendship and love",
+        "Captivating story about friendship and love",
         "Filled with unexpected twists",
-        "Captivating characters and relationships",
-        "Emotional journey through life's challenges"
+        "Engaging characters and relatable challenges",
+        "A must-read for fiction lovers",
+        "Perfect for book clubs and discussions"
       ],
-      "seo_description": "Dive into The Calamity Club, a novel about friendship and life's challenges.",
-      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81ZoDJj1mfL._SL1500_.jpg",
+      "seo_description": "Discover the captivating novel The Calamity Club, exploring friendship and life's challenges.",
+      "image_url": "https://m.media-amazon.com/images/I/81ZoDJj1mfL._SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81ZoDJj1mfL._SL1500_.jpg"
+        "https://m.media-amazon.com/images/I/81ZoDJj1mfL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/61NQq42cMwL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/51BXNmsz1AL.jpg",
+        "https://m.media-amazon.com/images/I/31fOODtf0ZL.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Calamity-Club-Novel-Kathryn-Stockett/dp/1954118813?pd_rd_w=mZOvZ&content-id=amzn1.sym.fef9af56-6177-46e9-8710-a5293a68dd39&pf_rd_p=fef9af56-6177-46e9-8710-a5293a68dd39&pf_rd_r=B7WCJRAHKWCGH0XJA2P8&pd_rd_wg=6pqTG&pd_rd_r=9c19747b-13ba-4ccc-a754-093cd2444254&pd_rd_i=1954118813&th=1&linkCode=ll2&tag=productsbroth-20&linkId=a5c00f7a9354c8c5a2920970d7094452&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
-      "image_status": "blocked",
-      "image_source": "source",
+      "image_status": "ok",
+      "image_source": "agent",
       "source_fingerprint": "8195e6e6",
-      "enriched_at": "2027-01-01T09:31:09.593Z"
+      "enriched_at": "2027-01-01T14:04:03.249Z"
     },
     {
       "id": "B01HI7WP0U",
       "name": "Tylenol Extra Strength Rapid Release Gels, 500 mg Acetaminophen, 100 Ct",
-      "title": "Tylenol Extra Strength Rapid Release Gels, 500 mg",
+      "title": "Tylenol Extra Strength Rapid Release Gels, 100 Ct",
       "category": "Health & Personal Care",
-      "description": "Fast and effective relief from pain and fever with Tylenol Extra Strength Rapid Release Gels.",
-      "long_description": "Tylenol Extra Strength Rapid Release Gels are designed for quick relief from pain and fever. Each gel contains 500 mg of acetaminophen, ensuring effective management of discomfort.\n\nWhether you're dealing with headaches, muscle aches, or fever, these gels offer a reliable solution. Their rapid release formula allows for faster absorption, helping you feel better sooner.",
+      "description": "Tylenol Extra Strength Rapid Release Gels offer fast relief from pain and fever with 500 mg of acetaminophen per gel.",
+      "long_description": "Tylenol Extra Strength Rapid Release Gels are designed for quick and effective relief from pain and fever. Each gel contains 500 mg of acetaminophen, making it a reliable option for managing discomfort.\n\nThese gels feature laser-drilled holes that allow for rapid medicine release, providing fast-acting relief. Suitable for adults and children aged 12 and older, Tylenol is the #1 doctor-recommended brand for temporary relief from minor aches and pains.",
       "highlights": [
-        "Fast relief from pain and fever",
-        "Contains 500 mg acetaminophen per gel",
-        "Rapid release formula for quick action",
-        "Easy-to-swallow gel capsules",
-        "Suitable for adults and children 12 years and older"
+        "Fast acting relief with laser-drilled holes for quick action",
+        "Suitable for adults and children 12 years and older",
+        "Trusted brand, #1 recommended by doctors for pain relief",
+        "Quick release for effective over-the-counter relief",
+        "Powerful extra strength to manage minor aches and pains"
       ],
-      "seo_description": "Get fast relief from pain and fever with Tylenol Extra Strength Rapid Release Gels.",
-      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/711jtkmtUML._AC_SL1500_.jpg",
+      "seo_description": "Tylenol Extra Strength Rapid Release Gels provide fast relief from pain and fever.",
+      "image_url": "https://m.media-amazon.com/images/I/711jtkmtUML._AC_SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/711jtkmtUML._AC_SL1500_.jpg"
+        "https://m.media-amazon.com/images/I/711jtkmtUML._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/71+10P3evaL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/71u1xu7as0L._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/71eRtDju4TL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/81sekuQS3uL._AC_SL1500_.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Tylenol-Strength-Release-Acetaminophen-Reliever/dp/B01HI7WP0U?_encoding=UTF8&fpw=new&fpl=fresh&pd_rd_w=Jzgby&content-id=amzn1.sym.7a7bc163-0ce8-479d-b665-268f3b09c33b&pf_rd_p=7a7bc163-0ce8-479d-b665-268f3b09c33b&pf_rd_r=JQFJ7TFDWFRPJ2P1CQ5V&pd_rd_wg=LhygR&pd_rd_r=b75aa0df-4ead-4548-a668-47ec011993cd&pd_rd_i=B01HI7WP0U&th=1&linkCode=ll2&tag=productsbroth-20&linkId=779c2c4af282a9f27265538f382ec9b4&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
-      "image_status": "blocked",
-      "image_source": "source",
+      "image_status": "ok",
+      "image_source": "agent",
       "source_fingerprint": "1ac13dbe",
-      "enriched_at": "2027-01-01T09:31:09.593Z"
+      "enriched_at": "2027-01-01T14:04:03.249Z"
     },
     {
       "id": "B079VP6DH5",
       "name": "Bounty Paper Towels Quick Size, White, 16 Family Rolls = 40 Regular Rolls",
-      "title": "Bounty Paper Towels Quick Size, 16 Family Rolls",
+      "title": "Bounty Paper Towels Quick Size, White, 16 Family Rolls",
       "category": "Home & Kitchen",
-      "description": "Bounty Paper Towels Quick Size offer superior absorbency for all your cleaning needs.",
-      "long_description": "Bounty Paper Towels Quick Size are crafted for quick and efficient cleaning, making them ideal for any mess. Each family roll is equivalent to 2.5 regular rolls, ensuring you have long-lasting absorbency and strength at your fingertips.\n\nThese paper towels are perfect for tackling spills, wiping surfaces, and more. With their quick size design, they provide the convenience you need for effective cleaning in your home or kitchen.",
+      "description": "Bounty Paper Towels Quick Size offer superior absorbency and strength for all your cleaning needs.",
+      "long_description": "Bounty Paper Towels Quick Size are designed for quick and efficient cleaning. Each family roll is equivalent to 2.5 regular rolls, ensuring long-lasting absorbency and strength for all your cleaning tasks.\n\nWith 16 Family Rolls in each pack, these towels provide excellent value and convenience. Their quick size sheets tear easily, allowing you to tackle messes of any size with ease, making them a reliable choice for your home.",
       "highlights": [
-        "Quick and efficient cleaning solution",
-        "Each roll equals 2.5 regular rolls",
-        "Long-lasting absorbency for tough messes",
-        "Strong enough for all your cleaning needs",
-        "Ideal for home and kitchen use"
+        "FAMILY ROLLS: 16 Family Rolls equal 40 regular rolls for ample supply.",
+        "SUPERIOR SHEET COUNT: More sheets for more tasks than Bounty Double Plus.",
+        "QUICK SIZE CONVENIENCE: Sheets tear easily for quick handling of messes.",
+        "HIGHLY ABSORBENT: 2X more absorbent than leading ordinary brands.",
+        "AWARD-WINNING PERFORMANCE: Most awarded paper towel brand for 8 years.",
+        "DURABLE DIAMOND TEXTURE: Ensures strength for tough cleaning tasks."
       ],
-      "seo_description": "Discover Bounty Paper Towels Quick Size for effective cleaning and absorbency.",
-      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81nkuc6FJSL._AC_SL1500_.jpg",
+      "seo_description": "Bounty Paper Towels Quick Size offer superior absorbency and strength for efficient cleaning.",
+      "image_url": "https://m.media-amazon.com/images/I/81nkuc6FJSL._AC_SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81nkuc6FJSL._AC_SL1500_.jpg"
+        "https://m.media-amazon.com/images/I/81nkuc6FJSL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/81Bcz0-RlXL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/81XPp2yg9wL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/81P6QhIYawL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/911AC9l0KsL._AC_SL1500_.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Bounty-Quick-Size-Paper-Towels-Family/dp/B079VP6DH5?_encoding=UTF8&fpw=new&fpl=fresh&pd_rd_w=uty0w&content-id=amzn1.sym.02225398-0dd4-4a8b-b8ea-134be3242c82&pf_rd_p=02225398-0dd4-4a8b-b8ea-134be3242c82&pf_rd_r=JQFJ7TFDWFRPJ2P1CQ5V&pd_rd_wg=LhygR&pd_rd_r=b75aa0df-4ead-4548-a668-47ec011993cd&pd_rd_i=B079VP6DH5&th=1&linkCode=ll2&tag=productsbroth-20&linkId=b45db24b15396cc7aacb1e78eaaeb16c&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
-      "image_status": "blocked",
-      "image_source": "source",
+      "image_status": "ok",
+      "image_source": "agent",
       "source_fingerprint": "bc69b416",
-      "enriched_at": "2027-01-01T09:31:09.593Z"
+      "enriched_at": "2027-01-01T14:04:03.249Z"
     },
     {
       "id": "B09BWFX1L6",
@@ -489,93 +532,116 @@
       "title": "Amazon Basics 2-Ply Flex-Sheets Paper Towels",
       "category": "Home & Kitchen",
       "description": "Reliable absorbency and strength for everyday cleaning tasks.",
-      "long_description": "Amazon Basics 2-Ply Flex-Sheets Paper Towels are designed for effective cleaning with their strong absorbency. Each roll contains 150 sheets, making them a practical choice for various household tasks.\n\nWith 12 rolls equating to 40 regular rolls, these paper towels provide long-lasting performance. Ideal for spills and messes, they ensure you have the right amount of absorbent material on hand whenever you need it.",
+      "long_description": "Amazon Basics 2-Ply Flex-Sheets Paper Towels are designed for effective cleaning, offering 150 sheets per roll and a total of 1,800 sheets. Each roll is equivalent to 3.33 regular rolls, ensuring long-lasting performance for all your cleaning needs.\n\nMade with FSC-certified materials, these paper towels are not only durable but also environmentally responsible. The flex-sheets allow you to select the perfect size for any task, helping you waste less and save more while maintaining a clean home.",
       "highlights": [
-        "2-ply construction for enhanced strength",
-        "Each roll equals 3.33 regular rolls",
-        "150 sheets per roll for extended use",
-        "Reliable absorbency for everyday cleaning",
-        "Versatile for various household tasks"
+        "12 rolls with 150 sheets each, totaling 1,800 sheets",
+        "Perfect for everyday messes at an affordable value",
+        "Made from FSC-certified materials for eco-friendliness",
+        "Flex-sheets let you choose the size you need",
+        "An effective solution for all your cleaning tasks"
       ],
-      "seo_description": "Discover Amazon Basics 2-Ply Flex-Sheets Paper Towels for reliable cleaning.",
-      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71v-pTar1AL._AC_SL1500_.jpg",
+      "seo_description": "Discover Amazon Basics 2-Ply Flex-Sheets Paper Towels for effective cleaning.",
+      "image_url": "https://m.media-amazon.com/images/I/71v-pTar1AL._AC_SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71v-pTar1AL._AC_SL1500_.jpg"
+        "https://m.media-amazon.com/images/I/71v-pTar1AL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/718yGJY9uHL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/81R13exzdFL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/71MlUtjuHPL._AC_SL1500_.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Amazon-Basics-Ply-Paper-Towel/dp/B09BWFX1L6?_encoding=UTF8&fpw=new&fpl=fresh&pd_rd_w=uty0w&content-id=amzn1.sym.02225398-0dd4-4a8b-b8ea-134be3242c82&pf_rd_p=02225398-0dd4-4a8b-b8ea-134be3242c82&pf_rd_r=JQFJ7TFDWFRPJ2P1CQ5V&pd_rd_wg=LhygR&pd_rd_r=b75aa0df-4ead-4548-a668-47ec011993cd&pd_rd_i=B09BWFX1L6&th=1&linkCode=ll2&tag=productsbroth-20&linkId=041d6191196b8eb96202555846ae8911&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
-      "image_status": "blocked",
-      "image_source": "source",
+      "image_status": "ok",
+      "image_source": "agent",
       "source_fingerprint": "215359e7",
-      "enriched_at": "2027-01-01T09:31:09.593Z"
+      "enriched_at": "2027-01-01T14:04:03.249Z"
     },
     {
       "id": "B08YLTCDTN",
       "name": "Nature’s Bounty Zinc 50mg Caplets, Immune Support, 250 ct",
       "title": "Nature’s Bounty Zinc 50mg Caplets, Immune Support, 250 ct",
       "category": "Health & Personal Care",
-      "description": "Nature’s Bounty Zinc 50mg Caplets provide essential immune support. Each caplet contains 50mg of zinc, helping to maintain a healthy immune system and overall wellness.",
-      "long_description": "",
-      "highlights": [],
-      "seo_description": "Nature’s Bounty Zinc 50mg Caplets provide essential immune support. Each caplet contains 50mg of zinc, helping to maintain a healthy immune system and…",
-      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Nrr4+GkCL._AC_SL1500_.jpg",
+      "description": "Support your immune system with Nature’s Bounty Zinc 50mg Caplets, featuring 250 caplets for overall wellness.",
+      "long_description": "Nature’s Bounty Zinc 50mg Caplets are designed to provide essential immune support. Each caplet delivers 50mg of zinc, which is crucial for maintaining a healthy immune system and overall wellness.\n\nAs the Number 1 brand for zinc supplements, Nature’s Bounty is dedicated to quality and scientific research. These gluten-free and vegetarian-friendly caplets also function as antioxidants, promoting overall health and vitality.",
+      "highlights": [
+        "Potent immune support with 50mg of zinc per caplet",
+        "Number 1 brand for zinc supplements",
+        "Functions as an antioxidant for health",
+        "Gluten-free and sugar-free formula",
+        "No artificial flavors or sweeteners",
+        "Suitable for vegetarians"
+      ],
+      "seo_description": "Nature’s Bounty Zinc 50mg Caplets support immune health and overall wellness.",
+      "image_url": "https://m.media-amazon.com/images/I/71sYgUL7KzL._AC_SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Nrr4+GkCL._AC_SL1500_.jpg"
+        "https://m.media-amazon.com/images/I/71sYgUL7KzL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/7119YNl4NcL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/71fr2gian4L._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/81tkrm4xosL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/81F7yUV98BL._AC_SL1500_.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Natures-Bounty-Zinc-Caplets/dp/B08YLTCDTN?_encoding=UTF8&fpw=new&fpl=fresh&pf_rd_p=6c849c26-172c-4122-816d-140241cfe6ce&pf_rd_r=JQFJ7TFDWFRPJ2P1CQ5V&th=1&linkCode=ll2&tag=productsbroth-20&linkId=a061c2485a561d8bcef53e510b1d28ed&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
-      "image_status": "blocked",
-      "image_source": "source",
+      "image_status": "ok",
+      "image_source": "agent",
       "source_fingerprint": "4ce431f8",
-      "enriched_at": "2027-01-01T09:31:09.593Z"
+      "enriched_at": "2027-01-01T14:04:03.249Z"
     },
     {
       "id": "B09QS1GGF8",
       "name": "Got2B Glued Styling Spiking Hair Gel, 6 oz tubes - 2 + Travel 1.25 oz tube",
-      "title": "Got2B Glued Styling Spiking Hair Gel Set",
+      "title": "Got2B Glued Styling Spiking Hair Gel - 2 x 6 oz + Travel 1.25 oz",
       "category": "Beauty",
-      "description": "Achieve strong hold for creative hairstyles with this gel set.",
-      "long_description": "Got2B Glued Styling Spiking Hair Gel is designed for those who want their hairstyles to stay in place all day. This set includes two 6 oz tubes and a convenient travel-sized 1.25 oz tube, ideal for styling on the go.\n\nWhether you're creating spikes, slicks, or any unique look, this gel provides a strong hold that lasts. Perfect for everyday use or special occasions, it ensures your style remains intact wherever you are.",
+      "description": "Achieve creative hairstyles with Got2B Glued Styling Spiking Hair Gel. This set includes two 6 oz tubes and a travel-sized 1.25 oz tube for styling on the go.",
+      "long_description": "Got2B Glued Styling Spiking Hair Gel offers a strong hold for your most creative hairstyles. With this set, you receive two 6 oz tubes and a convenient 1.25 oz travel tube, ensuring you can style anywhere.\n\nThis hair gel is designed for versatility, allowing you to create everything from stiff spikes to a messy, unstructured look. Its water-resistant formula and wind-tunnel tested performance guarantee that your style stays intact in any condition.",
       "highlights": [
-        "Strong hold for creative hairstyles",
-        "Includes two 6 oz tubes",
-        "Travel-sized 1.25 oz tube included",
-        "Perfect for on-the-go styling",
-        "Ideal for spikes and slicks"
+        "SCREAMING HOLD: Create stiff, stand up spikes or an unstructured look",
+        "WATER RESISTANT: Delivers hold so strong, your style will last",
+        "WIND-TUNNEL TESTED: Withstands intense conditions including wind",
+        "USE FOR: Screaming hold; spike, grip, chunk",
+        "IN THE Envelope: Two 6 oz tubes + one 1.25 oz Travel Size included"
       ],
-      "seo_description": "Strong hold styling gel set with travel tube for creative hairstyles.",
-      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71PfJ1y5jSL._SL1500_.jpg",
+      "seo_description": "Got2B Glued Styling Spiking Hair Gel offers strong hold for creative hairstyles.",
+      "image_url": "https://m.media-amazon.com/images/I/71PfJ1y5jSL._SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71PfJ1y5jSL._SL1500_.jpg"
+        "https://m.media-amazon.com/images/I/71PfJ1y5jSL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/81FKVBnanZL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/91Iu6bAFJkL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/81uXtcI1iEL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/81rIQrhdtLL._SL1500_.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Got2B-Glued-Styling-Spiking-Hair/dp/B09QS1GGF8?_encoding=UTF8&fpw=new&fpl=fresh&pd_rd_w=gRkoh&content-id=amzn1.sym.b2deeb75-27d7-4bf5-a778-8e55ada0d7b0&pf_rd_p=b2deeb75-27d7-4bf5-a778-8e55ada0d7b0&pf_rd_r=JQFJ7TFDWFRPJ2P1CQ5V&pd_rd_wg=LhygR&pd_rd_r=b75aa0df-4ead-4548-a668-47ec011993cd&pd_rd_i=B09QS1GGF8&th=1&linkCode=ll2&tag=productsbroth-20&linkId=f8b85d1dc5fcb7f410fcb41f67016bfd&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
-      "image_status": "blocked",
-      "image_source": "source",
+      "image_status": "ok",
+      "image_source": "agent",
       "source_fingerprint": "4852af48",
-      "enriched_at": "2027-01-01T09:31:09.593Z"
+      "enriched_at": "2027-01-01T14:04:03.249Z"
     },
     {
       "id": "B0CNJ48DND",
       "name": "Old Spice Body Wash for Men, Long-Lasting Swagger Scent, 24 fl oz Pack of 2",
-      "title": "Old Spice Body Wash for Men, Swagger Scent, 24 fl oz",
+      "title": "Old Spice Body Wash for Men, Swagger Scent, 24 fl oz Pack of 2",
       "category": "Health & Personal Care",
-      "description": "Experience the refreshing scent of Old Spice Body Wash for Men, designed for long-lasting freshness.",
-      "long_description": "Old Spice Body Wash for Men delivers a bold and invigorating swagger scent that keeps you feeling fresh throughout the day. This pack includes two 24 fl oz bottles, ensuring you have plenty of body wash to keep your skin clean and revitalized.\n\nFormulated for men, this body wash not only cleanses but also refreshes your skin, making it an essential part of your daily grooming routine. Enjoy the confidence that comes with a long-lasting fragrance that leaves you feeling ready to take on the day.",
+      "description": "Experience long-lasting freshness with Old Spice Body Wash for Men in a Swagger scent. This pack includes two 24 fl oz bottles for ultimate cleanliness.",
+      "long_description": "Old Spice Body Wash for Men delivers a refreshing and invigorating cleanse while leaving a long-lasting swagger scent. Each bottle contains 24 fl oz of rich lather, perfect for maintaining that just-showered freshness all day.\n\nWith notes of cedarwood, apple, and fresh herbs, this body wash exudes confidence and charisma. Ideal for any social scenario, it helps you unleash your inner swag while keeping your skin clean and refreshed.",
       "highlights": [
-        "Long-lasting swagger scent for all-day freshness",
-        "Includes two 24 fl oz bottles",
-        "Cleanses and refreshes skin effectively",
-        "Perfect for daily grooming routine",
-        "Bold fragrance designed for men"
+        "LASTING SIGNATURE SCENT for a unique aroma experience.",
+        "24/7 SHOWER FRESH feeling from morning to night.",
+        "REFRESHING LATHER that deeply cleanses your skin.",
+        "SCENT OF CEDARWOOD, apple, and fresh herbs.",
+        "UNLEASH YOUR INNER SWAG with iconic confidence.",
+        "OLD SPICE offers diverse products for all-day freshness."
       ],
-      "seo_description": "Discover Old Spice Body Wash for Men with a long-lasting swagger scent.",
-      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81A9ZKyT5rL._SL1500_.jpg",
+      "seo_description": "Old Spice Body Wash for Men offers a long-lasting swagger scent in a pack of 2.",
+      "image_url": "https://m.media-amazon.com/images/I/81A9ZKyT5rL._SL1500_.jpg",
       "images": [
-        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81A9ZKyT5rL._SL1500_.jpg"
+        "https://m.media-amazon.com/images/I/81A9ZKyT5rL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/91DsSXd67LL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/81zUmFxksiL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/81vEgM2VmZL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/8179CKdVOoL._SL1500_.jpg"
       ],
       "affiliate_link": "https://www.amazon.com/Old-Spice-Collection-Swagger-Cedarwood/dp/B0CNJ48DND?_encoding=UTF8&fpw=new&fpl=fresh&pd_rd_w=gRkoh&content-id=amzn1.sym.b2deeb75-27d7-4bf5-a778-8e55ada0d7b0&pf_rd_p=b2deeb75-27d7-4bf5-a778-8e55ada0d7b0&pf_rd_r=JQFJ7TFDWFRPJ2P1CQ5V&pd_rd_wg=LhygR&pd_rd_r=b75aa0df-4ead-4548-a668-47ec011993cd&pd_rd_i=B0CNJ48DND&th=1&linkCode=ll2&tag=productsbroth-20&linkId=7e4b25939798fe05e6a3d3de87439c0f&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
-      "image_status": "blocked",
-      "image_source": "source",
+      "image_status": "ok",
+      "image_source": "agent",
       "source_fingerprint": "61e08d46",
-      "enriched_at": "2027-01-01T09:31:09.593Z"
+      "enriched_at": "2027-01-01T14:04:03.249Z"
     }
   ]
 }
