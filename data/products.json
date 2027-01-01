@@ -1,0 +1,87 @@
+{
+  "generated_at": "2027-01-01T05:42:42.442Z",
+  "source": "amazon-affiliate.json",
+  "products": [
+    {
+      "id": "B0H5PZVSJM",
+      "name": "Chevara Women’s Fringe Faux Suede Jacket Vintage Lapel Collar Moto Coat Long Sleeve Button Down Crop Tassel Outerwear",
+      "title": "Chevara Women’s Fringe Faux Suede Jacket",
+      "category": "Clothing",
+      "description": "Elevate your style with this chic faux suede jacket featuring a vintage lapel collar.",
+      "long_description": "This Chevara Women’s Fringe Faux Suede Jacket combines timeless style with modern flair. The vintage lapel collar and long sleeves make it perfect for both casual outings and dressed-up occasions.\n\nWith its button-down front and stylish tassel details, this crop outerwear piece adds a unique touch to any outfit. Embrace comfort and elegance with this versatile jacket that complements your wardrobe effortlessly.",
+      "highlights": [],
+      "seo_description": "",
+      "image_url": "https://m.media-amazon.com/images/I/71zvKM06hSL._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/71zvKM06hSL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/81vhH5rVVhL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/71wOsDaGYkL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/81yty8+p4-L._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/711gQ3XhqbL._AC_SL1500_.jpg"
+      ],
+      "affiliate_link": "https://www.amazon.com/Chevara-Womens-Vintage-Outerwear-0394-Khaki-M-CW/dp/B0H5PZVSJM?pf_rd_p=152eabe6-0d41-4dda-a93d-1fc524ad4246&pf_rd_r=KZP2K71B15997XB459MM&sr=1-1-7a5b8ddc-4cbb-4483-a273-c16deded8af7&th=1&psc=1&linkCode=ll2&tag=productsbroth-20&linkId=b8b6a27b61c18e1ccebd9e81799d85e8&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
+      "image_status": "ok",
+      "image_source": "agent",
+      "source_fingerprint": "5662ea1",
+      "enriched_at": "2027-01-01T05:42:42.442Z"
+    },
+    {
+      "id": "B0H2TVRRZ4",
+      "name": "Women Mid Long Pea Coat, Faux Fur Lapel Collar Trench Coat with Belt",
+      "title": "Women Mid Long Pea Coat with Faux Fur Lapel Collar",
+      "category": "Clothing",
+      "description": "Elevate your style with this chic mid-length pea coat featuring a faux fur lapel.",
+      "long_description": "This stylish pea coat combines a classic design with modern flair, featuring a luxurious faux fur lapel collar. The included belt allows for a customizable fit, making it perfect for any occasion.\n\nCrafted for both comfort and elegance, this trench coat is ideal for layering over your favorite outfits. Stay warm and fashionable during the colder months with this versatile piece that complements any wardrobe.",
+      "highlights": [
+        "Stylish mid-length design for a trendy look",
+        "Luxurious faux fur lapel for added elegance",
+        "Belted waist for a customizable fit",
+        "Perfect for layering in colder weather",
+        "Ideal for casual and formal occasions"
+      ],
+      "seo_description": "Chic mid-length pea coat with faux fur lapel collar for stylish warmth.",
+      "image_url": "https://m.media-amazon.com/images/I/71N5tpgRsrL._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/71N5tpgRsrL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/81issM5ycDL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/71wM6mCl8TL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/710HMH80UfL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/71cvINy-I3L._AC_SL1500_.jpg"
+      ],
+      "affiliate_link": "https://www.amazon.com/Pea-Coat-Elegant-Breasted-Overcoat/dp/B0H2TVRRZ4?pf_rd_p=b08bf2c9-6d6b-4539-92c5-7b991413281e&pf_rd_r=KZP2K71B15997XB459MM&sr=1-1-e2ef80a6-5230-4a81-b475-dbe3bf29df72&th=1&psc=1&linkCode=ll2&tag=productsbroth-20&linkId=f18c4359cb7b6fcc02866e2c27008c15&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
+      "image_status": "ok",
+      "image_source": "agent",
+      "source_fingerprint": "cef61e2c",
+      "enriched_at": "2027-01-01T05:42:42.442Z"
+    },
+    {
+      "id": "B0CD1JTBSC",
+      "name": "Meta Quest 3 512GB | VR Headset — Golf+ Included — Tee Off in VR",
+      "title": "Meta Quest 3 512GB | VR Headset — Golf+ Included",
+      "category": "Electronics",
+      "description": "Immerse yourself in virtual reality with the Meta Quest 3 VR headset featuring 512GB storage and the Golf+ game.",
+      "long_description": "The Meta Quest 3 VR headset offers an unparalleled virtual reality experience with its 512GB storage, allowing you to enjoy a wide range of games and applications. Included is the Golf+ game, where you can tee off at TPC Sawgrass and enjoy realistic golfing in a stunning virtual environment.\n\nWith nearly 30% increase in resolution and 2X graphical processing power, the headset delivers sharp graphics and smooth gameplay. Enjoy the freedom of wireless play, blending virtual objects with your physical space for an immersive experience that lasts over 2 hours on a single charge.",
+      "highlights": [
+        "GOLF+ — Play at TPC Sawgrass with 1,800 in-game credits.",
+        "HOW TO REDEEM — Pair with the Meta Horizon app to claim GOLF+.",
+        "NEARLY 30% LEAP IN RESOLUTION — Enjoy breathtaking 4K+ Infinite Display.",
+        "NO WIRES, MORE FUN — Game untethered in immersive worlds.",
+        "2X GRAPHICAL PROCESSING POWER — Experience lightning-fast load times.",
+        "2+ HOURS OF BATTERY LIFE — Charge less and play longer."
+      ],
+      "seo_description": "",
+      "image_url": "https://m.media-amazon.com/images/I/61o-aqKthrL._SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/61o-aqKthrL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/71NFvxsZWLL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/71gnGoxIecL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/712gwMbtysL._SL1500_.jpg"
+      ],
+      "affiliate_link": "https://www.amazon.com/Meta-Quest-512GB-Virtual-Reality/dp/B0CD1JTBSC?pf_rd_p=67f77f5c-4f1e-475c-afe8-31dfef3ea24b&pf_rd_r=KZP2K71B15997XB459MM&sr=1-2-7650bff5-552a-4762-99e7-e30169560afb&th=1&linkCode=ll2&tag=productsbroth-20&linkId=2e7122724ec398197fca1fae847bbeca&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
+      "image_status": "ok",
+      "image_source": "agent",
+      "source_fingerprint": "187e525d",
+      "enriched_at": "2027-01-01T05:42:42.442Z"
+    }
+  ]
+}
