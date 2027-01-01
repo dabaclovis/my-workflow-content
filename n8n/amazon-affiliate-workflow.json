@@ -1,5 +1,5 @@
 {
-  "name": "Amazon Affiliate Storefront: Daily Refresh",
+  "name": "ProductsBroth · Daily Refresh",
   "nodes": [
     {
       "id": "note-overview",
@@ -7,14 +7,14 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        0,
-        -40
+        -60,
+        -320
       ],
       "parameters": {
-        "width": 760,
-        "height": 260,
+        "width": 900,
+        "height": 330,
         "color": 5,
-        "content": "## Amazon affiliate storefront: daily refresh\n**Every day at 9:00** this workflow:\n1. Reads `amazon-affiliate.json` from `dabaclovis/my-workflow-content` (main)\n2. Skips products that are already enriched and unchanged\n3. **Image Agent**: picks the best hi-res photos from the Amazon product page\n4. **Detail Agent**: writes the detail-page copy (title, summary, highlights)\n5. Pushes `data/products.json` to GitHub. Netlify redeploys and the site picks it up.\n\nSetup: attach your **GitHub** (repo scope) and **OpenAI** credentials, then set the workflow timezone in Settings."
+        "content": "## ProductsBroth · daily refresh (9:00)\n1. Reads your **amazon-affiliate.json** and yesterday's **data/products.json** from GitHub\n2. Only **new / changed / previously blocked** products continue (saves Amazon requests + OpenAI cost)\n3. Per product: fetch the Amazon page → **Image Agent** looks at the photos and picks the hero + gallery → **Detail Agent** writes the page copy\n4. Commits **data/products.json** only if something changed → Netlify rebuilds pages + sitemap\n5. Sends a **Telegram** summary\n\n**Setup:** edit the **Settings** node (Telegram chat ID), attach GitHub / OpenAI / Telegram credentials, set Settings → Timezone, and pick the \"Error alert\" workflow under Settings → Error workflow."
       }
     },
     {
@@ -23,7 +23,7 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
-        240,
+        0,
         300
       ],
       "parameters": {
@@ -38,16 +38,29 @@
       }
     },
     {
+      "id": "settings",
+      "name": "Settings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "jsCode": "// ✏️ Edit these values in n8n (no need to regenerate the workflow).\nconst owner = 'dabaclovis';\nconst repo = 'my-workflow-content';\nconst branch = 'main';\nconst sourceFile = 'amazon-affiliate.json';   // the file you edit by hand\nconst outputFile = 'data/products.json';      // written by this workflow, read by the website\nconst telegramChatId = 'YOUR_TELEGRAM_CHAT_ID';\nconst maxVisionImages = 6;                     // photos the Image Agent looks at per product\n\nconst api = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/';\nreturn [{ json: {\n  owner, repo, branch, sourceFile, outputFile, telegramChatId, maxVisionImages,\n  sourceUrl: api + sourceFile + '?ref=' + branch,\n  outputUrl: api + outputFile + '?ref=' + branch,\n  outputPutUrl: api + outputFile,\n} }];"
+      }
+    },
+    {
       "id": "fetch-source",
       "name": "Fetch source JSON",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        480,
+        440,
         300
       ],
       "parameters": {
-        "url": "https://api.github.com/repos/dabaclovis/my-workflow-content/contents/amazon-affiliate.json?ref=main",
+        "url": "={{ $('Settings').first().json.sourceUrl }}",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "githubApi",
         "sendHeaders": true,
@@ -84,11 +97,11 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        720,
+        660,
         300
       ],
       "parameters": {
-        "url": "https://api.github.com/repos/dabaclovis/my-workflow-content/contents/data/products.json?ref=main",
+        "url": "={{ $('Settings').first().json.outputUrl }}",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "githubApi",
         "sendHeaders": true,
@@ -128,11 +141,11 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        960,
+        880,
         300
       ],
       "parameters": {
-        "jsCode": "const asinFrom = (u) => { const m = String(u || '').match(/\\/(?:dp|gp\\/product)\\/([A-Z0-9]{10})(?=[\\/?#]|$)/i); return m ? m[1].toUpperCase() : null; };\nconst productId = (p, index) => String(p.id || asinFrom(p.affiliate_link) || asinFrom(p.url) || ('item-' + (index + 1)));\nconst fingerprint = (p) => {\n  const s = JSON.stringify([p.name, p.url, p.image_url, p.description, p.category, p.affiliate_link]);\n  let h = 5381;\n  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;\n  return (h >>> 0).toString(16);\n};\nconst readPrevious = () => {\n  const existing = $('Get existing products.json').first().json || {};\n  if (!existing.content) return { products: [], sha: null };\n  try {\n    const doc = JSON.parse(Buffer.from(existing.content, 'base64').toString('utf8'));\n    return { products: Array.isArray(doc.products) ? doc.products : [], sha: existing.sha || null };\n  } catch (e) { return { products: [], sha: existing.sha || null }; }\n};\n\n// Decide which products need the agents. Unchanged, already-enriched products are skipped,\n// so Amazon is only scraped for new/changed items (or ones whose image lookup failed before).\nconst source = $('Fetch source JSON').first().json;\nconst prevById = new Map(readPrevious().products.map((p) => [p.id, p]));\n\nconst todo = [];\n(source.products || []).forEach((p, index) => {\n  const id = productId(p, index);\n  const fp = fingerprint(p);\n  const prev = prevById.get(id);\n  const fresh = prev && prev.source_fingerprint === fp && prev.image_status === 'ok';\n  if (fresh) return;\n  const pageUrl = /^[A-Z0-9]{10}$/.test(id) ? 'https://www.amazon.com/dp/' + id : p.url;\n  todo.push({ json: { index, id, fingerprint: fp, pageUrl, product: p } });\n});\n\nreturn todo.length ? todo : [{ json: { skip: true } }];"
+        "jsCode": "const asinFrom = (u) => { const m = String(u || '').match(/\\/(?:dp|gp\\/product)\\/([A-Z0-9]{10})(?=[\\/?#]|$)/i); return m ? m[1].toUpperCase() : null; };\nconst productId = (p, index) => String(p.id || asinFrom(p.affiliate_link) || asinFrom(p.url) || ('item-' + (index + 1)));\nconst fingerprint = (p) => {\n  const s = JSON.stringify([p.name, p.url, p.image_url, p.description, p.category, p.affiliate_link]);\n  let h = 5381;\n  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;\n  return (h >>> 0).toString(16);\n};\nconst readPrevious = () => {\n  const existing = $('Get existing products.json').first().json || {};\n  if (!existing.content) return { products: [], sha: existing.sha || null };\n  try {\n    const doc = JSON.parse(Buffer.from(existing.content, 'base64').toString('utf8'));\n    return { products: Array.isArray(doc.products) ? doc.products : [], sha: existing.sha || null };\n  } catch (e) { return { products: [], sha: existing.sha || null }; }\n};\n\n// Only new, changed, or previously-blocked products go to the agents.\n// Everything else is reused from yesterday's data/products.json (no Amazon requests, no OpenAI cost).\nconst source = $('Fetch source JSON').first().json;\nconst prevById = new Map(readPrevious().products.map((p) => [p.id, p]));\n\nconst todo = [];\n(source.products || []).forEach((p, index) => {\n  const id = productId(p, index);\n  const fp = fingerprint(p);\n  const prev = prevById.get(id);\n  let reason = null;\n  if (!prev) reason = 'new';\n  else if (prev.source_fingerprint !== fp) reason = 'changed';\n  else if (prev.image_status !== 'ok') reason = 'retry';\n  if (!reason) return;\n  const pageUrl = /^[A-Z0-9]{10}$/.test(id) ? 'https://www.amazon.com/dp/' + id : (p.affiliate_link || p.url);\n  todo.push({ json: { index, id, fingerprint: fp, reason, pageUrl, product: p } });\n});\n\nreturn todo.length ? todo : [{ json: { skip: true } }];"
       }
     },
     {
@@ -141,7 +154,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1200,
+        1100,
         300
       ],
       "parameters": {
@@ -154,12 +167,12 @@
           },
           "conditions": [
             {
-              "id": "skip-check",
-              "leftValue": "={{ $json.skip === true }}",
+              "id": "if-todo-c",
+              "leftValue": "={{ $json.skip !== true }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
-                "operation": "false",
+                "operation": "true",
                 "singleValue": true
               }
             }
@@ -170,13 +183,27 @@
       }
     },
     {
+      "id": "loop",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1320,
+        300
+      ],
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      }
+    },
+    {
       "id": "fetch-amazon",
       "name": "Fetch Amazon page",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1440,
-        200
+        1540,
+        80
       ],
       "parameters": {
         "url": "={{ $json.pageUrl }}",
@@ -198,13 +225,7 @@
           ]
         },
         "options": {
-          "batching": {
-            "batch": {
-              "batchSize": 1,
-              "batchInterval": 4000
-            }
-          },
-          "timeout": 20000,
+          "timeout": 25000,
           "response": {
             "response": {
               "neverError": true,
@@ -223,11 +244,95 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1680,
-        200
+        1760,
+        80
       ],
       "parameters": {
-        "jsCode": "// Pull only the useful bits out of the Amazon HTML so the agents get a small, clean input.\nconst planned = $('Plan enrichment').all();\n\nconst decode = (s) => s.replace(/&quot;/g, '\"').replace(/&#39;/g, \"'\").replace(/&amp;/g, '&');\nconst strip = (s) => decode(s.replace(/<[^>]+>/g, ' ')).replace(/\\s+/g, ' ').trim();\n\nreturn $input.all().map((item, i) => {\n  const src = planned[i].json;\n  const html = typeof item.json.html === 'string' ? item.json.html : '';\n  const blocked = html.length < 5000 || /captcha|Robot Check|api-services-support@amazon\\.com/i.test(html);\n\n  const images = new Set();\n  const add = (u) => { if (u && /^https:\\/\\/m\\.media-amazon\\.com\\/images\\/I\\//.test(u)) images.add(u); };\n  let pageTitle = '';\n  let bullets = [];\n\n  if (!blocked) {\n    for (const m of html.matchAll(/\"hiRes\":\"(https:[^\"]+)\"/g)) add(m[1]);\n    for (const m of html.matchAll(/data-old-hires=\"(https:[^\"]+)\"/g)) add(m[1]);\n    const dyn = html.match(/data-a-dynamic-image=\"([^\"]+)\"/);\n    if (dyn) { try { Object.keys(JSON.parse(decode(dyn[1]))).forEach(add); } catch (e) {} }\n    for (const m of html.matchAll(/\"large\":\"(https:[^\"]+)\"/g)) add(m[1]);\n    const og = html.match(/<meta[^>]+property=\"og:image\"[^>]+content=\"([^\"]+)\"/i);\n    if (og) add(og[1]);\n\n    const t = html.match(/id=\"productTitle\"[^>]*>([\\s\\S]*?)<\\/span>/);\n    pageTitle = t ? strip(t[1]) : '';\n    const block = (html.match(/id=\"feature-bullets\"[\\s\\S]*?<\\/ul>/) || [''])[0];\n    bullets = [...block.matchAll(/<span class=\"a-list-item\">([\\s\\S]*?)<\\/span>/g)]\n      .map((m) => strip(m[1])).filter((b) => b.length > 3).slice(0, 8);\n  }\n\n  return { json: { ...src, blocked, pageTitle, bullets, imageCandidates: [...images].slice(0, 20) } };\n});"
+        "jsCode": "// Shrink the ~2 MB Amazon page down to the facts the agents need.\nconst ctx = $('Loop Over Items').first().json;\nconst settings = $('Settings').first().json;\nconst res = $input.first().json || {};\nconst html = typeof res.html === 'string' ? res.html : '';\nconst blocked = html.length < 5000 || /captcha|Robot Check|api-services-support@amazon\\.com/i.test(html);\n\nconst decode = (s) => s.replace(/&quot;/g, '\"').replace(/&#39;/g, \"'\").replace(/&amp;/g, '&');\nconst strip = (s) => decode(s.replace(/<[^>]+>/g, ' ')).replace(/\\s+/g, ' ').trim();\nconst imageId = (u) => { const m = String(u).match(/\\/images\\/I\\/([A-Za-z0-9+%-]+)\\./); return m ? m[1] : null; };\n\n// Collect photo URLs in priority order (hiRes first); keep one URL per photo ID.\nconst byId = new Map();\nconst add = (u) => {\n  if (!u || !/^https:\\/\\/m\\.media-amazon\\.com\\/images\\/I\\//.test(u)) return;\n  const id = imageId(u);\n  if (id && !byId.has(id)) byId.set(id, u);\n};\nlet pageTitle = '';\nlet bullets = [];\nif (!blocked) {\n  for (const m of html.matchAll(/\"hiRes\":\"(https:[^\"]+)\"/g)) add(m[1]);\n  for (const m of html.matchAll(/data-old-hires=\"(https:[^\"]+)\"/g)) add(m[1]);\n  const dyn = html.match(/data-a-dynamic-image=\"([^\"]+)\"/);\n  if (dyn) { try { Object.keys(JSON.parse(decode(dyn[1]))).forEach(add); } catch (e) {} }\n  for (const m of html.matchAll(/\"large\":\"(https:[^\"]+)\"/g)) add(m[1]);\n  const og = html.match(/<meta[^>]+property=\"og:image\"[^>]+content=\"([^\"]+)\"/i);\n  if (og) add(og[1]);\n\n  const t = html.match(/id=\"productTitle\"[^>]*>([\\s\\S]*?)<\\/span>/);\n  pageTitle = t ? strip(t[1]) : '';\n  const block = (html.match(/id=\"feature-bullets\"[\\s\\S]*?<\\/ul>/) || [''])[0];\n  bullets = [...block.matchAll(/<span class=\"a-list-item\">([\\s\\S]*?)<\\/span>/g)]\n    .map((m) => strip(m[1])).filter((b) => b.length > 3).slice(0, 8);\n}\n\nconst imageCandidates = [...byId.values()].slice(0, 20);\n// Small previews for the vision model (cheap); the website uses the full-size URL.\nconst visionCandidates = [...byId.entries()].slice(0, settings.maxVisionImages)\n  .map(([id, full]) => ({ full, preview: 'https://m.media-amazon.com/images/I/' + id + '._SL400_.jpg' }));\n\nreturn [{ json: { ...ctx, blocked, pageTitle, bullets, imageCandidates, visionCandidates } }];"
+      }
+    },
+    {
+      "id": "if-photos",
+      "name": "Has photos?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1980,
+        80
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "if-photos-c",
+              "leftValue": "={{ $json.visionCandidates.length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "split",
+      "name": "Split photos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2200,
+        -80
+      ],
+      "parameters": {
+        "jsCode": "// One item per preview photo → the next node downloads each as binary for the vision model.\nreturn $input.first().json.visionCandidates.map((c, i) => ({ json: { candidate: i, url: c.preview } }));"
+      }
+    },
+    {
+      "id": "download",
+      "name": "Download photo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2420,
+        -80
+      ],
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "bundle",
+      "name": "Bundle images",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        -80
+      ],
+      "parameters": {
+        "jsCode": "// Put the downloaded photos on ONE item (image_0, image_1, …) so the Image Agent sees them together.\n// visionMap[k] = which candidate the k-th attached photo is (failed downloads are skipped).\nconst ctx = $('Extract page data').first().json;\nconst binary = {};\nconst visionMap = [];\n$input.all().forEach((item, i) => {\n  if (item.binary && item.binary.data) {\n    binary['image_' + visionMap.length] = item.binary.data;\n    visionMap.push(i);\n  }\n});\nreturn [{ json: { ...ctx, visionMap, visionCount: visionMap.length }, binary }];"
       }
     },
     {
@@ -236,18 +341,20 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 1.7,
       "position": [
-        1920,
-        200
+        2860,
+        80
       ],
       "parameters": {
         "promptType": "define",
-        "text": "=Product: {{ $json.product.name }}\nCurrent image_url in the source file: {{ $json.product.image_url }}\nAmazon page reachable: {{ !$json.blocked }}\nImage candidates scraped from the Amazon product page:\n{{ JSON.stringify($json.imageCandidates, null, 2) }}",
+        "text": "=Product: {{ $json.product.name }}\nCategory: {{ $json.product.category }}\nPhotos attached: {{ $json.visionCount || 0 }}",
         "hasOutputParser": true,
         "options": {
-          "systemMessage": "You are the Image Agent for an Amazon affiliate storefront.\nYour job: choose the best product photos for the website from URLs scraped off the Amazon product page.\n\nRules:\n- Use ONLY URLs that appear in the candidate list or the current image_url. Never invent or edit URLs.\n- The same photo often appears at several sizes (same image ID before the first \".\"). Keep only the largest version (hiRes / _SL1500_ / _UL1500_ beat smaller ones).\n- primary_image: the clearest main product shot (usually the first hiRes image).\n- gallery: up to 5 distinct photos, primary_image first.\n- If the candidate list is empty (page blocked), return the current image_url as primary_image, an empty gallery and status \"fallback\".\n- Respond with JSON only."
+          "systemMessage": "You are the Image Agent for ProductsBroth, an Amazon affiliate storefront.\nYou are shown the product photos from the product's Amazon page, attached in order. Refer to them by position: the first attached photo is 0, the second is 1, and so on.\n\nChoose:\n- primary_index: the best hero photo for a product listing. The whole product is clearly visible, ideally on a plain or white background, with no text overlays. Never a size chart, infographic, packaging-only shot, or extreme close-up.\n- gallery_indices: up to 5 distinct, useful photos in the best display order, starting with primary_index. Skip size charts, near-duplicates and text-heavy infographics unless nothing else exists.\n\nIf no photos are attached, return primary_index -1 and an empty gallery_indices.\nOnly use positions of photos that are actually attached. Respond with JSON only.",
+          "passthroughBinaryImages": true
         }
       },
-      "onError": "continueRegularOutput"
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
     },
     {
       "id": "detail-agent",
@@ -255,18 +362,48 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 1.7,
       "position": [
-        2160,
-        200
+        3200,
+        80
       ],
       "parameters": {
         "promptType": "define",
-        "text": "=Write the detail page content for this product.\n\nSource name: {{ $('Extract page data').item.json.product.name }}\nAmazon page title: {{ $('Extract page data').item.json.pageTitle || 'n/a' }}\nCategory: {{ $('Extract page data').item.json.product.category }}\nExisting description: {{ $('Extract page data').item.json.product.description }}\nFeature bullets from Amazon (may be empty):\n{{ JSON.stringify($('Extract page data').item.json.bullets, null, 2) }}",
+        "text": "=Write the detail page content for this product.\n\nSource name: {{ $('Extract page data').first().json.product.name }}\nAmazon page title: {{ $('Extract page data').first().json.pageTitle || 'n/a' }}\nCategory: {{ $('Extract page data').first().json.product.category }}\nExisting description: {{ $('Extract page data').first().json.product.description }}\nFeature bullets from Amazon (may be empty):\n{{ JSON.stringify($('Extract page data').first().json.bullets, null, 2) }}",
         "hasOutputParser": true,
         "options": {
-          "systemMessage": "You are the Detail Page Agent for an Amazon affiliate storefront called ProductsBroth.\nWrite clear, trustworthy, conversion-focused copy for a product detail page.\n\nRules:\n- title: clean product title, max 70 characters. Keep brand and product type, drop keyword stuffing.\n- summary: 1–2 sentences, max 220 characters. Shown under the title on the landing page.\n- long_description: two short paragraphs separated by a blank line, max 120 words total.\n- highlights: 4–6 benefit-led bullet points, each max 90 characters.\n- seo_description: max 155 characters.\n- category: keep the provided category unless it is empty.\n- Use ONLY facts present in the inputs. Never invent materials, sizes, specs, ratings or reviews.\n- Never mention prices, discounts, deals, shipping promises, \"best\", or urgency (\"buy now\", \"limited\").\n- Never mention commissions or affiliate links. American English. Respond with JSON only."
+          "systemMessage": "You are the Detail Page Agent for ProductsBroth, an Amazon affiliate storefront.\nWrite clear, trustworthy, conversion-focused copy for a product detail page.\n\nRules:\n- title: clean product title, max 70 characters. Keep brand and product type, drop keyword stuffing.\n- summary: 1–2 sentences, max 220 characters. Shown under the title on the landing page.\n- long_description: two short paragraphs separated by a blank line, max 120 words total.\n- highlights: 4–6 benefit-led bullet points, each max 90 characters.\n- seo_description: max 155 characters.\n- Use ONLY facts present in the inputs. Never invent materials, sizes, specs, ratings or reviews.\n- Never mention prices, discounts, deals, shipping promises, \"best\", or urgency (\"buy now\", \"limited\").\n- Never mention commissions or affiliate links. American English. Respond with JSON only.",
+          "passthroughBinaryImages": false
         }
       },
-      "onError": "continueRegularOutput"
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "collect",
+      "name": "Collect result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3540,
+        80
+      ],
+      "parameters": {
+        "jsCode": "const clip = (s, max) => {\n  const t = String(s || '').replace(/\\s+/g, ' ').trim();\n  if (t.length <= max) return t;\n  return t.slice(0, max - 1).replace(/\\s+\\S*$/, '') + '…';\n};\n\n// Turn this product's agent outputs into one clean result and hand it back to the loop.\nconst ctx = $('Extract page data').first().json;\nconst imageOut = ($('Image Agent').first().json || {}).output || {};\nconst detailOut = ($input.first().json || {}).output || {};\n\n// Map the agent's picks (positions of attached photos) back to full-size URLs.\n// \"Bundle images\" only ran this iteration if there were candidates, so only read it then.\nconst attached = ctx.visionCandidates.length ? ($('Bundle images').first().json.visionMap || []) : [];\nconst pick = (k) => (Number.isInteger(k) && k >= 0 && k < attached.length) ? ctx.visionCandidates[attached[k]].full : null;\n\nlet images = [...new Set([pick(imageOut.primary_index), ...(Array.isArray(imageOut.gallery_indices) ? imageOut.gallery_indices : []).map(pick)].filter(Boolean))];\nlet imageSource = 'agent';\nif (!images.length && ctx.imageCandidates.length) {          // agent failed or skipped → Amazon's own order\n  images = ctx.imageCandidates.slice(0, 5);\n  imageSource = 'page-order';\n}\nconst imageStatus = ctx.blocked ? 'blocked' : (images.length ? 'ok' : 'fallback');\n\nconst p = ctx.product;\nconst highlights = (Array.isArray(detailOut.highlights) ? detailOut.highlights : [])\n  .map((h) => clip(h, 90)).filter(Boolean).slice(0, 6);\n\nreturn [{ json: {\n  id: ctx.id,\n  fingerprint: ctx.fingerprint,\n  reason: ctx.reason,\n  product: p,\n  blocked: ctx.blocked,\n  images: images.slice(0, 6),\n  imageStatus,\n  imageSource: images.length ? imageSource : 'source',\n  detail: {\n    title: clip(detailOut.title, 70),\n    summary: clip(detailOut.summary, 220),\n    long_description: String(detailOut.long_description || '').trim().slice(0, 1200),\n    highlights,\n    seo_description: clip(detailOut.seo_description, 155),\n  },\n  agentErrors: [($('Image Agent').first().json || {}).error, ($input.first().json || {}).error].filter(Boolean).map(String),\n} }];"
+      }
+    },
+    {
+      "id": "wait",
+      "name": "Pause 4s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3760,
+        80
+      ],
+      "parameters": {
+        "amount": 4,
+        "unit": "seconds"
+      },
+      "webhookId": "a7f1c2d4-5e6b-4c8d-9f10-2b3c4d5e6f70"
     },
     {
       "id": "build",
@@ -274,11 +411,11 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2400,
-        300
+        1760,
+        560
       ],
       "parameters": {
-        "jsCode": "const asinFrom = (u) => { const m = String(u || '').match(/\\/(?:dp|gp\\/product)\\/([A-Z0-9]{10})(?=[\\/?#]|$)/i); return m ? m[1].toUpperCase() : null; };\nconst productId = (p, index) => String(p.id || asinFrom(p.affiliate_link) || asinFrom(p.url) || ('item-' + (index + 1)));\nconst fingerprint = (p) => {\n  const s = JSON.stringify([p.name, p.url, p.image_url, p.description, p.category, p.affiliate_link]);\n  let h = 5381;\n  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;\n  return (h >>> 0).toString(16);\n};\nconst readPrevious = () => {\n  const existing = $('Get existing products.json').first().json || {};\n  if (!existing.content) return { products: [], sha: null };\n  try {\n    const doc = JSON.parse(Buffer.from(existing.content, 'base64').toString('utf8'));\n    return { products: Array.isArray(doc.products) ? doc.products : [], sha: existing.sha || null };\n  } catch (e) { return { products: [], sha: existing.sha || null }; }\n};\n\n// Merge agent output with the source file + previous data into the final data/products.json.\nconst source = $('Fetch source JSON').first().json;\nconst prevById = new Map(readPrevious().products.map((p) => [p.id, p]));\nconst isHttps = (u) => typeof u === 'string' && /^https:\\/\\//.test(u);\nconst now = new Date().toISOString();\n\nconst enriched = new Map();\nif ($('Extract page data').isExecuted) {\n  const pages = $('Extract page data').all();\n  const imageOut = $('Image Agent').all();\n  const detailOut = $('Detail Agent').all();\n\n  pages.forEach((pageItem, i) => {\n    const pg = pageItem.json;\n    const p = pg.product;\n    const img = (imageOut[i] && imageOut[i].json && imageOut[i].json.output) || {};\n    const d = (detailOut[i] && detailOut[i].json && detailOut[i].json.output) || {};\n\n    // Guardrail: only accept image URLs that were actually scraped (no hallucinated links).\n    const allowed = new Set([p.image_url, ...pg.imageCandidates]);\n    const gallery = [...new Set([img.primary_image, ...(Array.isArray(img.gallery) ? img.gallery : [])])]\n      .filter((u) => isHttps(u) && allowed.has(u));\n    const status = pg.blocked ? 'blocked' : (gallery.length && pg.imageCandidates.includes(gallery[0]) ? 'ok' : 'fallback');\n\n    enriched.set(pg.id, {\n      id: pg.id,\n      name: p.name,\n      title: (d.title || p.name || '').trim(),\n      category: (d.category || p.category || 'General').trim(),\n      description: (d.summary || p.description || '').trim(),\n      long_description: (d.long_description || '').trim(),\n      highlights: Array.isArray(d.highlights) ? d.highlights.map(String).slice(0, 6) : [],\n      seo_description: (d.seo_description || '').trim(),\n      image_url: gallery[0] || p.image_url || '',\n      images: gallery.slice(0, 6),\n      url: p.url,\n      affiliate_link: p.affiliate_link, // copied verbatim — the AI never touches tracking links\n      image_status: status,\n      source_fingerprint: pg.fingerprint,\n      enriched_at: now,\n    });\n  });\n}\n\nconst products = (source.products || []).map((p, index) => {\n  const id = productId(p, index);\n  const fp = fingerprint(p);\n  if (enriched.has(id)) return enriched.get(id);\n  const prev = prevById.get(id);\n  if (prev && prev.source_fingerprint === fp) return prev;\n  return {\n    id, name: p.name, title: p.name, category: p.category || 'General',\n    description: p.description || '', long_description: '', highlights: [], seo_description: '',\n    image_url: p.image_url || '', images: p.image_url ? [p.image_url] : [],\n    url: p.url, affiliate_link: p.affiliate_link,\n    image_status: 'pending', source_fingerprint: fp, enriched_at: null,\n  };\n});\n\nreturn [{ json: { generated_at: now, source: 'amazon-affiliate.json', products } }];"
+        "jsCode": "const asinFrom = (u) => { const m = String(u || '').match(/\\/(?:dp|gp\\/product)\\/([A-Z0-9]{10})(?=[\\/?#]|$)/i); return m ? m[1].toUpperCase() : null; };\nconst productId = (p, index) => String(p.id || asinFrom(p.affiliate_link) || asinFrom(p.url) || ('item-' + (index + 1)));\nconst fingerprint = (p) => {\n  const s = JSON.stringify([p.name, p.url, p.image_url, p.description, p.category, p.affiliate_link]);\n  let h = 5381;\n  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;\n  return (h >>> 0).toString(16);\n};\nconst readPrevious = () => {\n  const existing = $('Get existing products.json').first().json || {};\n  if (!existing.content) return { products: [], sha: existing.sha || null };\n  try {\n    const doc = JSON.parse(Buffer.from(existing.content, 'base64').toString('utf8'));\n    return { products: Array.isArray(doc.products) ? doc.products : [], sha: existing.sha || null };\n  } catch (e) { return { products: [], sha: existing.sha || null }; }\n};\n\n// Merge today's results with yesterday's file and your source file → the new data/products.json.\nconst source = $('Fetch source JSON').first().json;\nconst prevById = new Map(readPrevious().products.map((p) => [p.id, p]));\nconst results = new Map($input.all().map((i) => i.json).filter((r) => r && r.id && !r.skip).map((r) => [r.id, r]));\nconst now = new Date().toISOString();\n\nconst products = (source.products || []).map((p, index) => {\n  const id = productId(p, index);\n  const fp = fingerprint(p);\n  const prev = prevById.get(id);\n  const r = results.get(id);\n\n  if (r) {\n    // Amazon blocked us but we already have good data for this exact product → keep it, retry tomorrow.\n    if (r.blocked && prev && prev.source_fingerprint === fp) return Object.assign({}, prev, { image_status: 'blocked' });\n    const d = r.detail || {};\n    const images = r.images.length ? r.images : (p.image_url ? [p.image_url] : []);\n    return {\n      id,\n      name: p.name,\n      title: d.title || p.name,\n      category: p.category || 'General',\n      description: d.summary || p.description || '',\n      long_description: d.long_description || '',\n      highlights: d.highlights || [],\n      seo_description: d.seo_description || '',\n      image_url: images[0] || '',\n      images,\n      affiliate_link: p.affiliate_link,   // copied verbatim — the AI never touches tracking links\n      image_status: r.imageStatus,\n      image_source: r.imageSource,\n      source_fingerprint: fp,\n      enriched_at: now,\n    };\n  }\n  if (prev && prev.source_fingerprint === fp) return prev;\n  return {\n    id, name: p.name, title: p.name, category: p.category || 'General',\n    description: p.description || '', long_description: '', highlights: [], seo_description: '',\n    image_url: p.image_url || '', images: p.image_url ? [p.image_url] : [],\n    affiliate_link: p.affiliate_link,\n    image_status: 'pending', image_source: 'source', source_fingerprint: fp, enriched_at: null,\n  };\n});\n\nreturn [{ json: {\n  doc: { generated_at: now, source: $('Settings').first().json.sourceFile, products },\n  results: [...results.values()].map((r) => ({ id: r.id, name: r.product.name, reason: r.reason, imageStatus: r.imageStatus, agentErrors: r.agentErrors })),\n} }];"
       }
     },
     {
@@ -287,11 +424,45 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2640,
-        300
+        1980,
+        560
       ],
       "parameters": {
-        "jsCode": "const asinFrom = (u) => { const m = String(u || '').match(/\\/(?:dp|gp\\/product)\\/([A-Z0-9]{10})(?=[\\/?#]|$)/i); return m ? m[1].toUpperCase() : null; };\nconst productId = (p, index) => String(p.id || asinFrom(p.affiliate_link) || asinFrom(p.url) || ('item-' + (index + 1)));\nconst fingerprint = (p) => {\n  const s = JSON.stringify([p.name, p.url, p.image_url, p.description, p.category, p.affiliate_link]);\n  let h = 5381;\n  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;\n  return (h >>> 0).toString(16);\n};\nconst readPrevious = () => {\n  const existing = $('Get existing products.json').first().json || {};\n  if (!existing.content) return { products: [], sha: null };\n  try {\n    const doc = JSON.parse(Buffer.from(existing.content, 'base64').toString('utf8'));\n    return { products: Array.isArray(doc.products) ? doc.products : [], sha: existing.sha || null };\n  } catch (e) { return { products: [], sha: existing.sha || null }; }\n};\n\n// Only commit when product data actually changed — avoids a noisy commit every morning.\nconst next = $('Build products.json').first().json;\nconst prev = readPrevious();\nif (JSON.stringify(prev.products) === JSON.stringify(next.products)) return [];\n\nconst text = JSON.stringify(next, null, 2) + '\\n';\nconst body = {\n  message: 'chore(data): refresh products.json (' + next.products.length + ' products) [n8n]',\n  content: Buffer.from(text, 'utf8').toString('base64'),\n  branch: 'main',\n};\nif (prev.sha) body.sha = prev.sha;\nreturn [{ json: { body } }];"
+        "jsCode": "const asinFrom = (u) => { const m = String(u || '').match(/\\/(?:dp|gp\\/product)\\/([A-Z0-9]{10})(?=[\\/?#]|$)/i); return m ? m[1].toUpperCase() : null; };\nconst productId = (p, index) => String(p.id || asinFrom(p.affiliate_link) || asinFrom(p.url) || ('item-' + (index + 1)));\nconst fingerprint = (p) => {\n  const s = JSON.stringify([p.name, p.url, p.image_url, p.description, p.category, p.affiliate_link]);\n  let h = 5381;\n  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;\n  return (h >>> 0).toString(16);\n};\nconst readPrevious = () => {\n  const existing = $('Get existing products.json').first().json || {};\n  if (!existing.content) return { products: [], sha: existing.sha || null };\n  try {\n    const doc = JSON.parse(Buffer.from(existing.content, 'base64').toString('utf8'));\n    return { products: Array.isArray(doc.products) ? doc.products : [], sha: existing.sha || null };\n  } catch (e) { return { products: [], sha: existing.sha || null }; }\n};\n\n// Decide whether to commit, and write the Telegram summary for both outcomes.\nconst settings = $('Settings').first().json;\nconst built = $input.first().json;\nconst next = built.doc;\nconst prev = readPrevious();\nconst changed = JSON.stringify(prev.products) !== JSON.stringify(next.products);\n\nconst esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst results = built.results || [];\nconst count = (f) => results.filter(f).length;\nconst blocked = results.filter((r) => r.imageStatus === 'blocked');\nconst errors = results.filter((r) => r.agentErrors && r.agentErrors.length);\n\nconst lines = [\n  '<b>🛍️ ProductsBroth · daily refresh</b>',\n  'Products in catalog: ' + next.products.length,\n  results.length\n    ? 'Enriched today: ' + results.length + ' (' + count((r) => r.reason === 'new') + ' new, ' + count((r) => r.reason === 'changed') + ' changed, ' + count((r) => r.reason === 'retry') + ' retried)'\n    : 'Enriched today: 0 (nothing new or changed)',\n];\nif (results.length) lines.push('Images: ' + count((r) => r.imageStatus === 'ok') + ' ✅ picked · ' + blocked.length + ' ⚠️ blocked by Amazon');\nif (blocked.length) lines.push('Kept current image, will retry tomorrow:\\n' + blocked.map((r) => '• ' + esc(r.name)).join('\\n'));\nif (errors.length) lines.push('Agent errors (used fallback text):\\n' + errors.map((r) => '• ' + esc(r.name)).join('\\n'));\nlines.push(changed ? '✅ Site updated: committed ' + esc(settings.outputFile) + ', Netlify is deploying.' : '➖ No changes to publish.');\n\nconst out = { changed, summary: lines.join('\\n') };\nif (changed) {\n  const body = {\n    message: 'chore(data): refresh products.json (' + next.products.length + ' products) [n8n]',\n    content: Buffer.from(JSON.stringify(next, null, 2) + '\\n', 'utf8').toString('base64'),\n    branch: settings.branch,\n  };\n  if (prev.sha) body.sha = prev.sha;\n  out.body = body;\n}\nreturn [{ json: out }];"
+      }
+    },
+    {
+      "id": "if-changed",
+      "name": "Data changed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2200,
+        560
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "if-changed-c",
+              "leftValue": "={{ $json.changed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
       }
     },
     {
@@ -300,12 +471,11 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2880,
-        300
+        2420,
+        480
       ],
       "parameters": {
-        "method": "PUT",
-        "url": "https://api.github.com/repos/dabaclovis/my-workflow-content/contents/data/products.json",
+        "url": "={{ $('Settings').first().json.outputPutUrl }}",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "githubApi",
         "sendHeaders": true,
@@ -321,6 +491,7 @@
             }
           ]
         },
+        "method": "PUT",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify($json.body) }}",
@@ -334,13 +505,37 @@
       }
     },
     {
+      "id": "telegram",
+      "name": "Telegram summary",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2640,
+        560
+      ],
+      "parameters": {
+        "chatId": "={{ $('Settings').first().json.telegramChatId }}",
+        "text": "={{ $('Prepare commit').first().json.summary }}",
+        "additionalFields": {
+          "parse_mode": "HTML",
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL",
+          "name": "Telegram bot"
+        }
+      }
+    },
+    {
       "id": "image-model",
-      "name": "OpenAI (Image)",
+      "name": "OpenAI (vision)",
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
       "typeVersion": 1.2,
       "position": [
-        1860,
-        440
+        2800,
+        300
       ],
       "parameters": {
         "model": {
@@ -362,25 +557,25 @@
     },
     {
       "id": "image-parser",
-      "name": "Image JSON",
+      "name": "Image picks",
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.2,
       "position": [
-        2020,
-        440
+        2960,
+        300
       ],
       "parameters": {
-        "jsonSchemaExample": "{\n  \"primary_image\": \"https://m.media-amazon.com/images/I/71abcdefgh._AC_SL1500_.jpg\",\n  \"gallery\": [\n    \"https://m.media-amazon.com/images/I/71abcdefgh._AC_SL1500_.jpg\"\n  ],\n  \"status\": \"ok\",\n  \"notes\": \"Picked the largest hiRes variant.\"\n}"
+        "jsonSchemaExample": "{\n  \"primary_index\": 0,\n  \"gallery_indices\": [\n    0,\n    2,\n    1\n  ],\n  \"notes\": \"Photo 0 is the clean front shot on white; photo 3 is a size chart.\"\n}"
       }
     },
     {
       "id": "detail-model",
-      "name": "OpenAI (Detail)",
+      "name": "OpenAI (copy)",
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
       "typeVersion": 1.2,
       "position": [
-        2100,
-        440
+        3140,
+        300
       ],
       "parameters": {
         "model": {
@@ -402,20 +597,31 @@
     },
     {
       "id": "detail-parser",
-      "name": "Detail JSON",
+      "name": "Detail copy",
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.2,
       "position": [
-        2260,
-        440
+        3300,
+        300
       ],
       "parameters": {
-        "jsonSchemaExample": "{\n  \"title\": \"Short clean product title\",\n  \"summary\": \"One or two sentence summary for the landing page.\",\n  \"long_description\": \"First paragraph.\\n\\nSecond paragraph.\",\n  \"highlights\": [\n    \"Benefit one\",\n    \"Benefit two\",\n    \"Benefit three\",\n    \"Benefit four\"\n  ],\n  \"seo_description\": \"Meta description under 155 characters.\",\n  \"category\": \"Clothing\"\n}"
+        "jsonSchemaExample": "{\n  \"title\": \"Short clean product title\",\n  \"summary\": \"One or two sentence summary for the landing page.\",\n  \"long_description\": \"First paragraph.\\n\\nSecond paragraph.\",\n  \"highlights\": [\n    \"Benefit one\",\n    \"Benefit two\",\n    \"Benefit three\",\n    \"Benefit four\"\n  ],\n  \"seo_description\": \"Meta description under 155 characters.\"\n}"
       }
     }
   ],
   "connections": {
     "Every day at 9am": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
       "main": [
         [
           {
@@ -463,7 +669,7 @@
       "main": [
         [
           {
-            "node": "Fetch Amazon page",
+            "node": "Loop Over Items",
             "type": "main",
             "index": 0
           }
@@ -471,6 +677,24 @@
         [
           {
             "node": "Build products.json",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Build products.json",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch Amazon page",
             "type": "main",
             "index": 0
           }
@@ -489,6 +713,57 @@
       ]
     },
     "Extract page data": {
+      "main": [
+        [
+          {
+            "node": "Has photos?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has photos?": {
+      "main": [
+        [
+          {
+            "node": "Split photos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Image Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split photos": {
+      "main": [
+        [
+          {
+            "node": "Download photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download photo": {
+      "main": [
+        [
+          {
+            "node": "Bundle images",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bundle images": {
       "main": [
         [
           {
@@ -514,7 +789,29 @@
       "main": [
         [
           {
-            "node": "Build products.json",
+            "node": "Collect result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect result": {
+      "main": [
+        [
+          {
+            "node": "Pause 4s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pause 4s": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
             "type": "main",
             "index": 0
           }
@@ -536,14 +833,43 @@
       "main": [
         [
           {
-            "node": "Push to GitHub",
+            "node": "Data changed?",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "OpenAI (Image)": {
+    "Data changed?": {
+      "main": [
+        [
+          {
+            "node": "Push to GitHub",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Push to GitHub": {
+      "main": [
+        [
+          {
+            "node": "Telegram summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI (vision)": {
       "ai_languageModel": [
         [
           {
@@ -554,7 +880,7 @@
         ]
       ]
     },
-    "Image JSON": {
+    "Image picks": {
       "ai_outputParser": [
         [
           {
@@ -565,7 +891,7 @@
         ]
       ]
     },
-    "OpenAI (Detail)": {
+    "OpenAI (copy)": {
       "ai_languageModel": [
         [
           {
@@ -576,7 +902,7 @@
         ]
       ]
     },
-    "Detail JSON": {
+    "Detail copy": {
       "ai_outputParser": [
         [
           {
@@ -591,7 +917,8 @@
   "active": false,
   "settings": {
     "executionOrder": "v1",
-    "saveManualExecutions": true
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
   },
   "pinData": {},
   "meta": {

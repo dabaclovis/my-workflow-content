@@ -55,21 +55,49 @@ Append an object to `products` in `amazon-affiliate.json`:
 ```json
 {
   "name": "Product name",
-  "url": "https://www.amazon.com/dp/ASIN",
   "image_url": "https://m.media-amazon.com/images/I/....jpg",
   "description": "Short description",
   "category": "Clothing",
   "affiliate_link": "https://www.amazon.com/...&tag=productsbroth-20"
 }
 ```
-Pushing this file redeploys the site, so the product gets its own page and a sitemap entry right away. The next 9:00 run enriches it with better images and copy.
+`image_url` can be rough: the Image Agent replaces it with the best photo from the Amazon page. Pushing this file redeploys the site, so the product gets its own page and a sitemap entry right away. The next 9:00 run enriches it.
 
-### n8n workflow
-1. In n8n: **Workflows → Import from file** → `n8n/amazon-affiliate-workflow.json`
-2. Create credentials and select them on the nodes:
-   - **GitHub API** (personal access token with `contents: read & write` on this repo), used by *Fetch source JSON*, *Get existing products.json*, *Push to GitHub*
-   - **OpenAI API**, used by *OpenAI (Image)* and *OpenAI (Detail)* (model `gpt-4o-mini`)
-3. **Settings → Timezone**: set yours so "9am" is your 9am.
-4. Run once manually, check `data/products.json` in GitHub, then **Activate**.
+### n8n workflow (daily 9:00 refresh)
 
-To change node code, edit `n8n/build-workflow.mjs` and run `node n8n/build-workflow.mjs` to regenerate the JSON.
+| Step | What happens |
+|---|---|
+| Settings | Repo, branch, file names, Telegram chat ID. **Edit this node in n8n.** |
+| Fetch source / existing | Reads `amazon-affiliate.json` and yesterday's `data/products.json` from GitHub |
+| Plan enrichment | Only **new**, **changed** or **previously blocked** products continue. Everything else is reused, with no Amazon requests and no OpenAI cost. |
+| Loop (1 product at a time, 4 s pause) | Fetch the Amazon page, then extract photo links, title and feature bullets |
+| **Image Agent** (vision) | Looks at up to 6 small previews and picks the hero photo and gallery order, skipping size charts and infographics. It answers with photo positions, so it can't invent a link. |
+| **Detail Agent** | Writes the title, summary, description, highlights and SEO description from the facts only (no prices, no invented specs) |
+| Build → Data changed? → Push | Affiliate links are copied exactly. Commits `data/products.json` only when something changed. |
+| Telegram summary | Sent daily: counts, products blocked by Amazon, agent errors, and whether the site was updated |
+
+**Fallbacks:** if Amazon blocks a request (common on n8n Cloud), the product keeps its current data and is retried the next morning. If an agent fails, the workflow uses Amazon's photo order and your own text. If the run crashes, the error workflow sends a Telegram alert.
+
+#### Setup
+1. **Import both workflows** in n8n (*Workflows → Import from file*):
+   - `n8n/amazon-affiliate-workflow.json`, the daily refresh
+   - `n8n/error-alert-workflow.json`, the crash alert
+2. **Telegram bot:**
+   1. In Telegram, message **@BotFather**, send `/newbot`, and copy the bot token.
+   2. Send your new bot any message.
+   3. Open `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy `message.chat.id`.
+3. **Credentials** (create in n8n, then select them on the nodes):
+   - **GitHub API**: a fine-grained token with *Contents: Read and write* on this repo. Used by *Fetch source JSON*, *Get existing products.json* and *Push to GitHub*.
+   - **OpenAI API**: used by *OpenAI (vision)* and *OpenAI (copy)*. The default is `gpt-4o-mini`; choose a newer mini model in the node if your account lists one (it must support images). OpenAI has no free tier for this, but the cost is small because only new or changed products reach the agents.
+   - **Telegram API**: the bot token. Used by *Telegram summary* and *Telegram alert*.
+4. **Chat ID:** paste your chat ID into the **Settings** node (`telegramChatId`) and into the **Telegram alert** node of the error workflow.
+5. **Daily workflow → Settings:**
+   - Set **Timezone** to yours, so 9am means your 9am.
+   - Set **Error workflow** to *ProductsBroth · Error alert*.
+6. **Test before activating:**
+   1. Disable **Push to GitHub** (select it and press `D`). Click **Test workflow**, then check *Collect result* and the Telegram message.
+   2. Re-enable **Push to GitHub** and run again. `data/products.json` should appear on GitHub and Netlify should start a deploy.
+   3. Run a third time. Telegram should say *No changes to publish*.
+7. **Activate** the daily workflow.
+
+To change node code, edit `n8n/build-workflow.mjs` and run `node n8n/build-workflow.mjs` to regenerate both JSON files.
